@@ -1,0 +1,501 @@
+% =============================================================================
+% Paper 1 — "The Gaussian Petz recovery channel is the partitioned VAR(1)
+%            restricted forecast"
+%
+% First-draft skeleton, Week 1 of execution plan (sections 1, 2 + references).
+% Target venue: IEEE Transactions on Information Theory (currently using
+% generic article class; will convert to IEEEtran for submission).
+%
+% Author: Oleg Roshka (with research-prompt drafting by Claude).
+% Last revised: 2026-05-16.
+% =============================================================================
+
+\documentclass[11pt,letterpaper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath, amssymb, amsthm, mathtools}
+\usepackage{microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage{cite}
+\usepackage{hyperref}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!50!black,
+  citecolor=green!40!black,
+  urlcolor=blue!50!black
+}
+
+% Theorem environments
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+% Convenience macros
+\newcommand{\Sigmaf}{\Sigma_f}
+\newcommand{\Sigmaeps}{\Sigma_\varepsilon}
+\newcommand{\REM}{\mathrm{REM}}
+\newcommand{\LOC}{\mathrm{LOC}}
+\newcommand{\sigC}{\sigma^2_C}
+\newcommand{\sigCcross}{\sigma^2_{C,\mathrm{cross}}}
+\newcommand{\Vcov}{V_{\mathrm{cov}}}
+\newcommand{\DV}{\Delta\mathrm{Var}_{\REM}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\IM}{I_M}
+\newcommand{\Ntot}{N_{\mathrm{total}}}
+
+\title{The Gaussian Petz recovery channel is the partitioned \\
+       \mbox{VAR(1) restricted forecast}: \\
+       A channel-information-theoretic identification of \\
+       forecast-variance differentials}
+
+\author{Oleg Roshka \\
+        \small{\texttt{oleg.roshka.pp@gmail.com}}}
+
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For a stationary partitioned vector autoregressive process of order one
+($\mathrm{VAR}(1)$), we identify the forecast-variance differential $\sigC$
+of \cite{roshka2026seam} as the trace-normalized recovery error of a Gaussian
+Petz recovery channel. Specifically, the Gaussian Petz recovery map of
+Lami--Hirche--Adesso--Winter \cite{lami2017logdet} from the past-block-REM
+marginal to the tripartite state on (past-LOC, past-REM, present-REM), when
+restricted to the (present-REM $\mid$ past-REM) channel, is by construction
+the best linear predictor for present-REM given past-REM --- equivalently,
+the one-step forecast of the restricted observer in the partitioned VAR
+framework. The Petz Markov gap of this channel, equivalently the
+Lami--Hirche--Adesso--Winter log-determinant conditional mutual information,
+coincides with the seam Schur saturation gap; consequently $\sigC$ and the
+log-det conditional mutual information are the trace-linear and log-determinant
+functionals of the same Schur-complement matrix on the positive-definite cone,
+related by the Stein / log-determinant Bregman divergence. We give an explicit
+cluster-decomposition identity via per-pair Petz analysis. A direct quantum
+interpretation through ``lift $\Vcov$ to a bosonic covariance'' is \emph{not}
+available generically: in a numerical sweep over six hundred random stable
+$\mathrm{VAR}(1)$ instances at dimension $K \in \{4, 6, 8, 12\}$, the
+two-time covariance $\Vcov$ passes the Heisenberg uncertainty condition in
+only $28.8\%$ of cases. The classical-Gaussian recoverability framework
+underlying our results does not require bosonic structure; the identification
+survives the failure of the bosonic lift uniformly.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+
+\subsection{Motivation}
+\label{sec:intro_motivation}
+
+In multivariate time-series forecasting --- particularly in econometric panels
+where actors cluster into groups with shared dynamics and idiosyncratic
+residuals --- the practitioner faces a recurring choice. A \emph{joint
+forecaster} uses the full past of all variables; a \emph{restricted forecaster}
+sees only a subset. The seam paper \cite{roshka2026seam} formalises this
+choice for a partitioned vector autoregression of order one and gives a closed
+form for the forecast-variance differential at the REMAINDER block of the
+partition. The companion HARP paper \cite{roshka2026harp} demonstrates that
+this differential is operationally significant on real data: a mixture
+architecture combining a pooled global model with block-specific local
+refinements outperforms global-only and block-only baselines by
+$\Delta R^2 \approx +0.047$ across $10$ rolling test windows on a 93-actor
+quarterly intensity panel, with replication on UK/EU and combined-region
+panels.
+
+The closed form for the seam paper's forecast-variance differential $\sigC$
+has a striking algebraic feature: it is a normalised trace of a Schur
+complement of a sub-block of the stationary two-time covariance. The
+Schur-complement operation appears identically in Gaussian quantum information
+theory \cite{adesso2010discord, giorda2010discord, adessoreview2014}, where
+it characterises Gaussian conditioning under homodyne measurement and the
+log-determinant conditional mutual information of tripartite Gaussian states
+\cite{lami2017logdet}. This paper asks whether the algebraic homology is
+meaningful or coincidental. We give a precise answer of the former kind:
+\emph{the seam paper's $\sigC$ is a channel-information-theoretic invariant
+of a Gaussian Petz recovery channel, and the recovery channel coincides
+with the one-step forecast of the restricted observer.}
+
+\subsection{The forecast-variance differential, recapitulated}
+\label{sec:intro_sigC_recap}
+
+Let $f_t \in \R^K$ follow a stable $\mathrm{VAR}(1)$:
+\begin{equation}
+  f_t = A f_{t-1} + \varepsilon_t,
+  \qquad \varepsilon_t \stackrel{\mathrm{iid}}{\sim} \mathcal{N}(0, \Sigmaeps),
+  \qquad |\operatorname{eig}(A)| < 1,
+  \qquad \Sigmaeps \succ 0.
+\label{eq:VAR1}
+\end{equation}
+The stationary covariance $\Sigmaf := \E[f_t f_t^\top]$ satisfies the
+discrete Lyapunov equation $\Sigmaf - A \Sigmaf A^\top = \Sigmaeps$.
+Partition the actor index set into a LOCAL block of size $K_\LOC$ and a
+REMAINDER block of size $K_\REM := K - K_\LOC$. Two observers attempt to
+forecast $f_{\REM, t}$: the \emph{joint} observer sees $f_{t-1}$ in full;
+the \emph{restricted} observer sees only $f_{\REM, t-1}$.
+
+The seam paper \cite[Theorem T1]{roshka2026seam} establishes:
+\begin{equation}
+\label{eq:sigC_closedform}
+  \sigC := \frac{1}{\Ntot}\, \tr\!\Bigl[
+    (A \Sigmaf A^\top)_{\REM}
+    - (A \Sigmaf)_{\REM} \, (\Sigmaf)_{\REM}^{-1} \, (\Sigmaf A^\top)_{\REM}
+  \Bigr].
+\end{equation}
+The bracketed expression is the Schur complement of $(\Sigmaf)_{\REM}$ in
+the $2 K_\REM \times 2 K_\REM$ block matrix
+\begin{equation}
+\label{eq:VREM_block}
+  \begin{pmatrix}
+    (\Sigmaf)_{\REM} & (\Sigmaf A^\top)_{\REM} \\
+    (A \Sigmaf)_{\REM} & (A \Sigmaf A^\top)_{\REM}
+  \end{pmatrix}
+  \succ 0,
+\end{equation}
+and $\Ntot$ is a normalisation (canonically $\Ntot = K$ in subsequent
+sections). The seam paper also proves a cluster decomposition
+\cite[Theorem T2]{roshka2026seam} for sub-partitions
+$\LOC = \LOC_1 \cup \cdots \cup \LOC_J$, expressing $\sigC$ as the sum of
+$J$ block-versus-REMAINDER contributions plus a cross-term that vanishes
+iff the LOCAL sub-blocks are pairwise conditionally independent given
+REMAINDER --- the Gaussian conditional-independence condition of
+\cite{lauritzen1996}.
+
+\subsection{Gaussian quantum information and the algebraic parallel}
+\label{sec:intro_QI_parallel}
+
+The exact same Schur-complement operation defines several primitives in
+continuous-variable Gaussian quantum information:
+\begin{enumerate}
+  \item[(i)] Conditioning of Gaussian states under homodyne measurement
+    \cite{adesso2010discord, adessoreview2014}.
+  \item[(ii)] Gaussian quantum mutual information at a bipartition of a
+    bosonic state.
+  \item[(iii)] Gaussian R\'enyi-2 conditional mutual information
+    \cite{adesso2012renyi2}, equivalently the log-determinant conditional
+    mutual information on a tripartite Gaussian covariance.
+  \item[(iv)] The Gaussian Petz recovery channel for tripartite states
+    \cite{lami2017gaussianpetz, lami2017logdet}.
+  \item[(v)] Williamson symplectic diagonalisation
+    \cite{williamson1936, adessoreview2014} for bosonic covariance matrices.
+\end{enumerate}
+This algebraic parallel has been noted informally in the precursor to the
+present work but, to our knowledge, has not previously been used to bridge
+partitioned econometric forecasting to Gaussian information-theoretic
+recoverability theory \cite{wilde2015, sbt2016}. The present paper makes
+the bridge precise --- showing in particular that the bridge does
+\emph{not} require the unusual hypothesis that the underlying covariance
+admits a bosonic-state interpretation. Indeed, Section~\ref{sec:nogo}
+demonstrates that this stronger hypothesis fails generically.
+
+\subsection{Main results and outline}
+\label{sec:intro_outline}
+
+\begin{theorem}[Main theorem, informal]
+\label{thm:main_informal}
+Let $V_{ABC}$ denote the tripartite Gaussian covariance with marginals
+$A = $ past-LOC, $B = $ past-REM, $C = $ present-REM, obtained as the
+corresponding principal submatrix of the stationary two-time covariance
+$\Vcov$. Then
+\begin{enumerate}
+  \item[(i)] $\sigC$ equals the trace-normalised recovery error of the
+    Lami--Hirche--Adesso--Winter Gaussian Petz recovery channel from
+    the marginal $V_B$ to the tripartite covariance $V_{ABC}$.
+  \item[(ii)] The conditional-mean matrix of this Petz channel coincides
+    with the best linear predictor (BLP) matrix for present-REM given
+    past-REM; equivalently, with the one-step forecast of the restricted
+    observer in the partitioned $\mathrm{VAR}(1)$.
+  \item[(iii)] $\sigC$ and the log-determinant Gaussian conditional mutual
+    information $\IM(A:C\mid B)_{V_{ABC}}$ are the trace-linear and
+    log-determinant functionals of the same Schur-complement matrix on
+    the positive-definite cone, related by the Stein / log-determinant
+    Bregman divergence.
+\end{enumerate}
+\end{theorem}
+
+Section~\ref{sec:prelim} establishes notation and recalls the structural
+results from \cite{roshka2026seam} and \cite{lami2017logdet} that we build
+on. Section~\ref{sec:maintheorem} states and proves
+Theorem~\ref{thm:main_informal} as three formal claims. Section
+\ref{sec:cluster} derives the cluster decomposition (\cite[Theorem
+T2]{roshka2026seam}) as a per-pair Petz analysis on tripartite Gaussian
+states. Section~\ref{sec:nogo} reports a numerical sweep over 600 random
+stable $\mathrm{VAR}(1)$ instances showing that $\Vcov$ is Heisenberg-positive
+in only $28.8\%$ of cases, motivating the framework's reliance on classical
+Gaussian recoverability rather than bosonic quantum information. Section
+\ref{sec:discussion} discusses implications, the signature mismatch
+obstruction to bosonic conditional mutual information, open questions, and
+explicit non-claims. Section~\ref{sec:conclusion} concludes.
+
+\subsection{Notation and conventions}
+\label{sec:intro_notation}
+
+Vectors are column vectors. $A^\top$ denotes the transpose. For a partitioned
+matrix $M$ and index sets $S, T$ of actors or actor-time indices, $M_{S,T}$
+denotes the corresponding submatrix; $M_S := M_{S,S}$ for the principal
+submatrix. We write $M \succ 0$ ($M \succeq 0$) for positive (semi-)definite
+matrices. The space of positive-definite real symmetric $n \times n$ matrices
+is denoted $\mathcal{S}_n^{++}$. All logarithms are natural unless otherwise
+stated.
+
+\section{Preliminaries}
+\label{sec:prelim}
+
+\subsection{Partitioned VAR(1) and the stationary covariance}
+\label{sec:prelim_VAR}
+
+Fix the $\mathrm{VAR}(1)$ process \eqref{eq:VAR1}. Partition
+$\{1, \dots, K\} = \LOC \cup \REM$ with $|\LOC| = K_\LOC$ and
+$|\REM| = K_\REM$. Under $|\operatorname{eig}(A)| < 1$ and $\Sigmaeps \succ 0$,
+the process has a unique stationary distribution
+$f_t \sim \mathcal{N}(0, \Sigmaf)$. The stationary covariance solves the
+discrete Lyapunov equation
+\begin{equation}
+\label{eq:Lyapunov}
+  \Sigmaf = A \Sigmaf A^\top + \Sigmaeps,
+\end{equation}
+which by standard linear-systems theory \cite[Ch.~10]{hamilton1994} has a
+unique symmetric positive-definite solution. Submatrices of $\Sigmaf$
+indexed by $\LOC$ and $\REM$ define the marginal covariances of
+$f_{\LOC, t}$ and $f_{\REM, t}$; the off-diagonal block $(\Sigmaf)_{\LOC, \REM}$
+encodes the cross-block correlations.
+
+\subsection{The two-time covariance and its block structure}
+\label{sec:prelim_Vcov}
+
+The stationary covariance of the joined random vector $(f_{t-1}, f_t)$ is
+\begin{equation}
+\label{eq:Vcov_def}
+  \Vcov \;:=\; \E\!\left[\begin{pmatrix} f_{t-1} \\ f_t \end{pmatrix}
+                          \begin{pmatrix} f_{t-1}^\top & f_t^\top \end{pmatrix}
+              \right]
+  \;=\;
+  \begin{pmatrix}
+    \Sigmaf & \Sigmaf A^\top \\
+    A \Sigmaf & \Sigmaf
+  \end{pmatrix} \in \R^{2K \times 2K}.
+\end{equation}
+The cross-block $\E[f_{t-1} f_t^\top] = \Sigmaf A^\top$ follows from
+\eqref{eq:VAR1} and the orthogonality of $\varepsilon_t$ with the past.
+Since $\Sigmaeps \succ 0$ and the spectral radius of $A$ is less than one,
+$\Vcov \succ 0$.
+
+For the tripartite analysis we use the following index sets, taken from the
+$2K$ rows and columns of $\Vcov$:
+\begin{align}
+  A &= \text{past-LOC} = \{1, \dots, K_\LOC\}, \\
+  B &= \text{past-REM} = \{K_\LOC + 1, \dots, K\}, \\
+  C &= \text{present-REM} = \{K + K_\LOC + 1, \dots, 2K\}.
+\end{align}
+The principal submatrix $V_{ABC} := (\Vcov)_{A \cup B \cup C, A \cup B \cup C}$
+is then $(K_\LOC + 2 K_\REM) \times (K_\LOC + 2 K_\REM)$ and positive
+definite. We write $V_X$ for the marginal on a sub-block $X \in \{A, B, C\}$
+and $V_{XY}$ for the cross-covariance between $X$ and $Y$.
+
+\subsection{The forecast-variance differential closed form}
+\label{sec:prelim_sigC}
+
+We restate the seam paper's result in the notation just introduced.
+Under \eqref{eq:VAR1}, the conditional covariance of $f_{\REM, t}$ given
+$f_{\REM, t-1}$ is the Schur complement
+\begin{equation}
+\label{eq:Cov_C_given_B}
+  \operatorname{Cov}(f_{\REM,t} \mid f_{\REM, t-1})
+  \;=\;
+  (\Sigmaf)_{\REM}
+  - (A \Sigmaf)_{\REM} (\Sigmaf)_{\REM}^{-1} (\Sigmaf A^\top)_{\REM},
+\end{equation}
+where the matrices on the right are submatrices of $\Sigmaf$, $A \Sigmaf$,
+and $\Sigmaf A^\top$ respectively. Given the full past $f_{t-1}$, the joint
+conditional covariance is simply
+$\operatorname{Cov}(f_{\REM,t} \mid f_{t-1}) = (\Sigmaeps)_{\REM}$.
+Define
+\begin{equation}
+\label{eq:DV_def}
+  \DV \;:=\;
+  \operatorname{Cov}(f_{\REM,t} \mid f_{\REM, t-1}) - (\Sigmaeps)_{\REM}.
+\end{equation}
+Then the forecast-variance differential normalised per actor is
+\begin{equation}
+\label{eq:sigC_DV}
+  \sigC \;=\; \frac{1}{\Ntot}\, \tr[\DV].
+\end{equation}
+Applying the Lyapunov identity $(\Sigmaeps)_{\REM}
+= (\Sigmaf)_{\REM} - (A \Sigmaf A^\top)_{\REM}$ to \eqref{eq:DV_def}
+recovers the closed form \eqref{eq:sigC_closedform}. Throughout we use the
+canonical normalisation $\Ntot = K$ unless otherwise stated.
+
+\subsection{Cluster decomposition}
+\label{sec:prelim_T2}
+
+Let $\LOC = \LOC_1 \cup \cdots \cup \LOC_J$ be a sub-partition of LOCAL.
+For sub-blocks $a, b \in \{\LOC_1, \dots, \LOC_J, \REM\}$ define the
+conditional covariance
+\begin{equation}
+\label{eq:Mab}
+  M(a, b)
+  \;:=\;
+  (\Sigmaf)_{a, b}
+  - (\Sigmaf)_{a, \REM} (\Sigmaf)_{\REM}^{-1} (\Sigmaf)_{\REM, b},
+\end{equation}
+which is the $(a, b)$-block of the conditional covariance of $f_{\LOC, t-1}$
+given $f_{\REM, t-1}$ under the joint Gaussian stationary distribution.
+The seam paper \cite[Theorem T2]{roshka2026seam} proves the cluster
+decomposition
+\begin{equation}
+\label{eq:T2}
+  \sigC \;=\;
+  \sum_{j=1}^{J} \sigma^2_{C, \LOC_j \leftrightarrow \REM}
+  \;+\;
+  \sigCcross
+\end{equation}
+with
+\begin{align}
+  \sigma^2_{C, \LOC_j \leftrightarrow \REM}
+    &= \frac{1}{\Ntot}\, \tr\!\bigl[ A_{\REM, \LOC_j} \, M(\LOC_j, \LOC_j) \, A_{\REM, \LOC_j}^\top \bigr],
+    \label{eq:sigCjj} \\
+  \sigCcross
+    &= \frac{1}{\Ntot}\, \sum_{j \ne k} \tr\!\bigl[ A_{\REM, \LOC_j} \, M(\LOC_j, \LOC_k) \, A_{\REM, \LOC_k}^\top \bigr].
+    \label{eq:sigCcross}
+\end{align}
+
+\begin{corollary}[Vanishing cross-term \cite{roshka2026seam}]
+$\sigCcross = 0$ if and only if $M(\LOC_j, \LOC_k) = 0$ for all $j \neq k$,
+equivalently if and only if the LOCAL sub-blocks $\LOC_1, \dots, \LOC_J$
+are pairwise conditionally independent given $f_{\REM, t-1}$ under the
+joint Gaussian stationary distribution.
+\end{corollary}
+
+The Gaussian conditional-independence condition is the d-separation
+condition of \cite{lauritzen1996} applied to the precision matrix
+$(\Sigmaf)^{-1}$.
+
+\subsection{The log-determinant conditional mutual information and LHAW
+Theorem~2}
+\label{sec:prelim_LHAW}
+
+We now recall the structural theorem from \cite{lami2017logdet} that
+will provide the recoverability backbone for our identification. Given a
+tripartite positive matrix
+\begin{equation}
+\label{eq:VABC_block}
+  V_{ABC}
+  \;=\;
+  \begin{pmatrix}
+    \alpha & X & Y \\
+    X^\top & \beta & Z \\
+    Y^\top & Z^\top & \gamma
+  \end{pmatrix} \succ 0,
+\end{equation}
+where $\alpha, X, Y, \beta, Z, \gamma$ are the block sub-matrices of the
+indicated dimensions, define the \emph{log-determinant conditional mutual
+information}
+\begin{equation}
+\label{eq:IM_def}
+  \IM(A : C \mid B)_{V_{ABC}}
+  \;:=\;
+  \tfrac{1}{2} \log
+    \frac{\det V_{AB} \cdot \det V_{BC}}{\det V_B \cdot \det V_{ABC}}.
+\end{equation}
+This quantity is non-negative for every positive $V_{ABC}$
+\cite[Section~II]{lami2017logdet} and coincides up to a factor of two with
+the classical Gaussian Shannon conditional mutual information for jointly
+Gaussian random variables with covariance $V_{ABC}$ \cite{adesso2012renyi2}.
+
+\begin{theorem}[Lami--Hirche--Adesso--Winter \cite{lami2017logdet}, Theorem~2]
+\label{thm:LHAW2}
+Let $V_{ABC}$ be a positive matrix partitioned as in \eqref{eq:VABC_block}.
+The following are equivalent:
+\begin{enumerate}
+  \item[(i)] $\IM(A : C \mid B)_{V_{ABC}} = 0$;
+  \item[(ii)] $Y = X \beta^{-1} Z$ \quad (Schur saturation condition);
+  \item[(iii)] $(V_{ABC})^{-1}$ has zero $(A, C)$-block, i.e.\ the precision
+    matrix is block-tridiagonal in the $(A, B, C)$ ordering;
+  \item[(iv)] There exists a Gaussian recovery channel $\mathcal{R}_{B \to AC}$
+    such that $\mathcal{R}_{B \to AC}(V_B) = V_{ABC}$, given explicitly by
+    the Gaussian Petz recovery map.
+\end{enumerate}
+The equivalence is established for any $V_{ABC} \succ 0$ without further
+constraints (in particular, no symplectic or Heisenberg-positivity hypothesis
+is required).
+\end{theorem}
+
+Theorem~\ref{thm:LHAW2} is the structural backbone of our identification.
+Its remarkable feature, for our purposes, is that it operates on the
+positive-matrix algebra of arbitrary $V_{ABC}$ rather than on bosonic
+Gaussian states with symplectic structure. The reduction
+$\IM(A:C\mid B) = \frac{1}{2} \log \det V_{ABC|B}^{-1} \det \Sigma_B$ via
+the standard Schur determinant identity \cite[Theorem~1.1]{zhang2005schur}
+is purely a fact of matrix analysis.
+
+In the next section we apply Theorem~\ref{thm:LHAW2} to the partitioned-VAR
+construction \eqref{eq:Vcov_def} with $(A, B, C) = $ (past-LOC, past-REM,
+present-REM), establishing the central identification stated as
+Theorem~\ref{thm:main_informal} in Section~\ref{sec:intro_outline}.
+
+\section{Main theorem (placeholder for Week 2)}
+\label{sec:maintheorem}
+
+\textit{Section 3 will be drafted in Week 2 of the execution plan. It will
+state and prove the three claims of Theorem~\ref{thm:main_informal}:}
+\begin{itemize}
+  \item Claim 1: the Petz channel conditional-mean coincides with the BLP
+    forecast matrix.
+  \item Claim 2: $\sigC$ is the trace-normalised Petz recovery error.
+  \item Claim 3: $\sigC$ and $\IM(A:C \mid B)$ are trace-linear and log-det
+    functionals of the same Schur-complement matrix, related by the Stein /
+    log-det Bregman divergence on the SPD cone.
+\end{itemize}
+
+\section{Cluster decomposition via per-pair Petz analysis (placeholder for Week 3)}
+\label{sec:cluster}
+
+\textit{Section 4 will be drafted in Week 3.}
+
+\section{The bosonic-lift obstruction (placeholder for Week 3)}
+\label{sec:nogo}
+
+\textit{Section 5 will be drafted in Week 3, drawing on the P3 sweep results.}
+
+\section{Discussion (placeholder for Week 4)}
+\label{sec:discussion}
+
+\textit{Section 6 will be drafted in Week 4.}
+
+\section{Conclusion (placeholder for Week 4)}
+\label{sec:conclusion}
+
+\textit{Section 7 will be drafted in Week 4.}
+
+\appendix
+
+\section{Proofs (placeholder for Week 4)}
+\label{app:proofs}
+
+\textit{Full proofs of Claims 1--4 from Section~\ref{sec:maintheorem} and
+Section~\ref{sec:cluster}.}
+
+\section{The log-determinant Bregman divergence on the SPD cone}
+\label{app:bregman}
+
+\textit{Will be drafted in Week 4. References \cite{dhillontropp2007,
+cichocki2015divergences, nielsen2020divergences, banerjee2005bregman,
+amari2016infogeom, bregman1967}.}
+
+\section{Heisenberg-positivity sweep methodology}
+\label{app:sweep}
+
+\textit{Will be drafted in Week 4 alongside Section~\ref{sec:nogo}.}
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\end{document}
