@@ -3,8 +3,9 @@
 **Companion to** `seam_harp_quantum_brainstorm_seed_v2.md` (v2, 2026-05-16).
 
 **Status:** working errata sheet. Items below were uncovered during Phase-2 (symbolic
-verification at K=4 seed 1001) and Phase-3 (empirical density-matrix diagnostic on harp's
-residuals). Input for any future v3 of the brainstorm seed.
+verification at K=4 seed 1001), Phase-3 (empirical density-matrix diagnostic on harp's
+residuals), and the **prep-iteration probes P1-P6** (see `PREP_ITERATION.md`).
+Input for any future v3 of the brainstorm seed.
 
 Each item is graded:
 
@@ -201,5 +202,185 @@ should preserve them as discoveries, not bury them.
 
 ---
 
-*End of errata. Append new items below as they emerge during Phase-3 follow-on,
-Phase-5/Phase-6, or any future seed v3 work.*
+# Additions from the prep-iteration probes (P1-P6) — 2026-05-16
+
+See `PREP_ITERATION.md` for full context. The following items materially change
+how the seed v2 should be read.
+
+## §B1 (V_cov as bosonic covariance matrix)
+
+### 🛑 BLOCKER: V_cov is NOT generically a valid bosonic covariance matrix
+
+**Empirical evidence (P3 sweep):** 600 random stable VAR(1) instances at K ∈ {4, 6, 8, 12}.
+
+| K | Heisenberg-positive |
+|---|---|
+| 4 | 35.3% |
+| 6 | 29.3% |
+| 8 | 21.3% |
+| 12 | 29.3% |
+| **All** | **28.8%** |
+
+The seed v2 §B1 says: "Construct V_cov ... promoted to a valid bosonic covariance matrix
+via Heisenberg-positive symmetrization, e.g. adding iΩ/2 where Ω is the symplectic form,
+or applying a specific symplectic dilation".
+
+This wording is doubly problematic:
+
+1. **The Heisenberg condition `V_cov + iΩ/2 ⪰ 0` is a constraint to check, not an
+   operation to apply.** Phase-4/4a O1 pointed this out as a logic error in the seed;
+   P3 makes it empirical: most random VAR(1) instances fail the constraint.
+
+2. **No "additive symmetrization" generically fixes a failing V_cov.** Adding cI (vacuum
+   noise) can in principle make V_cov + cI + iΩ/2 ⪰ 0, but the modified V_cov no longer
+   matches σ²_C (the Schur complement changes; the added noise floor dominates as c grows).
+   This is the obstruction theorem 4a O1 spelled out.
+
+**Recommended v3 amendment:**
+
+Drop the "bosonic covariance" interpretation of V_cov as a *structural* claim. Replace
+with: "the stationary two-time covariance V_cov is a positive-definite real matrix; for
+the subset of (A, Σ_f) where V_cov is also Heisenberg-positive, it admits a bosonic
+Gaussian state interpretation — but this is *not* the load-bearing structure. The
+Phase-2 Path β identification of σ²_C with the Gaussian log-det conditional MI
+`I_2(past_LOC : present_REM | past_REM)` is valid for any positive V_ABC; see Lami-HAW
+2017 Theorem 2 (arXiv:1703.06149). No bosonic structure needed."
+
+**Implication for B1 paper framing.** The headline becomes "Forecast-variance differentials
+as the trace-linear dual of Gaussian Rényi-2 conditional mutual information on the
+Burg-entropy SPD manifold" — fully classical Gaussian information geometry, with the
+quantum-information vocabulary as motivation/cross-reference, not load-bearing structure.
+
+### ⚠ CLARIFY: the σ²_C / I_2 ratio is NOT a fixed constant
+
+**Empirical evidence (P4 sweep, same 600 instances):** mean ratio 1.75 ± 1.20,
+range [0.17, 12.5]. Seed 1001's 0.943 was a 1σ outlier on the low side.
+
+The Phase-2 report §10 framed the seed-1001 ratio 0.943 as suggesting "σ²_C ≈ I_2" (or
+that they were "structurally close"). P4 shows this framing was a one-instance artifact.
+
+**What IS exact across all 600 instances:**
+
+- The closed-form Schur identity `I_2 = ½ log[det Cov(C|B) / det (Σ_ε)_REM]` (verified
+  in every instance to machine precision).
+- The weak-signal Taylor `I_2 ≈ ½ tr[M]` works at < 1% relative error when
+  `λ_max(M) < 0.01`, degrading to ~83% at `λ_max ≥ 1`.
+
+**Recommended Phase-2 report correction.** Phase-2 §10's "ratio 0.943" framing should
+be replaced by the exact Bregman-gap formula
+`I_2 = ½ tr(M) − ½ D_ld(B‖A)` with `D_ld` the log-det Bregman divergence (see
+`Phase-3/p6_bregman_info_geometry_audit.md`). σ²_C and I_2 are NOT "approximately equal";
+they are "trace-linear and log-det functionals of the same Bregman displacement".
+
+## §B1 (prior art)
+
+### ℹ NOTE: Lami-Hirche-Adesso-Winter 2017 (arXiv:1703.06149) is the closest prior art
+
+The seed §B1 conjectures a Gaussian-QI identification for σ²_C but cites only Adesso-Datta
+2010 and Giorda-Paris 2010 (bosonic Gaussian discord). **The structural theorem we actually
+need is LHAW 2017 Theorem 2** (P5 audit; `Phase-3/p5_lami_haw_prior_art_audit.md`):
+
+For any tripartite positive matrix V_ABC = [[A, X, Y; X^T, B, Z; Y^T, Z^T, C]], the
+log-det conditional MI satisfies
+
+`I_ld(A:C | B) = 0  ⇔  X = Y C⁻¹ Z^T  ⇔  Schur saturation  ⇔  block-diagonal (V_ABC)^{-1}  ⇔  classical Gaussian Petz recovery from B exists`
+
+Under the mapping (A, B, C) → (past_LOC, past_REM, present_REM), this is exactly our
+Path β.
+
+**What Phase-2 adds beyond LHAW:** (a) the trace-dual `σ²_C = (1/N) tr[ΔVar_REM]`,
+(b) explicit weak-signal eigenvalue Taylor expansion, (c) recognition that **the LHAW
+classical Gaussian Petz map IS the VAR(1) one-step forecast restricted to REM** —
+a dynamical reading of an algebraic equivalence, and arguably the most paper-worthy
+single contribution, and (d) the σ²_{C,cross} signature mismatch with QCMI as a sharp
+obstruction to B1b's strong form.
+
+**Recommended v3 amendment.** §B1 should cite LHAW 2017 explicitly as the structural
+backbone, and §B1b should reflect that the bosonic von-Neumann QCMI is strictly stronger
+than the classical Gaussian log-det CMI (Petz-Pitrik); only the classical-Gaussian Petz
+recovery is operationally available here.
+
+## §B1 (Bregman / information-geometry framing)
+
+### ⚠ CLARIFY: σ²_C and I_2 are "trace-linear and log-det functionals of one Bregman displacement", NOT "Legendre-dual coordinates"
+
+The Phase-2 report §10 used the phrase "dual coordinates" / "Legendre-dual" to describe
+the σ²_C ↔ I_2 relationship. The P6 audit (`Phase-3/p6_bregman_info_geometry_audit.md`)
+flags this as overclaim:
+
+- (θ, η = ∇F(θ)) "Legendre-dual coordinates" describe ONE point in two coordinate
+  systems on the SPD manifold.
+- σ²_C and I_2 describe TWO functionals of ONE Bregman DISPLACEMENT (A → B = A + ΔVar_REM).
+
+The defensible exact statement (Burg potential F = −log det X):
+
+`I_2 = ½ tr(M) − ½ D_ld(B ‖ A),  with  M = ΔVar_REM · A⁻¹,  D_ld = log-det / Stein Bregman divergence`
+
+σ²_C is proportional to `tr(ΔVar_REM) = tr(M · A)`, which is the trace-linear part of
+the same Bregman gap.
+
+**Recommended Phase-2 report correction.** Phase-2 §10/§14 references to "Legendre-dual
+coordinates" should be replaced by "trace-linear and log-det functionals of the same
+Schur-complement displacement on the affine-invariant Fisher–Burg manifold".
+
+**Reviewer pushback flagged by P6:**
+
+- σ²_C is NOT affine-invariant on SPD; I_2 IS. Calling σ²_C a "forecast information
+  *invariant*" overclaims.
+- Asymmetry direction matters: `D_ld(B‖A) ≠ D_ld(A‖B)`. The Stein direction (KL of B
+  relative to A) is the right one given the dynamical Petz=forecast reading.
+
+## §4 (Phase 0 diagnostic — validation update)
+
+### ℹ NOTE: C5 replicated on UK/EU and is metric-robust
+
+The seed §4 conjectures C5: `I_b` correlates with `ΔR²_b` at r ≥ 0.6. After Phase-3 on
+the primary panel and P1-P2 on UK/EU + with three distance measures:
+
+| Test | Result | Pearson r |
+|---|---|---|
+| Phase-3 / primary US / Bures | PASS | +0.91 |
+| P1 / UK/EU / Bures | PASS | +0.93 (Spearman ρ = +1.00) |
+| P2 / primary / trace dist | PASS | +0.82 |
+| P2 / primary / rel. entropy | PASS | +0.96 |
+| P2 / UK/EU / trace dist | PASS | +0.98 |
+| P2 / UK/EU / rel. entropy | PASS | +0.99 |
+
+**6/6 (panel × metric) combinations pass.** Cross-panel mechanism-invariance is strong
+(the largest-mismatch block changes across panels but the diagnostic tracks it). C5 is
+not just satisfied — it's **robust**.
+
+## §B1b (the Petz / cluster cross-term claim)
+
+### 🛑 BLOCKER (restated, now reinforced by Petz-Pitrik prior art): the bosonic QCMI is strictly stronger than the classical Gaussian log-det CMI
+
+The seed §B1b conjectures `σ²_{C,cross} = 0  ⇔  HJPW quantum Markov chain condition`.
+
+Three pieces of evidence against the strong form:
+
+1. **Signature mismatch.** σ²_{C,cross} is signed (negative on seed 1001); QCMI is
+   non-negative. Proven obstruction at K=4 (Phase-2 §9).
+
+2. **Petz-Pitrik 2018+** (Phase-1/1b) explicitly show the CCR/quasi-free quantum Markov
+   condition is strictly stronger than the classical Gaussian one. They also give an
+   example where the classical Gaussian Markov condition is *not* sufficient for the
+   quantum one.
+
+3. **The LHAW Theorem 2 Petz recovery (P5)** gives only the *classical* Gaussian Petz
+   recovery, not the bosonic von-Neumann one. So even the "operational Petz" content
+   the seed promised is classical-Gaussian flavor, not quantum-Markov-chain flavor.
+
+**Recommended v3 amendment.** §B1b should be reframed in one of two ways:
+
+- (modest) "σ²_{C,cross} vanishing iff the classical Gaussian Petz recovery from
+  past_REM to (past_full, present_REM) is exact", citing LHAW Theorem 2.
+- (open question) "σ²_{C,cross} as a *difference* of conditional MIs that can be signed",
+  if a clean formulation can be found.
+
+Either form drops the "quantum Markov chain / HJPW / operational recoverability stronger
+than classical" headline.
+
+---
+
+*End of errata v2. Next iteration: capture any additional findings from Phase-5
+calibration (effort vs reality) and Phase-6 synthesis.*

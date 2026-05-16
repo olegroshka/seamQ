@@ -1,0 +1,71 @@
+====================================================================================================
+ P3 + P4 — Generic-K V_cov Heisenberg + sigma_C / I_2 ratio scaling
+ Sweep: 150 instances per K in [4, 6, 8, 12] = 600 total
+====================================================================================================
+
+Sweep at K=4, K_LOC=2, K_REM=2:
+  Generated 150 valid instances (of 150 attempts).
+  Heisenberg-positive: 53 / 150 (35.3%)
+
+Sweep at K=6, K_LOC=3, K_REM=3:
+  Generated 150 valid instances (of 150 attempts).
+  Heisenberg-positive: 44 / 150 (29.3%)
+
+Sweep at K=8, K_LOC=4, K_REM=4:
+  Generated 150 valid instances (of 150 attempts).
+  Heisenberg-positive: 32 / 150 (21.3%)
+
+Sweep at K=12, K_LOC=6, K_REM=6:
+  Generated 150 valid instances (of 150 attempts).
+  Heisenberg-positive: 44 / 150 (29.3%)
+
+====================================================================================================
+ P3 (Q-i) — V_cov generic Heisenberg-positivity
+====================================================================================================
+
+  Total valid instances: 600
+  Heisenberg-positive: 173 / 600 = 28.8%
+    K=4: 53 / 150 = 35.3%
+    K=6: 44 / 150 = 29.3%
+    K=8: 32 / 150 = 21.3%
+    K=12: 44 / 150 = 29.3%
+
+  Range of min_nu(V_cov): [0.1075, 1.9145]
+  Heisenberg bound = 0.5; passing instances have min_nu >= 0.5
+
+  → Heisenberg-positivity is the exception.
+
+====================================================================================================
+ P4 (Q-ii) — sigma_C / I_2 ratio scaling vs signal strength
+====================================================================================================
+
+  Instances with finite ratio: 600 / 600
+  Range of ratio sigma_C / I_2: [0.1678, 12.5125]
+  Range of lambda_max(M): [2.839760e-04, 3.912414e+01]
+  Mean ratio: 1.7523 (std 1.1969)
+  Mean lambda_max(M): 1.8082 (std 3.7847)
+
+  Binned by lambda_max(M):
+  lambda_max range   n     mean ratio   std ratio   
+  [0.000, 0.010)   18    1.7662      1.0036
+  [0.010, 0.050)   81    1.5462      0.9145
+  [0.050, 0.100)   53    1.3991      0.6639
+  [0.100, 0.300)   92    1.2770      0.6956
+  [0.300, 0.600)   82    1.3688      0.8620
+  [0.600, 1.000)   50    1.6099      0.8062
+  [1.000, inf)   224   2.2766      1.5043
+
+  Linear approximation accuracy (relative error |I_2_linear - I_2| / I_2):
+  [0.000, 0.010)   18    median rel.err = 2.6522e-03
+  [0.010, 0.050)   81    median rel.err = 1.3067e-02
+  [0.050, 0.100)   53    median rel.err = 3.2105e-02
+  [0.100, 0.300)   92    median rel.err = 6.8994e-02
+  [0.300, 0.600)   82    median rel.err = 1.7205e-01
+  [0.600, 1.000)   50    median rel.err = 2.6864e-01
+  [1.000, inf)   224   median rel.err = 8.2661e-01
+
+  → Weak-signal ratio NOT close to 1: mean = 1.5862. Investigate.
+
+JSON: C:\Users\olegr\PycharmProjects\seamQ\docs\Phase-2\p3_p4_results.json
+P3 scatter: C:\Users\olegr\PycharmProjects\seamQ\docs\Phase-2\p3_heisenberg_scatter.png
+P4 scatter: C:\Users\olegr\PycharmProjects\seamQ\docs\Phase-2\p4_ratio_scaling_scatter.png

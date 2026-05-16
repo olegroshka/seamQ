@@ -493,4 +493,109 @@ This is a *structural* identification of σ²_C with a Gaussian-QI invariant —
 
 ---
 
-*End of Phase-2 / B1 symbolic verification report (v2, with Path β). Next session: Q-i (generic Heisenberg-positivity sweep) and Q-ii (σ²_C / I_2 ratio scaling) — together they validate the Part 1 theorem and quantify the Part 2 weak-signal equivalence. Both fit in a single session.*
+## 16. Post-Phase-2 corrections from the prep-iteration probes (added 2026-05-16)
+
+After Phase-2 landed, we ran the **P3+P4 generic-K sweep** (`p3_p4_generic_K_sweep.py`,
+600 random VAR(1) instances at K ∈ {4, 6, 8, 12}; see `../PREP_ITERATION.md` for full
+context). Two findings materially correct what's written above.
+
+### Correction 1 — V_cov Heisenberg-positivity is NOT generic
+
+**§4 of this report** declares V_cov Heisenberg-positive on seed 1001 (`min eig(V_cov +
+iΩ/2) = +0.474`, `min ν = 0.981`) and frames this as "concrete positive evidence for B1's
+feasibility" with the implication that the bosonic-state interpretation is viable.
+
+**P3 result:** only **28.8%** of 600 random stable VAR(1) instances pass `min ν ≥ 1/2`.
+
+| K | Heisenberg-positive |
+|---|---|
+| 4 | 35.3% |
+| 6 | 29.3% |
+| 8 | 21.3% |
+| 12 | 29.3% |
+
+Seed 1001 was a lucky case. **Phase-4/4a O1's objection ("V_cov is generally not a valid
+bosonic covariance") is empirically confirmed.**
+
+**Impact on the conclusions above:**
+
+- The §0 TL;DR item 1 ("V_cov is *already* Heisenberg-positive") should read "V_cov is
+  Heisenberg-positive on seed 1001 but this is non-generic (29% of random instances);
+  the result is single-instance, not structural".
+- The §4 framing ("V_cov is Heisenberg-positive without any lift") is still accurate as
+  a per-instance statement but should not be read as evidence that B1's bosonic-state
+  framing holds generically.
+- The Williamson-eigenvalue discussion in §5 remains a correct per-instance computation
+  but loses its load-bearing structural role.
+
+**The Phase-2 Path β identification (§10) is unaffected** — the LHAW 2017 Theorem 2
+machinery applies to any positive V_ABC and doesn't need bosonic structure (see P5
+audit at `../Phase-3/p5_lami_haw_prior_art_audit.md`).
+
+### Correction 2 — the "ratio σ²_C / I_2 ≈ 0.943" claim was seed-1001-specific
+
+**§10 and §14 of this report** repeatedly highlight that the ratio σ²_C / I_2 = 0.943
+on seed 1001 is "close to 1" and present this as suggestive of a structural near-equality.
+
+**P4 result:** across the 600 instances, ratio mean = 1.75 ± 1.20, range [0.17, 12.5].
+Seed 1001's 0.943 was a 1σ outlier toward 1.
+
+| λ_max(M) bin | n | mean ratio | linear-Taylor median rel.err |
+|---|---|---|---|
+| [0, 0.01) | 18 | 1.77 | 0.003 |
+| [0.01, 0.05) | 81 | 1.55 | 0.013 |
+| [0.30, 0.60) | 82 | 1.37 | 0.172 |
+| ≥ 1.00 | 224 | 2.28 | 0.827 |
+
+**Impact on the conclusions above:**
+
+- The §10 framing of "σ²_C and I_2 are approximately equal up to weak-signal correction"
+  should be replaced by the exact Bregman-gap formula (P6 audit at
+  `../Phase-3/p6_bregman_info_geometry_audit.md`):
+  $$I_2 = \tfrac{1}{2}\,\mathrm{tr}(M) - \tfrac{1}{2}\,D_\text{ld}(B \| A), \quad M = \Delta\mathrm{Var}_\text{REM}\cdot A^{-1}.$$
+  σ²_C is proportional to `tr(ΔVar_REM)`, the trace-linear part. They are NOT numerically
+  proportional in general; they are two functionals of the same Bregman displacement on
+  the SPD cone.
+- The §11 "headline" statement ("σ²_C and I_2 are dual functionals via ΔVar_REM") is
+  correct; the §11 "the Mahalanobis-weighted σ²_C equals 2·I_2/N_total to leading order"
+  claim is also correct in the weak-signal limit, but the §11 phrase "Legendre-dual
+  coordinates" is overclaim (P6 §2): σ²_C and I_2 are *two functionals of one Bregman
+  displacement*, not Legendre-dual coordinates of one point.
+
+### Correction 3 — prior art
+
+The §11 framing positions the Phase-2 contribution as "first application of Lami-HAW
+machinery to forecasting". **P5 audit** (`../Phase-3/p5_lami_haw_prior_art_audit.md`)
+verified that Lami-Hirche-Adesso-Winter 2017 is **arXiv:1703.06149** (not 1703.02555,
+which we initially guessed), and that **Theorem 2** of that paper gives the five-way
+equivalence we describe (log-det CMI = 0 ⇔ Schur saturation ⇔ block-diagonal precision ⇔
+off-diagonal `X = Y C⁻¹ Z^T` ⇔ classical Gaussian Petz recovery).
+
+**What Phase-2 adds beyond LHAW:**
+(a) the trace-dual `σ²_C = (1/N) tr[ΔVar_REM]` — LHAW only compute the log-det side;
+(b) the weak-signal Taylor on eigenvalues of `M = ΔVar (Σ_ε)_REM^{-1}`;
+(c) **the dynamical reading: the LHAW classical Gaussian Petz map IS the VAR(1)
+one-step forecast restricted to REM** — the most paper-worthy contribution;
+(d) the σ²_{C,cross} signature mismatch as a sharp obstruction to B1b (§9, §12).
+
+### Recommended re-reading order after these corrections
+
+If you're reading this report cold, the corrections above mean the substance is:
+- §10 Path β: structural identification — correct (with the Bregman framing refinement).
+- §11 synthesis: headline framing — needs the "trace-linear + log-det functionals of one
+  Bregman displacement" language replacing "dual coordinates".
+- §4–§5 Heisenberg/Williamson: per-instance computations, valid; not load-bearing structurally.
+- §14 verdict: the "Feasibility theorem (V_cov is Heisenberg-positive for stable VAR(1))"
+  in Part 1 is now a known-false conjecture (29% only); replace by "Heisenberg-positivity
+  is non-generic — characterize the failure region (still publishable as obstruction)".
+  Part 2 (Structural Identification theorem) survives in the LHAW-grounded form, with
+  the Phase-2 novelties listed above.
+
+See `../FINDINGS.md` v2 for the current research state.
+
+---
+
+*End of Phase-2 / B1 symbolic verification report (v3, with Path β + post-prep
+corrections). The report's mathematical content is unchanged; the framing has been
+re-grounded in classical Gaussian information geometry (LHAW 2017 + Bregman / Burg-entropy
+SPD) following the P3-P6 probes.*

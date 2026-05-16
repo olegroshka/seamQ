@@ -5,7 +5,7 @@ differential. Repo: `seamQ`. Companion repo (seam paper, harness, σ²_C closed 
 `../seam-reproduction` (one level up). Harp source (data + pipelines): `../harp`.
 
 **Owner:** Oleg Roshka (`oleg.roshka.pp@gmail.com`).
-**Last index update:** 2026-05-16 (after Phase-3 — C5 supported on primary panel).
+**Last index update:** 2026-05-16 (after P1-P6 prep iteration; entering S2 v2).
 
 This file is the **session warm-up doc.** Read this first when opening a new session.
 It tells you what's where, what's done, what's next.
@@ -17,36 +17,42 @@ It tells you what's where, what's done, what's next.
 We are testing whether the seam paper's classical forecast-variance differential σ²_C
 admits a quantum-information identification (Branch B1 of the brainstorm seed).
 
-**Where we are right now (2026-05-16):**
+**Where we are right now (2026-05-16, post-prep-iteration):**
 
 - **Phase 1 (literature):** DONE for B1, B1b, B5, B2 sub-branches. See `Phase-1/`.
 - **Phase 2 (symbolic verification at K=4 seed 1001):** DONE. See
-  `Phase-2/2_B1_symbolic_verification_seed1001.md`. **Key result:** Path β identifies
-  σ²_C as the trace counterpart of a log-det Gaussian-QI invariant — the conditional
-  Rényi-2 MI `I_2(past_LOC : present_REM | past_REM)` on V_cov — via the *same*
-  Schur-complement matrix ΔVar_REM. Ratio σ²_C / I_2 = 0.943 on this seed. Heisenberg
-  positivity of V_cov holds without any ad-hoc lift.
-- **Phase 3 (empirical density-matrix diagnostic = brainstorm "Phase 0"):** **DONE.**
-  See `Phase-3/3_frame_incompatibility_diagnostic.md`. **Key result: C5 conjecture
-  SUPPORTED.** Pearson r = +0.91 (vs G1) and +0.93 (vs G0) between I_b and per-block
-  ΔR²_b on harp's primary panel; Spearman ρ = +1.00 vs G0 (perfect rank correlation).
-  Required reformulating the literal seed §4 definition (which is mathematically zero) —
-  ρ_g uses global-frame residuals, ρ_b uses block-frame residuals.
-- **Phase 4 (adversarial reviews of B1, B5, Phase-0):** DONE. See `Phase-4/`.
+  `Phase-2/2_B1_symbolic_verification_seed1001.md`. **Key result (post-prep correction):**
+  Path β identifies σ²_C as the trace-linear *dual* of a log-det Gaussian conditional MI
+  — the conditional Rényi-2 MI `I_2(past_LOC : present_REM | past_REM)` — via the
+  *same* Schur-complement matrix ΔVar_REM. The exact relation is
+  `I_2 = ½ tr(M) − ½ D_ld(B‖A)` (Bregman gap on the SPD cone). The seed-1001 ratio 0.943
+  was a 1σ outlier (P4: mean 1.75 across 600 instances). V_cov Heisenberg-positivity on
+  seed 1001 is also non-generic (P3: only 29% of random instances pass) — see §16 of the
+  Phase-2 report for the correction.
+- **Phase 3 (empirical density-matrix diagnostic = brainstorm "Phase 0"):** **DONE +
+  REPLICATED.** See `Phase-3/3_frame_incompatibility_diagnostic.md` (+ §10 post-prep
+  validation summary). C5 conjecture SUPPORTED on primary panel (Pearson r = +0.91) AND
+  on UK/EU held-out panel (r = +0.93, Spearman ρ = +1.00). Robust to metric choice (P2:
+  Bures, trace distance, KL all give r ≥ 0.6).
+- **Phase 4 (adversarial reviews of B1, B5, Phase-0):** DONE. See `Phase-4/`. Phase-4/4a
+  O1 ("V_cov not generically bosonic") was empirically CONFIRMED by P3.
+- **Prep iteration (P1-P6):** DONE. See `PREP_ITERATION.md`. Converted three uncertainty
+  axes from S2 (v1) into evidence-grade inputs for S2 (v2) and onwards.
 - **Phase 5 (effort calibration):** TODO. See `Phase-5/README.md`.
 - **Phase 6 (final 90-day plan synthesis):** TODO (Oleg-only). See `Phase-6/README.md`.
 
-**Next step (recommended):** With Phase-2 (B1 structural identification) AND Phase-3
-(C5 empirically supported) both delivering positive results, the natural next moves are:
-1. **Q-v-Phase3** — held-out UK/EU validation of the I_b diagnostic (half-day).
-2. **Q-i / Q-ii from Phase-2 §13** — generic-instance sweep for V_cov Heisenberg
-   positivity and σ²_C/I_2 ratio scaling (half-day).
-3. **B5 (TTN forecaster)** — given both upstream gates pass, the TTN branch is now
-   well-motivated. 3–4 week MVE.
+**Post-prep framing shift.** The seed v2 "bosonic-state interpretation of V_cov" is
+dropped (P3 killed it generically). The B1 paper headline becomes:
+**"Forecast-variance differentials as the trace-linear dual of Gaussian Rényi-2 conditional
+mutual information on the Burg-entropy SPD manifold; with the LHAW classical Gaussian
+Petz map dynamically interpretable as the VAR(1) one-step forecast restricted to REM."**
 
-Per the brainstorm seed §10 decision tree: both C5 (Phase-3) and B1-feasibility +
-B1a-structural (Phase-2) are GREEN. Proceed with the full 90-day plan (Phase-6
-synthesis).
+This is fully classical Gaussian information geometry — no bosonic / Heisenberg / symplectic
+structure needed. See `SEED_ERRATA.md` §B1 (post-prep additions) and `FINDINGS.md` (v2).
+
+**Next step.** Re-enter S2 with prep-iteration evidence (already in FINDINGS.md v2),
+proceed to S3 (decision tree → kept conjectures), S4 (adversarial responses), S5
+(executable plan). Both gates pass; the program is GREEN.
 
 ---
 
@@ -55,11 +61,11 @@ synthesis).
 | Folder | Maps to | Status | What lives here |
 |---|---|---|---|
 | `Phase-1/` | Protocol step 1 / Prompts 1a-1d | DONE | Literature deep dives (one per sub-branch) |
-| `Phase-2/` | Protocol step 2 / Prompt 2 | DONE | Symbolic verification at K=4 seed 1001 + code |
-| `Phase-3/` | Protocol step 3 / Prompt 3 | **DONE — C5 supported** | Empirical diagnostic on harp residuals (= brainstorm "Phase 0") |
-| `Phase-4/` | Protocol step 4 / Prompts 4a-4c | DONE | Adversarial reviews of B1, B5, Phase-0 |
+| `Phase-2/` | Protocol step 2 / Prompt 2 | DONE + P3, P4 sweep | Symbolic verification at K=4 seed 1001 + generic-K + ratio scaling |
+| `Phase-3/` | Protocol step 3 / Prompt 3 | **DONE + REPLICATED + ROBUST** | Empirical diagnostic on harp residuals + P1 UK/EU validation + P2 metric sensitivity + P5 + P6 audits |
+| `Phase-4/` | Protocol step 4 / Prompts 4a-4c | DONE | Adversarial reviews of B1, B5, Phase-0 (4a-O1 empirically confirmed by P3) |
 | `Phase-5/` | Protocol step 5 | TODO | Time/effort calibration |
-| `Phase-6/` | Protocol step 6 | TODO | Final 90-day plan synthesis (Oleg-only) |
+| `Phase-6/` | Protocol step 6 | TODO (S3-S5 protocol synthesis pending) | Final 90-day plan synthesis (Oleg-only) |
 | `harp/` | Source paper | reference | Companion paper PDF + TeX (the empirical anchor) |
 | `seam/` | Source paper | reference | Original seam paper PDF + TeX (the theoretical anchor) |
 
@@ -85,8 +91,9 @@ intentional — the protocol's six steps drive the folder numbering, and the bra
 |---|---|---|
 | `seam_harp_quantum_brainstorm_seed_v2.md` | The 28KB research brainstorm v2 — defines branches B1–B5, Phase 0, the 90-day plan. **The source of truth for the research framing.** Note: §4 contains a mathematical error documented in `SEED_ERRATA.md` — the literal formula evaluates to zero; the fix uses two residual streams. | Every session, at least skim §1, §2, §9. Also skim SEED_ERRATA.md. |
 | `seam_harp_quantum_executable_protocol.md` | The 26KB protocol that converts the brainstorm into 6 executable steps via Claude/GPT/Gemini differentiation. **The source of truth for the workflow.** | At the start of a new step; when in doubt about scope. |
-| `FINDINGS.md` | **One-page cross-phase rollup of headline findings (Phase-2 Path β + Phase-3 C5).** Read this for the current research state. | Every session, immediately after INDEX.md. |
-| `SEED_ERRATA.md` | Mathematical corrections and clarifications to the brainstorm seed v2 found during Phase-2/3 implementation. Required reading before editing the seed or starting Phase-6 synthesis. | When implementing the seed; before writing v3. |
+| `FINDINGS.md` | **One-page cross-phase rollup, v2 (post-prep-iteration).** Verdict table, headline findings, negative findings, B1 paper contribution map. | Every session, immediately after INDEX.md. |
+| `SEED_ERRATA.md` | Mathematical corrections and clarifications to the brainstorm seed v2 found during Phase-2/3/P1-P6. **Two BLOCKERs** (literal §4 formula = 0; V_cov NOT generically Heisenberg-positive). | When implementing the seed; before writing v3. |
+| `PREP_ITERATION.md` | Consolidated P1-P6 sub-experiment summary spanning Phase-2/ and Phase-3/ folders. | When picking up after the prep iteration. |
 | `INDEX.md` (this file) | Where things are. | First. |
 
 ### Source papers (the empirical / theoretical anchors)
@@ -109,39 +116,58 @@ intentional — the protocol's six steps drive the folder numbering, and the bra
 specific σ²_C / VAR(1) / harp combination is novel; the closest adjacent work exists for
 each branch but does not cover this synthesis.
 
-### Phase-2 — symbolic verification at K=4 seed 1001 (DONE, this session)
+### Phase-2 — symbolic verification at K=4 seed 1001 (DONE; + prep probes P3, P4)
 
 | File | Role |
 |---|---|
-| `Phase-2/2_B1_symbolic_verification_seed1001.md` | The main report. Read §0 (TL;DR) + §10 (Path β) + §14 (verdict). |
+| `Phase-2/2_B1_symbolic_verification_seed1001.md` | Main report. Read §0 (TL;DR) + §10 (Path β) + §14 (verdict) + **§16 (post-prep corrections)**. |
 | `Phase-2/phase2_seed1001.py` | Reproducible script. Runs in 0.02 s. `python docs/Phase-2/phase2_seed1001.py` from repo root. |
 | `Phase-2/phase2_seed1001_results.json` | All numerical outputs (exact rationals + floats + per-component breakdowns). |
 | `Phase-2/phase2_seed1001_log.txt` | Verbatim run log. |
+| `Phase-2/p3_p4_generic_K_sweep.py` | **P3+P4 sweep** — 600 random instances at K ∈ {4,6,8,12}; tests Heisenberg-positivity and ratio scaling. Runs in 0.94 s. |
+| `Phase-2/p3_p4_results.json` | All per-instance numerical data. |
+| `Phase-2/p3_heisenberg_scatter.png` | P3 scatter — min ν vs ρ(A), cond(Σ_ε). |
+| `Phase-2/p4_ratio_scaling_scatter.png` | P4 scatter — σ²_C/I_2 ratio vs λ_max(M). |
 
-**Headline finding from Phase-2 (Path β):**
+**Headline finding from Phase-2 (Path β), corrected with P4:**
 
 $$\sigma^2_C = \tfrac{1}{N}\,\mathrm{tr}\bigl[\Delta\mathrm{Var}_\text{REM}\bigr], \qquad I_2(\text{past LOC}:\text{present REM}\mid\text{past REM}) = \tfrac{1}{2}\,\log\det\!\bigl[I + \Delta\mathrm{Var}_\text{REM}\cdot(\Sigma_\varepsilon)_\text{REM}^{-1}\bigr]$$
 
-— two scalar functionals (trace, log-det) of the **same** Schur-complement matrix. Exact
-Schur identity verified to 0 residual. Ratio σ²_C / I_2 = 0.943 on seed 1001.
+— two functionals (trace, log-det) of the **same** Schur-complement matrix. Exact Schur
+identity verified in every instance. **The ratio σ²_C / I_2 is NOT a constant**
+(P4: mean 1.75 ± 1.20 across 600 instances; seed 1001's 0.943 was a 1σ outlier). The
+exact relation is the Bregman gap: `I_2 = ½ tr(M) − ½ D_ld(B‖A)`.
 
-### Phase-3 — empirical diagnostic (DONE — C5 supported)
+**Phase-2 P3 finding (negative, important):** V_cov is Heisenberg-positive in only
+**28.8%** of random VAR(1) instances. Seed 1001 was non-generic. This kills the
+"bosonic state interpretation" of V_cov but leaves the structural identification
+(via LHAW 2017 Theorem 2, which doesn't need bosonic structure) intact.
+
+### Phase-3 — empirical diagnostic (DONE + REPLICATED on UK/EU + metric-robust)
 
 | File | Role |
 |---|---|
-| `Phase-3/3_frame_incompatibility_diagnostic.md` | Main report. Read §1 (critical correction to seed §4), §4 (results), §5 (verdict). |
-| `Phase-3/phase3_diagnostic.py` | Reproducible script. ~400 lines; runs in 0.6 s. |
-| `Phase-3/phase3_diagnostic_results.json` | All numerical outputs. |
-| `Phase-3/phase3_diagnostic_log.txt` | Verbatim run log. |
-| `Phase-3/phase3_scatter.png` | I_b vs ΔR²_b scatter (4 panels, one per λ). |
-| `Phase-3/README.md` | Original spec; superseded by the report above. |
+| `Phase-3/3_frame_incompatibility_diagnostic.md` | Main report (primary panel). Read §1 (critical correction to seed §4), §4 (results), §5 (verdict), **§10 (post-prep validation summary)**. |
+| `Phase-3/phase3_diagnostic.py` | Primary-panel script. Runs in 0.6 s. |
+| `Phase-3/phase3_diagnostic_results.json`, `_log.txt`, `_scatter.png` | Outputs. |
+| `Phase-3/p1_uk_eu_validation.py` | **P1 — UK/EU held-out validation.** Runs in 0.7 s. |
+| `Phase-3/p1_uk_eu_results.json`, `_log.txt`, `_scatter.png` | P1 outputs. |
+| `Phase-3/p2_distance_measure_sensitivity.py` | **P2 — Bures vs trace distance vs KL across both panels.** Runs in 0.3 s. |
+| `Phase-3/p2_distance_sensitivity_results.json`, `_log.txt` | P2 outputs. |
+| `Phase-3/p5_lami_haw_prior_art_audit.md` | **P5 — agent audit of Lami-HAW 2017 prior art** (arXiv:1703.06149 Theorem 2). |
+| `Phase-3/p6_bregman_info_geometry_audit.md` | **P6 — agent audit of Bregman / Burg-entropy SPD framework**. |
+| `Phase-3/README.md` | Original spec; superseded by the main report. |
 
-**Headline finding:** I_b correlates with per-block harp gain ΔR²_b at **Pearson r ≈ +0.91**
-(vs G1 global-only) / **+0.93** (vs G0 pooled) at λ = 0.99; Spearman ρ = +1.00 vs G0.
-**C5 conjecture supported.** **Implementation note:** the literal brainstorm seed §4
-formula evaluates to identically zero (algebraic identity); the report documents the
-required reformulation using two distinct residual streams (global-frame pooled-AR(1) for
-ρ_g; block-frame block-AR(1) for ρ_b).
+**Headline (after prep):** I_b correlates with per-block harp gain ΔR²_b at
+**Pearson r = +0.91 / Spearman ρ = +1.00** on primary panel and at **+0.93 / +1.00** on
+UK/EU held-out panel. **6/6 (panel × distance-measure) combinations pass** (Bures, trace
+distance, quantum relative entropy all give r ≥ 0.6 on both panels). Mechanism-invariance
+verified: the largest-mismatch block changes across panels but the diagnostic tracks the
+change correctly.
+
+**Critical implementation note (from Phase-3 §1):** the literal brainstorm seed §4 formula
+evaluates to identically zero; the working version uses two distinct residual streams
+(global-frame pooled-AR for ρ_g; block-frame block-AR for ρ_b). See `SEED_ERRATA.md` §4.
 
 ### Phase-4 — adversarial reviews (DONE)
 
@@ -186,22 +212,24 @@ innovation noise term explicitly).
 
 ## How to "warm up" a new session
 
-Recommended cold-start reading order, 30-60 minutes:
+Recommended cold-start reading order, 45-75 minutes:
 
 1. **This file** (`INDEX.md`) — 5 min. Tells you what's where.
-2. **`FINDINGS.md`** — 5 min. One-page rollup of where we are; both gates passed.
-3. **`SEED_ERRATA.md`** — 5 min. Two BLOCKER-level corrections to the brainstorm seed
-   you must know about before reading the seed itself.
-4. **Brainstorm seed §1, §2, §3, §9** (`seam_harp_quantum_brainstorm_seed_v2.md`) — 15
-   min. The research framing.
-5. **Protocol §0–§2 and the prompt that maps to your current task**
-   (`seam_harp_quantum_executable_protocol.md`) — 5 min. The workflow.
-6. **Phase-2 §0 (TL;DR) + §10 (Path β) + §14 (verdict)**
+2. **`FINDINGS.md`** (v2, post-prep) — 10 min. One-page rollup of where we are.
+3. **`PREP_ITERATION.md`** — 10 min. The P1-P6 sub-experiments that converted S2 v1
+   uncertainties into evidence-grade inputs. **This is the most recent state.**
+4. **`SEED_ERRATA.md`** (v2, post-prep) — 10 min. Three BLOCKER-level items + several
+   CLARIFY items. Required reading before treating the brainstorm seed as ground truth.
+5. **Brainstorm seed §1, §2, §3, §9** (`seam_harp_quantum_brainstorm_seed_v2.md`) — 15
+   min. The research framing as originally proposed (with corrections in SEED_ERRATA).
+6. **Protocol §0–§3** (`seam_harp_quantum_executable_protocol.md`) — 5 min. The workflow;
+   §3 is the S1-S5 synthesis sequence we're now entering.
+7. **Phase-2 §0 + §10 + §14 + §16 (post-prep correction)**
    (`Phase-2/2_B1_symbolic_verification_seed1001.md`) — 10 min. B1 status.
-7. **Phase-3 §1 (critical correction) + §4 (results) + §5 (verdict)**
+8. **Phase-3 §1 + §4 + §5 + §10 (post-prep validation summary)**
    (`Phase-3/3_frame_incompatibility_diagnostic.md`) — 10 min. C5 status.
-8. **The Phase-N/README.md for your current step** — 5 min.
-9. **Skim the adversarial review for your current branch** (`Phase-4/4*.md`) — 5 min.
+9. **Phase-N/README.md for your current step** — 5 min.
+10. **Skim adversarial review for your current branch** (`Phase-4/4*.md`) — 5 min.
 
 After this you have enough context to do useful work on any sub-branch.
 
