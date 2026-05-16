@@ -2,10 +2,10 @@
 
 **Project:** quantum-information reformulation of the seam paper's σ²_C forecast-variance
 differential. Repo: `seamQ`. Companion repo (seam paper, harness, σ²_C closed form):
-`../seam-reproduction` (one level up).
+`../seam-reproduction` (one level up). Harp source (data + pipelines): `../harp`.
 
 **Owner:** Oleg Roshka (`oleg.roshka.pp@gmail.com`).
-**Last index update:** 2026-05-16 (after Phase-2 with Path β).
+**Last index update:** 2026-05-16 (after Phase-3 — C5 supported on primary panel).
 
 This file is the **session warm-up doc.** Read this first when opening a new session.
 It tells you what's where, what's done, what's next.
@@ -26,31 +26,42 @@ admits a quantum-information identification (Branch B1 of the brainstorm seed).
   Rényi-2 MI `I_2(past_LOC : present_REM | past_REM)` on V_cov — via the *same*
   Schur-complement matrix ΔVar_REM. Ratio σ²_C / I_2 = 0.943 on this seed. Heisenberg
   positivity of V_cov holds without any ad-hoc lift.
-- **Phase 3 (empirical diagnostic / brainstorm "Phase 0"):** TODO. See `Phase-3/README.md`.
+- **Phase 3 (empirical density-matrix diagnostic = brainstorm "Phase 0"):** **DONE.**
+  See `Phase-3/3_frame_incompatibility_diagnostic.md`. **Key result: C5 conjecture
+  SUPPORTED.** Pearson r = +0.91 (vs G1) and +0.93 (vs G0) between I_b and per-block
+  ΔR²_b on harp's primary panel; Spearman ρ = +1.00 vs G0 (perfect rank correlation).
+  Required reformulating the literal seed §4 definition (which is mathematically zero) —
+  ρ_g uses global-frame residuals, ρ_b uses block-frame residuals.
 - **Phase 4 (adversarial reviews of B1, B5, Phase-0):** DONE. See `Phase-4/`.
 - **Phase 5 (effort calibration):** TODO. See `Phase-5/README.md`.
 - **Phase 6 (final 90-day plan synthesis):** TODO (Oleg-only). See `Phase-6/README.md`.
 
-**Next step (recommended):** the Q-i / Q-ii sweep from `Phase-2/2_B1_symbolic_verification_seed1001.md`
-§13 — run 50–500 random VAR(1) instances at K ∈ {4,6,8,12} to (i) confirm V_cov is
-generically Heisenberg-positive, and (ii) quantify how `σ²_C / I_2(A:C|B)` ratio scales
-with signal strength. Half a day of focused work; either confirms Part-1 + Part-2 of the
-proposed short paper, or characterizes a failure region (still publishable).
+**Next step (recommended):** With Phase-2 (B1 structural identification) AND Phase-3
+(C5 empirically supported) both delivering positive results, the natural next moves are:
+1. **Q-v-Phase3** — held-out UK/EU validation of the I_b diagnostic (half-day).
+2. **Q-i / Q-ii from Phase-2 §13** — generic-instance sweep for V_cov Heisenberg
+   positivity and σ²_C/I_2 ratio scaling (half-day).
+3. **B5 (TTN forecaster)** — given both upstream gates pass, the TTN branch is now
+   well-motivated. 3–4 week MVE.
+
+Per the brainstorm seed §10 decision tree: both C5 (Phase-3) and B1-feasibility +
+B1a-structural (Phase-2) are GREEN. Proceed with the full 90-day plan (Phase-6
+synthesis).
 
 ---
 
 ## Naming conventions
 
-| Folder | Maps to | What lives here |
-|---|---|---|
-| `Phase-1/` | Protocol step 1 / Prompts 1a-1d | Literature deep dives (one per sub-branch) |
-| `Phase-2/` | Protocol step 2 / Prompt 2 | Symbolic verification at K=4 seed 1001 + code |
-| `Phase-3/` | Protocol step 3 / Prompt 3 | Empirical diagnostic implementation (= brainstorm "Phase 0") |
-| `Phase-4/` | Protocol step 4 / Prompts 4a-4c | Adversarial reviews of B1, B5, Phase-0 |
-| `Phase-5/` | Protocol step 5 | Time/effort calibration |
-| `Phase-6/` | Protocol step 6 | Final 90-day plan synthesis (Oleg-only) |
-| `harp/` | Source paper | Companion paper PDF + TeX (the empirical anchor) |
-| `seam/` | Source paper | Original seam paper PDF + TeX (the theoretical anchor) |
+| Folder | Maps to | Status | What lives here |
+|---|---|---|---|
+| `Phase-1/` | Protocol step 1 / Prompts 1a-1d | DONE | Literature deep dives (one per sub-branch) |
+| `Phase-2/` | Protocol step 2 / Prompt 2 | DONE | Symbolic verification at K=4 seed 1001 + code |
+| `Phase-3/` | Protocol step 3 / Prompt 3 | **DONE — C5 supported** | Empirical diagnostic on harp residuals (= brainstorm "Phase 0") |
+| `Phase-4/` | Protocol step 4 / Prompts 4a-4c | DONE | Adversarial reviews of B1, B5, Phase-0 |
+| `Phase-5/` | Protocol step 5 | TODO | Time/effort calibration |
+| `Phase-6/` | Protocol step 6 | TODO | Final 90-day plan synthesis (Oleg-only) |
+| `harp/` | Source paper | reference | Companion paper PDF + TeX (the empirical anchor) |
+| `seam/` | Source paper | reference | Original seam paper PDF + TeX (the theoretical anchor) |
 
 **File names:** `snake_case_lowercase.md` (e.g., `1a_gaussian_QI_literature.md`,
 `2_B1_symbolic_verification_seed1001.md`, `4a_adversarial_review_B1.md`).
@@ -112,15 +123,23 @@ $$\sigma^2_C = \tfrac{1}{N}\,\mathrm{tr}\bigl[\Delta\mathrm{Var}_\text{REM}\bigr
 — two scalar functionals (trace, log-det) of the **same** Schur-complement matrix. Exact
 Schur identity verified to 0 residual. Ratio σ²_C / I_2 = 0.943 on seed 1001.
 
-### Phase-3 — empirical diagnostic (TODO)
+### Phase-3 — empirical diagnostic (DONE — C5 supported)
 
-| File | Status |
+| File | Role |
 |---|---|
-| `Phase-3/README.md` | Specifies what to build; the I_b(t) Bures-fidelity diagnostic on harp residuals (= brainstorm seed §4 "Phase 0"). |
+| `Phase-3/3_frame_incompatibility_diagnostic.md` | Main report. Read §1 (critical correction to seed §4), §4 (results), §5 (verdict). |
+| `Phase-3/phase3_diagnostic.py` | Reproducible script. ~400 lines; runs in 0.6 s. |
+| `Phase-3/phase3_diagnostic_results.json` | All numerical outputs. |
+| `Phase-3/phase3_diagnostic_log.txt` | Verbatim run log. |
+| `Phase-3/phase3_scatter.png` | I_b vs ΔR²_b scatter (4 panels, one per λ). |
+| `Phase-3/README.md` | Original spec; superseded by the report above. |
 
-Needs harp residuals from `../seam-reproduction/` (or harp companion repo). Acceptance:
-Pearson r ≥ 0.6 between I_b and per-block ΔR²_b across blocks. Half-day of work once
-inputs are located.
+**Headline finding:** I_b correlates with per-block harp gain ΔR²_b at **Pearson r ≈ +0.91**
+(vs G1 global-only) / **+0.93** (vs G0 pooled) at λ = 0.99; Spearman ρ = +1.00 vs G0.
+**C5 conjecture supported.** **Implementation note:** the literal brainstorm seed §4
+formula evaluates to identically zero (algebraic identity); the report documents the
+required reformulation using two distinct residual streams (global-frame pooled-AR(1) for
+ρ_g; block-frame block-AR(1) for ρ_b).
 
 ### Phase-4 — adversarial reviews (DONE)
 

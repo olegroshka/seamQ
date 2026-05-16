@@ -1,0 +1,119 @@
+====================================================================================================
+ Phase 3 — Frame-incompatibility diagnostic I_b(t) on harp residuals
+ (brainstorm seed v2 §4; Conjecture C5 testing)
+====================================================================================================
+
+Panel loaded: 84 quarters × 93 actors
+Date range: 2005-01-01 to 2025-10-01
+
+Blocks (full panel):
+  SEC_diversified           N=23
+  LAYER_macro_inst          N=11
+  MERGED_tech_health        N=25
+  REMAINDER                 N=34
+
+Per-block harp gain Delta R²_b (M2 mixture − G1 global-only, averaged over 10 windows):
+  SEC_diversified           ΔR² = +0.05733  (std 0.05835)
+  LAYER_macro_inst          ΔR² = +0.04037  (std 0.05732)
+  MERGED_tech_health        ΔR² = +0.12736  (std 0.04755)
+  REMAINDER                 ΔR² = +0.00000  (std 0.00000)
+
+  (alternative: M2 − G0 pooled baseline)
+  SEC_diversified           ΔR² = +0.03442
+  LAYER_macro_inst          ΔR² = +0.08922
+  MERGED_tech_health        ΔR² = +0.25442
+  REMAINDER                 ΔR² = +0.02358
+
+Computing I_b at end-of-training for each window × λ × block...
+  Training window: 5 years before test year
+  Lambdas swept: [0.85, 0.9, 0.95, 0.99]
+  Test years: [2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024]
+
+  Design note: ρ_g uses GLOBAL-frame residuals (pooled-AR(1)); ρ_b uses
+  BLOCK-frame residuals (block-specific AR(1)). The diagnostic measures how
+  the global frame mismatches the block frame on each block — non-trivial only
+  because the residual streams differ. Using the *same* residuals for both ρ_g and
+  ρ_b makes I_b ≡ 0 algebraically (verified: block submatrix of M_g = block-restricted
+  M_b before normalization, so N[P_b ρ_g P_b] = ρ_b exactly).
+  ty=2015: N=92, T_resid=19, ρ_pool=+0.4235, ρ_b={'SEC_diversified': '+0.635', 'LAYER_macro_inst': '+0.609', 'MERGED_tech_health': '+0.087', 'REMAINDER': '+0.310'}, blocks={'SEC_diversified': 23, 'LAYER_macro_inst': 11, 'MERGED_tech_health': 25, 'REMAINDER': 33}
+  ty=2016: N=92, T_resid=19, ρ_pool=+0.4032, ρ_b={'SEC_diversified': '+0.558', 'LAYER_macro_inst': '+0.674', 'MERGED_tech_health': '+0.038', 'REMAINDER': '+0.427'}, blocks={'SEC_diversified': 23, 'LAYER_macro_inst': 11, 'MERGED_tech_health': 25, 'REMAINDER': 33}
+  ty=2017: N=92, T_resid=19, ρ_pool=+0.4760, ρ_b={'SEC_diversified': '+0.630', 'LAYER_macro_inst': '+0.742', 'MERGED_tech_health': '+0.097', 'REMAINDER': '+0.513'}, blocks={'SEC_diversified': 23, 'LAYER_macro_inst': 11, 'MERGED_tech_health': 25, 'REMAINDER': 33}
+  ty=2018: N=92, T_resid=19, ρ_pool=+0.5245, ρ_b={'SEC_diversified': '+0.681', 'LAYER_macro_inst': '+0.745', 'MERGED_tech_health': '+0.112', 'REMAINDER': '+0.544'}, blocks={'SEC_diversified': 23, 'LAYER_macro_inst': 11, 'MERGED_tech_health': 25, 'REMAINDER': 33}
+  ty=2019: N=92, T_resid=19, ρ_pool=+0.5119, ρ_b={'SEC_diversified': '+0.683', 'LAYER_macro_inst': '+0.700', 'MERGED_tech_health': '+0.125', 'REMAINDER': '+0.492'}, blocks={'SEC_diversified': 23, 'LAYER_macro_inst': 11, 'MERGED_tech_health': 25, 'REMAINDER': 33}
+  ty=2020: N=92, T_resid=19, ρ_pool=+0.4787, ρ_b={'SEC_diversified': '+0.656', 'LAYER_macro_inst': '+0.721', 'MERGED_tech_health': '+0.105', 'REMAINDER': '+0.419'}, blocks={'SEC_diversified': 23, 'LAYER_macro_inst': 11, 'MERGED_tech_health': 25, 'REMAINDER': 33}
+  ty=2021: N=93, T_resid=19, ρ_pool=+0.4661, ρ_b={'SEC_diversified': '+0.621', 'LAYER_macro_inst': '+0.700', 'MERGED_tech_health': '+0.145', 'REMAINDER': '+0.413'}, blocks={'SEC_diversified': 23, 'LAYER_macro_inst': 11, 'MERGED_tech_health': 25, 'REMAINDER': 34}
+  ty=2022: N=93, T_resid=19, ρ_pool=+0.4666, ρ_b={'SEC_diversified': '+0.625', 'LAYER_macro_inst': '+0.593', 'MERGED_tech_health': '+0.163', 'REMAINDER': '+0.459'}, blocks={'SEC_diversified': 23, 'LAYER_macro_inst': 11, 'MERGED_tech_health': 25, 'REMAINDER': 34}
+  ty=2023: N=93, T_resid=19, ρ_pool=+0.5148, ρ_b={'SEC_diversified': '+0.677', 'LAYER_macro_inst': '+0.671', 'MERGED_tech_health': '+0.114', 'REMAINDER': '+0.490'}, blocks={'SEC_diversified': 23, 'LAYER_macro_inst': 11, 'MERGED_tech_health': 25, 'REMAINDER': 34}
+  ty=2024: N=93, T_resid=19, ρ_pool=+0.5335, ρ_b={'SEC_diversified': '+0.684', 'LAYER_macro_inst': '+0.833', 'MERGED_tech_health': '+0.076', 'REMAINDER': '+0.462'}, blocks={'SEC_diversified': 23, 'LAYER_macro_inst': 11, 'MERGED_tech_health': 25, 'REMAINDER': 34}
+
+Averaging I_b across 10 rolling windows per (block, λ):
+
+  I_b  (1 - Bures fidelity) by λ × block:
+                              λ=0.85  λ=0.90  λ=0.95  λ=0.99
+    SEC_diversified           0.01578  0.01456  0.01386  0.01374
+    LAYER_macro_inst          0.03662  0.03200  0.02857  0.02682
+    MERGED_tech_health        0.04965  0.04621  0.04419  0.04380
+    REMAINDER                 0.00113  0.00108  0.00106  0.00108
+
+  ΔR²_b (M2 − G1) per block (for correlation):
+    SEC_diversified           ΔR² = +0.05733
+    LAYER_macro_inst          ΔR² = +0.04037
+    MERGED_tech_health        ΔR² = +0.12736
+    REMAINDER                 ΔR² = +0.00000
+
+====================================================================================================
+ Correlation of I_b vs ΔR²_b across 4 blocks
+====================================================================================================
+
+  λ = 0.85:
+    I_b values:           [0.01578, 0.03662, 0.04965, 0.00113]
+    ΔR²_b (M2-G1):        [+0.05733, +0.04037, +0.12736, +0.00000]
+    ΔR²_b (M2-G0):        [+0.03442, +0.08922, +0.25442, +0.02358]
+    Pearson  r (vs G1) = +0.8438, p = 0.1562
+    Spearman ρ (vs G1) = +0.8000, p = 0.2000
+    Pearson  r (vs G0) = +0.8857
+    Spearman ρ (vs G0) = +1.0000
+
+  λ = 0.90:
+    I_b values:           [0.01456, 0.03200, 0.04621, 0.00108]
+    ΔR²_b (M2-G1):        [+0.05733, +0.04037, +0.12736, +0.00000]
+    ΔR²_b (M2-G0):        [+0.03442, +0.08922, +0.25442, +0.02358]
+    Pearson  r (vs G1) = +0.8673, p = 0.1327
+    Spearman ρ (vs G1) = +0.8000, p = 0.2000
+    Pearson  r (vs G0) = +0.9045
+    Spearman ρ (vs G0) = +1.0000
+
+  λ = 0.95:
+    I_b values:           [0.01386, 0.02857, 0.04419, 0.00106]
+    ΔR²_b (M2-G1):        [+0.05733, +0.04037, +0.12736, +0.00000]
+    ΔR²_b (M2-G0):        [+0.03442, +0.08922, +0.25442, +0.02358]
+    Pearson  r (vs G1) = +0.8901, p = 0.1099
+    Spearman ρ (vs G1) = +0.8000, p = 0.2000
+    Pearson  r (vs G0) = +0.9217
+    Spearman ρ (vs G0) = +1.0000
+
+  λ = 0.99:
+    I_b values:           [0.01374, 0.02682, 0.04380, 0.00108]
+    ΔR²_b (M2-G1):        [+0.05733, +0.04037, +0.12736, +0.00000]
+    ΔR²_b (M2-G0):        [+0.03442, +0.08922, +0.25442, +0.02358]
+    Pearson  r (vs G1) = +0.9063, p = 0.0937
+    Spearman ρ (vs G1) = +0.8000, p = 0.2000
+    Pearson  r (vs G0) = +0.9330
+    Spearman ρ (vs G0) = +1.0000
+
+====================================================================================================
+ Verdict — Conjecture C5
+====================================================================================================
+  Best Pearson r vs G1 (M2−G1):  +0.9063 (at λ = 0.99)
+  Best Pearson r vs G0 (M2−G0):  +0.9330 (at λ = 0.99)
+
+  PASS: r ≥ 0.6 achieved in at least one λ setting. C5 supported.
+  → Phase 3 PASSES. Green-light for the rest of the quantum program.
+
+  Caveats: 4 blocks total (only 4 data points for the correlation).
+  Bootstrap CI on r would help; multiple-testing correction across 4 λ values is
+  not applied (the conjecture is explicitly "at least one λ", so this is sweep-by-design).
+
+Scatter plot saved: C:\Users\olegr\PycharmProjects\seamQ\docs\Phase-3\phase3_scatter.png
+
+JSON results saved: C:\Users\olegr\PycharmProjects\seamQ\docs\Phase-3\phase3_diagnostic_results.json
