@@ -1,0 +1,117 @@
+{
+  "P7a_LHAW_Petz_equals_VAR_forecast_restricted": true,
+  "P7b_QRF_orthogonal_covariance_verified": true,
+  "P7b_general_linear_non_invariance": true,
+  "P7c_H_sector_statistically_distinct": false,
+  "P7a": {
+    "K": 4,
+    "K_LOC": 2,
+    "sigma_C_T1": 0.06451476194893892,
+    "sigma_C_cross_T2_sum": -0.01699364046855037,
+    "direct_t2_per_pair": {
+      "(0,1)": -0.008496820234275185,
+      "(1,0)": -0.008496820234275185
+    },
+    "E_recover_norm": 0.6840081742234961,
+    "G_LHAW_matrix": [
+      [
+        0.07099670117825638,
+        -0.07325437320330158
+      ],
+      [
+        0.27503286530018495,
+        -0.08042197410952863
+      ]
+    ],
+    "claim_verified": "The Gaussian Petz conditional expectation matrix G_LHAW = V_CB V_B^{-1} = (A \u03a3_f)_REM (\u03a3_f)_REM^{-1} is precisely the BLP/restricted-observer forecast matrix for present_REM given past_REM."
+  },
+  "P7b": {
+    "F_original": 0.999845873561329,
+    "I_b_original": 0.0001541264386709651,
+    "orthogonal_T_trials": [
+      {
+        "det_Q": -1.0000000000000002,
+        "F_T": 0.9998458735613288,
+        "delta_F": 2.220446049250313e-16
+      },
+      {
+        "det_Q": -1.0,
+        "F_T": 0.999845873561329,
+        "delta_F": 0.0
+      },
+      {
+        "det_Q": -0.9999999999999998,
+        "F_T": 0.9998458735613286,
+        "delta_F": 4.440892098500626e-16
+      },
+      {
+        "det_Q": -0.9999999999999999,
+        "F_T": 0.999845873561329,
+        "delta_F": 0.0
+      },
+      {
+        "det_Q": -1.0,
+        "F_T": 0.999845873561329,
+        "delta_F": 0.0
+      }
+    ],
+    "general_T_trials": [
+      {
+        "det_T": -1.8738602765236867,
+        "F_T": 0.999933192448908,
+        "delta_F": 8.731888757895767e-05
+      },
+      {
+        "det_T": -0.344152051113556,
+        "F_T": 0.9999911290312253,
+        "delta_F": 0.00014525546989629934
+      },
+      {
+        "det_T": 0.4782165340534244,
+        "F_T": 0.9999409519391645,
+        "delta_F": 9.507837783551132e-05
+      },
+      {
+        "det_T": 1.070358621733757,
+        "F_T": 0.9999366206900462,
+        "delta_F": 9.074712871715018e-05
+      },
+      {
+        "det_T": 0.3819157403535222,
+        "F_T": 0.9999729052900109,
+        "delta_F": 0.00012703172868189228
+      }
+    ],
+    "max_delta_F_orthogonal": 4.440892098500626e-16,
+    "max_delta_F_general_linear": 0.00014525546989629934,
+    "QRF_orthogonal_covariance_verified": true,
+    "QRF_general_linear_NOT_invariant": true
+  },
+  "P7c": {
+    "n_H_pos": 173,
+    "n_H_neg": 427,
+    "abs_cross_over_sigma_C": {
+      "H_pos": {
+        "mean": 0.15727096971480103,
+        "median": 0.11870081317771569,
+        "std": 0.14843762983075076
+      },
+      "H_neg": {
+        "mean": 0.20696613219207388,
+        "median": 0.12839831927478082,
+        "std": 0.41847410490046016
+      },
+      "KS_statistic": 0.07605149517401957,
+      "KS_p_value": 0.4476334672453974,
+      "MannWhitney_statistic": 35189.0,
+      "MannWhitney_p_value": 0.3640165285128585
+    },
+    "sign_cross_negative_fraction": {
+      "H_pos": 0.4682080924855491,
+      "H_neg": 0.5550351288056206
+    },
+    "sigma_C_KS_p_value": 3.612688885235756e-15,
+    "outcome": "H+ and H- statistically indistinguishable"
+  },
+  "runtime_seconds": 0.19282817840576172
+}

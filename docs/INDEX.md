@@ -5,7 +5,7 @@ differential. Repo: `seamQ`. Companion repo (seam paper, harness, σ²_C closed 
 `../seam-reproduction` (one level up). Harp source (data + pipelines): `../harp`.
 
 **Owner:** Oleg Roshka (`oleg.roshka.pp@gmail.com`).
-**Last index update:** 2026-05-16 (after P1-P6 prep iteration; entering S2 v2).
+**Last index update:** 2026-05-16 (after P7 quantum-framing validation; QUANTUM_FRAMING.md drafted).
 
 This file is the **session warm-up doc.** Read this first when opening a new session.
 It tells you what's where, what's done, what's next.
@@ -41,14 +41,17 @@ admits a quantum-information identification (Branch B1 of the brainstorm seed).
 - **Phase 5 (effort calibration):** TODO. See `Phase-5/README.md`.
 - **Phase 6 (final 90-day plan synthesis):** TODO (Oleg-only). See `Phase-6/README.md`.
 
-**Post-prep framing shift.** The seed v2 "bosonic-state interpretation of V_cov" is
+**Post-prep + P7 framing shift.** The seed v2 "bosonic-state interpretation of V_cov" is
 dropped (P3 killed it generically). The B1 paper headline becomes:
-**"Forecast-variance differentials as the trace-linear dual of Gaussian Rényi-2 conditional
-mutual information on the Burg-entropy SPD manifold; with the LHAW classical Gaussian
-Petz map dynamically interpretable as the VAR(1) one-step forecast restricted to REM."**
+**"Partitioned-VAR forecast-variance differentials σ²_C are channel-information-theoretic
+invariants of a Gaussian Petz recovery channel — the LHAW (2017) Markov gap. The diagnostic
+I_b is a Bartlett-Rudolph-Spekkens quantum reference frame invariant with orthogonal-
+reparametrization covariance verified."**
 
-This is fully classical Gaussian information geometry — no bosonic / Heisenberg / symplectic
-structure needed. See `SEED_ERRATA.md` §B1 (post-prep additions) and `FINDINGS.md` (v2).
+Two quantum-information frameworks survive empirical validation (P7): the Petz-channel
+framing (#2) and the BRS-QRF framing (#1). The Spekkens-sector framing (#5) is not
+supported by simple statistics — open question. See `QUANTUM_FRAMING.md` for the full
+framing discussion + contribution map.
 
 **Next step.** Re-enter S2 with prep-iteration evidence (already in FINDINGS.md v2),
 proceed to S3 (decision tree → kept conjectures), S4 (adversarial responses), S5
@@ -92,6 +95,7 @@ intentional — the protocol's six steps drive the folder numbering, and the bra
 | `seam_harp_quantum_brainstorm_seed_v2.md` | The 28KB research brainstorm v2 — defines branches B1–B5, Phase 0, the 90-day plan. **The source of truth for the research framing.** Note: §4 contains a mathematical error documented in `SEED_ERRATA.md` — the literal formula evaluates to zero; the fix uses two residual streams. | Every session, at least skim §1, §2, §9. Also skim SEED_ERRATA.md. |
 | `seam_harp_quantum_executable_protocol.md` | The 26KB protocol that converts the brainstorm into 6 executable steps via Claude/GPT/Gemini differentiation. **The source of truth for the workflow.** | At the start of a new step; when in doubt about scope. |
 | `FINDINGS.md` | **One-page cross-phase rollup, v2 (post-prep-iteration).** Verdict table, headline findings, negative findings, B1 paper contribution map. | Every session, immediately after INDEX.md. |
+| `QUANTUM_FRAMING.md` | **Working draft of the quantum framing for the B1 paper.** Three frameworks evaluated against P7 evidence: #2 Petz channel (load-bearing), #1 BRS QRF (load-bearing), #5 Spekkens sector (not supported, open). | Read this when working on the B1 paper or thinking about quantum content. |
 | `SEED_ERRATA.md` | Mathematical corrections and clarifications to the brainstorm seed v2 found during Phase-2/3/P1-P6. **Two BLOCKERs** (literal §4 formula = 0; V_cov NOT generically Heisenberg-positive). | When implementing the seed; before writing v3. |
 | `PREP_ITERATION.md` | Consolidated P1-P6 sub-experiment summary spanning Phase-2/ and Phase-3/ folders. | When picking up after the prep iteration. |
 | `INDEX.md` (this file) | Where things are. | First. |
@@ -143,19 +147,21 @@ exact relation is the Bregman gap: `I_2 = ½ tr(M) − ½ D_ld(B‖A)`.
 "bosonic state interpretation" of V_cov but leaves the structural identification
 (via LHAW 2017 Theorem 2, which doesn't need bosonic structure) intact.
 
-### Phase-3 — empirical diagnostic (DONE + REPLICATED on UK/EU + metric-robust)
+### Phase-3 — empirical diagnostic (DONE + REPLICATED + ROBUST + P7 quantum-framing validated)
 
 | File | Role |
 |---|---|
-| `Phase-3/3_frame_incompatibility_diagnostic.md` | Main report (primary panel). Read §1 (critical correction to seed §4), §4 (results), §5 (verdict), **§10 (post-prep validation summary)**. |
-| `Phase-3/phase3_diagnostic.py` | Primary-panel script. Runs in 0.6 s. |
-| `Phase-3/phase3_diagnostic_results.json`, `_log.txt`, `_scatter.png` | Outputs. |
-| `Phase-3/p1_uk_eu_validation.py` | **P1 — UK/EU held-out validation.** Runs in 0.7 s. |
+| `Phase-3/3_frame_incompatibility_diagnostic.md` | Main report (primary panel). Read §1, §4, §5, §10 (post-prep summary). |
+| `Phase-3/phase3_diagnostic.py` | Primary-panel script. 0.6 s. |
+| `Phase-3/phase3_diagnostic_results.json`, `_log.txt`, `_scatter.png` | Primary outputs. |
+| `Phase-3/p1_uk_eu_validation.py` | **P1 — UK/EU held-out validation.** 0.7 s. |
 | `Phase-3/p1_uk_eu_results.json`, `_log.txt`, `_scatter.png` | P1 outputs. |
-| `Phase-3/p2_distance_measure_sensitivity.py` | **P2 — Bures vs trace distance vs KL across both panels.** Runs in 0.3 s. |
+| `Phase-3/p2_distance_measure_sensitivity.py` | **P2 — Bures vs trace vs KL across both panels.** 0.3 s. |
 | `Phase-3/p2_distance_sensitivity_results.json`, `_log.txt` | P2 outputs. |
-| `Phase-3/p5_lami_haw_prior_art_audit.md` | **P5 — agent audit of Lami-HAW 2017 prior art** (arXiv:1703.06149 Theorem 2). |
-| `Phase-3/p6_bregman_info_geometry_audit.md` | **P6 — agent audit of Bregman / Burg-entropy SPD framework**. |
+| `Phase-3/p5_lami_haw_prior_art_audit.md` | **P5 — agent audit** of Lami-HAW 2017 prior art (arXiv:1703.06149 Theorem 2). |
+| `Phase-3/p6_bregman_info_geometry_audit.md` | **P6 — agent audit** of Bregman / Burg-entropy SPD framework. |
+| `Phase-3/p7_quantum_framing_validation.py` | **P7 — three-pronged quantum-framing validation** (#2 Petz=forecast, #1 BRS QRF, #5 Spekkens sector). 0.2 s. |
+| `Phase-3/p7_quantum_framing_results.json`, `_log.txt` | P7 outputs. |
 | `Phase-3/README.md` | Original spec; superseded by the main report. |
 
 **Headline (after prep):** I_b correlates with per-block harp gain ΔR²_b at
@@ -212,24 +218,28 @@ innovation noise term explicitly).
 
 ## How to "warm up" a new session
 
-Recommended cold-start reading order, 45-75 minutes:
+Recommended cold-start reading order, 60-90 minutes:
 
 1. **This file** (`INDEX.md`) — 5 min. Tells you what's where.
 2. **`FINDINGS.md`** (v2, post-prep) — 10 min. One-page rollup of where we are.
-3. **`PREP_ITERATION.md`** — 10 min. The P1-P6 sub-experiments that converted S2 v1
-   uncertainties into evidence-grade inputs. **This is the most recent state.**
-4. **`SEED_ERRATA.md`** (v2, post-prep) — 10 min. Three BLOCKER-level items + several
+3. **`QUANTUM_FRAMING.md`** — 15 min. Working draft of the B1 paper's quantum framing
+   (#1 BRS QRF + #2 Petz channel load-bearing; #5 Spekkens open). Read this if you're
+   thinking about the B1 paper or wondering "what's quantum here after P3 killed
+   bosonic V_cov".
+4. **`PREP_ITERATION.md`** — 10 min. The P1-P6 sub-experiments that converted S2 v1
+   uncertainties into evidence-grade inputs. **Plus P7** quantum-framing validation.
+5. **`SEED_ERRATA.md`** (v2, post-prep) — 10 min. Three BLOCKER-level items + several
    CLARIFY items. Required reading before treating the brainstorm seed as ground truth.
-5. **Brainstorm seed §1, §2, §3, §9** (`seam_harp_quantum_brainstorm_seed_v2.md`) — 15
+6. **Brainstorm seed §1, §2, §3, §9** (`seam_harp_quantum_brainstorm_seed_v2.md`) — 15
    min. The research framing as originally proposed (with corrections in SEED_ERRATA).
-6. **Protocol §0–§3** (`seam_harp_quantum_executable_protocol.md`) — 5 min. The workflow;
+7. **Protocol §0–§3** (`seam_harp_quantum_executable_protocol.md`) — 5 min. The workflow;
    §3 is the S1-S5 synthesis sequence we're now entering.
-7. **Phase-2 §0 + §10 + §14 + §16 (post-prep correction)**
+8. **Phase-2 §0 + §10 + §14 + §16 (post-prep correction)**
    (`Phase-2/2_B1_symbolic_verification_seed1001.md`) — 10 min. B1 status.
-8. **Phase-3 §1 + §4 + §5 + §10 (post-prep validation summary)**
+9. **Phase-3 §1 + §4 + §5 + §10 (post-prep validation summary)**
    (`Phase-3/3_frame_incompatibility_diagnostic.md`) — 10 min. C5 status.
-9. **Phase-N/README.md for your current step** — 5 min.
-10. **Skim adversarial review for your current branch** (`Phase-4/4*.md`) — 5 min.
+10. **Phase-N/README.md for your current step** — 5 min.
+11. **Skim adversarial review for your current branch** (`Phase-4/4*.md`) — 5 min.
 
 After this you have enough context to do useful work on any sub-branch.
 

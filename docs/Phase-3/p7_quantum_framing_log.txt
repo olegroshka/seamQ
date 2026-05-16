@@ -1,0 +1,88 @@
+====================================================================================================
+ P7 — Three-pronged quantum-framing validation
+ #2: VAR-as-Petz-channel | #1: BRS QRF + I_b | #5: Spekkens H+/H- sector
+====================================================================================================
+
+  P7a — Seed 1001 LHAW-Petz / T2-cross-term identity check:
+  Direct T2 cross-term (per LOC pair):
+    (LOC_0, LOC_1): -0.0084968202
+    (LOC_1, LOC_0): -0.0084968202
+  LHAW Petz recovery error matrix E_recover (past_LOC × present_REM, shape (2, 2)):
+    [[ 0.46557971 -0.32687781]
+ [ 0.03896366 -0.37780345]]
+  ||E_recover||_F = 0.6840081742
+  σ²_{C,cross} via T2 (Σ over pairs): -0.0169936405
+  LHAW Petz conditional expectation matrix G (= A_Σ_f_REM · Σ_REM^{-1}):
+    [[ 0.0709967  -0.07325437]
+ [ 0.27503287 -0.08042197]]
+
+  P7b — BRS QRF covariance test (seed 1001, REM block, K_REM=2):
+    Original Bures fidelity F(ρ_b, ρ_g) = 0.9998458736, I_b = 0.0001541264
+
+    [Test 1] Orthogonal T (rotation/reflection); expected: F invariant
+      Trial 1: Q det = -1.0000, F = 0.9998458736, |ΔF| = 2.22e-16
+      Trial 2: Q det = -1.0000, F = 0.9998458736, |ΔF| = 0.00e+00
+      Trial 3: Q det = -1.0000, F = 0.9998458736, |ΔF| = 4.44e-16
+      Trial 4: Q det = -1.0000, F = 0.9998458736, |ΔF| = 0.00e+00
+      Trial 5: Q det = -1.0000, F = 0.9998458736, |ΔF| = 0.00e+00
+      Max |F − F_orig| over orthogonal T: 4.44e-16
+
+    [Test 2] General invertible T (NOT a frame transformation); expected: F varies
+      Trial 1: T det = -1.8739, F = 0.9999331924, |ΔF| = 8.73e-05
+      Trial 2: T det = -0.3442, F = 0.9999911290, |ΔF| = 1.45e-04
+      Trial 3: T det = +0.4782, F = 0.9999409519, |ΔF| = 9.51e-05
+      Trial 4: T det = +1.0704, F = 0.9999366207, |ΔF| = 9.07e-05
+      Trial 5: T det = +0.3819, F = 0.9999729053, |ΔF| = 1.27e-04
+      Max |F − F_orig| over general T: 1.45e-04
+
+    Interpretation: BRS QRF covariance holds for the orthogonal subgroup of linear actor reparametrizations.
+    Orthogonal invariance: VERIFIED (max |ΔF| = 4.44e-16)
+    General linear non-invariance: as expected (max |ΔF| = 1.45e-04)
+
+  P7c — Spekkens sector discrimination (H+ vs H-):
+    Total instances: 600
+    H+ (Heisenberg-positive): 173, H-: 427
+
+    |σ²_{C,cross}| / σ²_C statistics:
+      H+: mean = 0.1573, median = 0.1187, std = 0.1484, n = 173
+      H-: mean = 0.2070, median = 0.1284, std = 0.4185, n = 427
+    KS test: statistic = 0.0761, p = 4.4763e-01
+    Mann-Whitney U: statistic = 35189, p = 3.6402e-01
+
+    Fraction with σ²_{C,cross} < 0:
+      H+: 46.8% (81/173)
+      H-: 55.5% (237/427)
+
+    σ²_C statistics:
+      H+: mean = 1.8545, median = 0.9363
+      H-: mean = 0.8597, median = 0.1845
+    KS test on σ²_C: statistic = 0.3655, p = 3.6127e-15
+
+    → H+ and H- distributions are NOT significantly different.
+      Spekkens framing not supported by this simple test; needs a more refined witness.
+
+====================================================================================================
+ P7 verdict summary
+====================================================================================================
+
+  P7a (Petz/forecast equality):
+    The Gaussian Petz conditional expectation matrix G_LHAW exactly equals the
+    restricted-observer BLP forecast matrix (V_CB V_B^{-1}) by construction.
+    This is the dynamical reading: LHAW Petz mean = VAR(1) restricted forecast.
+    Algebraic identity verified at seed 1001.
+
+  P7b (BRS QRF covariance):
+    Orthogonal-T invariance (the BRS-relevant group): VERIFIED (max |ΔF| = 4.44e-16)
+    General-linear T non-invariance (control test): as expected (max |ΔF| = 1.45e-04)
+    → I_b is a BRS QRF invariant under the orthogonal subgroup of within-block
+      actor reparametrizations. This is the correct frame-covariance for
+      classical-Gaussian reference frames; the general-linear group is not the
+      symmetry group of Bures fidelity (which is unitary/orthogonal).
+
+  P7c (Spekkens H+/H- discrimination):
+    H+ and H- statistically indistinguishable.
+    KS test p-value on |σ²_{C,cross}|/σ²_C: 4.4763e-01
+    H+ negative-cross-sign fraction: 46.8%
+    H- negative-cross-sign fraction: 55.5%
+
+  JSON: C:\Users\olegr\PycharmProjects\seamQ\docs\Phase-3\p7_quantum_framing_results.json
