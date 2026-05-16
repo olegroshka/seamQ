@@ -83,8 +83,10 @@ intentional — the protocol's six steps drive the folder numbering, and the bra
 
 | File | Role | When to read |
 |---|---|---|
-| `seam_harp_quantum_brainstorm_seed_v2.md` | The 28KB research brainstorm v2 — defines branches B1–B5, Phase 0, the 90-day plan. **The source of truth for the research framing.** | Every session, at least skim §1, §2, §9. |
+| `seam_harp_quantum_brainstorm_seed_v2.md` | The 28KB research brainstorm v2 — defines branches B1–B5, Phase 0, the 90-day plan. **The source of truth for the research framing.** Note: §4 contains a mathematical error documented in `SEED_ERRATA.md` — the literal formula evaluates to zero; the fix uses two residual streams. | Every session, at least skim §1, §2, §9. Also skim SEED_ERRATA.md. |
 | `seam_harp_quantum_executable_protocol.md` | The 26KB protocol that converts the brainstorm into 6 executable steps via Claude/GPT/Gemini differentiation. **The source of truth for the workflow.** | At the start of a new step; when in doubt about scope. |
+| `FINDINGS.md` | **One-page cross-phase rollup of headline findings (Phase-2 Path β + Phase-3 C5).** Read this for the current research state. | Every session, immediately after INDEX.md. |
+| `SEED_ERRATA.md` | Mathematical corrections and clarifications to the brainstorm seed v2 found during Phase-2/3 implementation. Required reading before editing the seed or starting Phase-6 synthesis. | When implementing the seed; before writing v3. |
 | `INDEX.md` (this file) | Where things are. | First. |
 
 ### Source papers (the empirical / theoretical anchors)
@@ -187,14 +189,19 @@ innovation noise term explicitly).
 Recommended cold-start reading order, 30-60 minutes:
 
 1. **This file** (`INDEX.md`) — 5 min. Tells you what's where.
-2. **Brainstorm seed §1, §2, §3, §9** (`seam_harp_quantum_brainstorm_seed_v2.md`) — 15
+2. **`FINDINGS.md`** — 5 min. One-page rollup of where we are; both gates passed.
+3. **`SEED_ERRATA.md`** — 5 min. Two BLOCKER-level corrections to the brainstorm seed
+   you must know about before reading the seed itself.
+4. **Brainstorm seed §1, §2, §3, §9** (`seam_harp_quantum_brainstorm_seed_v2.md`) — 15
    min. The research framing.
-3. **Protocol §0–§2 and the prompt that maps to your current task**
+5. **Protocol §0–§2 and the prompt that maps to your current task**
    (`seam_harp_quantum_executable_protocol.md`) — 5 min. The workflow.
-4. **Phase-2 §0 (TL;DR), §10 (Path β), §14 (verdict)**
-   (`Phase-2/2_B1_symbolic_verification_seed1001.md`) — 10 min. Where we are on B1.
-5. **The Phase-N/README.md for your current step** — 5 min.
-6. **Skim the adversarial review for your current branch** (`Phase-4/4*.md`) — 5 min.
+6. **Phase-2 §0 (TL;DR) + §10 (Path β) + §14 (verdict)**
+   (`Phase-2/2_B1_symbolic_verification_seed1001.md`) — 10 min. B1 status.
+7. **Phase-3 §1 (critical correction) + §4 (results) + §5 (verdict)**
+   (`Phase-3/3_frame_incompatibility_diagnostic.md`) — 10 min. C5 status.
+8. **The Phase-N/README.md for your current step** — 5 min.
+9. **Skim the adversarial review for your current branch** (`Phase-4/4*.md`) — 5 min.
 
 After this you have enough context to do useful work on any sub-branch.
 
