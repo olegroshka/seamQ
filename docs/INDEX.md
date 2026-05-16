@@ -1,0 +1,210 @@
+# seamQ research workspace — index
+
+**Project:** quantum-information reformulation of the seam paper's σ²_C forecast-variance
+differential. Repo: `seamQ`. Companion repo (seam paper, harness, σ²_C closed form):
+`../seam-reproduction` (one level up).
+
+**Owner:** Oleg Roshka (`oleg.roshka.pp@gmail.com`).
+**Last index update:** 2026-05-16 (after Phase-2 with Path β).
+
+This file is the **session warm-up doc.** Read this first when opening a new session.
+It tells you what's where, what's done, what's next.
+
+---
+
+## TL;DR for a cold start
+
+We are testing whether the seam paper's classical forecast-variance differential σ²_C
+admits a quantum-information identification (Branch B1 of the brainstorm seed).
+
+**Where we are right now (2026-05-16):**
+
+- **Phase 1 (literature):** DONE for B1, B1b, B5, B2 sub-branches. See `Phase-1/`.
+- **Phase 2 (symbolic verification at K=4 seed 1001):** DONE. See
+  `Phase-2/2_B1_symbolic_verification_seed1001.md`. **Key result:** Path β identifies
+  σ²_C as the trace counterpart of a log-det Gaussian-QI invariant — the conditional
+  Rényi-2 MI `I_2(past_LOC : present_REM | past_REM)` on V_cov — via the *same*
+  Schur-complement matrix ΔVar_REM. Ratio σ²_C / I_2 = 0.943 on this seed. Heisenberg
+  positivity of V_cov holds without any ad-hoc lift.
+- **Phase 3 (empirical diagnostic / brainstorm "Phase 0"):** TODO. See `Phase-3/README.md`.
+- **Phase 4 (adversarial reviews of B1, B5, Phase-0):** DONE. See `Phase-4/`.
+- **Phase 5 (effort calibration):** TODO. See `Phase-5/README.md`.
+- **Phase 6 (final 90-day plan synthesis):** TODO (Oleg-only). See `Phase-6/README.md`.
+
+**Next step (recommended):** the Q-i / Q-ii sweep from `Phase-2/2_B1_symbolic_verification_seed1001.md`
+§13 — run 50–500 random VAR(1) instances at K ∈ {4,6,8,12} to (i) confirm V_cov is
+generically Heisenberg-positive, and (ii) quantify how `σ²_C / I_2(A:C|B)` ratio scales
+with signal strength. Half a day of focused work; either confirms Part-1 + Part-2 of the
+proposed short paper, or characterizes a failure region (still publishable).
+
+---
+
+## Naming conventions
+
+| Folder | Maps to | What lives here |
+|---|---|---|
+| `Phase-1/` | Protocol step 1 / Prompts 1a-1d | Literature deep dives (one per sub-branch) |
+| `Phase-2/` | Protocol step 2 / Prompt 2 | Symbolic verification at K=4 seed 1001 + code |
+| `Phase-3/` | Protocol step 3 / Prompt 3 | Empirical diagnostic implementation (= brainstorm "Phase 0") |
+| `Phase-4/` | Protocol step 4 / Prompts 4a-4c | Adversarial reviews of B1, B5, Phase-0 |
+| `Phase-5/` | Protocol step 5 | Time/effort calibration |
+| `Phase-6/` | Protocol step 6 | Final 90-day plan synthesis (Oleg-only) |
+| `harp/` | Source paper | Companion paper PDF + TeX (the empirical anchor) |
+| `seam/` | Source paper | Original seam paper PDF + TeX (the theoretical anchor) |
+
+**File names:** `snake_case_lowercase.md` (e.g., `1a_gaussian_QI_literature.md`,
+`2_B1_symbolic_verification_seed1001.md`, `4a_adversarial_review_B1.md`).
+
+**Numbering inside Phase-N:** prefix `Na_`, `Nb_`, ... when the protocol has sub-prompts
+(Phase-1, Phase-4); single `N_` prefix when there's one document (Phase-2).
+
+**The "Phase 0" terminology collision.** The brainstorm seed §4 calls the
+density-matrix diagnostic "Phase 0". The protocol's *Step 3* implements that diagnostic
+and so lives in `Phase-3/`. **`Phase-3/` ↔ brainstorm-seed "Phase 0".** Annoying but
+intentional — the protocol's six steps drive the folder numbering, and the brainstorm's
+"Phase 0" is one of those steps.
+
+---
+
+## Files at a glance
+
+### Foundation specs (read these first)
+
+| File | Role | When to read |
+|---|---|---|
+| `seam_harp_quantum_brainstorm_seed_v2.md` | The 28KB research brainstorm v2 — defines branches B1–B5, Phase 0, the 90-day plan. **The source of truth for the research framing.** | Every session, at least skim §1, §2, §9. |
+| `seam_harp_quantum_executable_protocol.md` | The 26KB protocol that converts the brainstorm into 6 executable steps via Claude/GPT/Gemini differentiation. **The source of truth for the workflow.** | At the start of a new step; when in doubt about scope. |
+| `INDEX.md` (this file) | Where things are. | First. |
+
+### Source papers (the empirical / theoretical anchors)
+
+| File | Role |
+|---|---|
+| `seam/seam_paper.tex`, `seam/seam_paper.pdf` | Roshka (2026) "seam" paper. Defines σ²_C, Theorem T1 (closed form), Theorem T2 (cluster decomposition). |
+| `harp/harp.tex`, `harp/harp.pdf` | Roshka et al. "harp" empirical paper. Documents the mixture-architecture gain ΔR² ≈ +0.047 on 10/10 windows. |
+
+### Phase-1 — literature deep dives (DONE)
+
+| File | Topic | Generator |
+|---|---|---|
+| `Phase-1/1a_gaussian_QI_literature.md` | Gaussian quantum discord, Gaussian Rényi-2 MI for partitioned states; VAR(1) two-time covariance literature | Gemini 3 Pro DR |
+| `Phase-1/1b_quantum_markov_chains_literature.md` | Quantum Markov chains, Petz recovery in continuous-variable systems | GPT-5.5 DR |
+| `Phase-1/1c_TTN_timeseries_literature.md` | Tree Tensor Networks, MPS, MERA for multi-step time-series forecasting | Claude Opus 4.7 + web |
+| `Phase-1/1d_QI_classical_algorithms_literature.md` | Tang/Gilyén-Su-Low-Wiebe quantum-inspired classical algos for trace estimation / Schur complement | Gemini 3 Pro DR |
+
+**Headline finding from Phase-1:** all four sub-branches have *gaps* — the
+specific σ²_C / VAR(1) / harp combination is novel; the closest adjacent work exists for
+each branch but does not cover this synthesis.
+
+### Phase-2 — symbolic verification at K=4 seed 1001 (DONE, this session)
+
+| File | Role |
+|---|---|
+| `Phase-2/2_B1_symbolic_verification_seed1001.md` | The main report. Read §0 (TL;DR) + §10 (Path β) + §14 (verdict). |
+| `Phase-2/phase2_seed1001.py` | Reproducible script. Runs in 0.02 s. `python docs/Phase-2/phase2_seed1001.py` from repo root. |
+| `Phase-2/phase2_seed1001_results.json` | All numerical outputs (exact rationals + floats + per-component breakdowns). |
+| `Phase-2/phase2_seed1001_log.txt` | Verbatim run log. |
+
+**Headline finding from Phase-2 (Path β):**
+
+$$\sigma^2_C = \tfrac{1}{N}\,\mathrm{tr}\bigl[\Delta\mathrm{Var}_\text{REM}\bigr], \qquad I_2(\text{past LOC}:\text{present REM}\mid\text{past REM}) = \tfrac{1}{2}\,\log\det\!\bigl[I + \Delta\mathrm{Var}_\text{REM}\cdot(\Sigma_\varepsilon)_\text{REM}^{-1}\bigr]$$
+
+— two scalar functionals (trace, log-det) of the **same** Schur-complement matrix. Exact
+Schur identity verified to 0 residual. Ratio σ²_C / I_2 = 0.943 on seed 1001.
+
+### Phase-3 — empirical diagnostic (TODO)
+
+| File | Status |
+|---|---|
+| `Phase-3/README.md` | Specifies what to build; the I_b(t) Bures-fidelity diagnostic on harp residuals (= brainstorm seed §4 "Phase 0"). |
+
+Needs harp residuals from `../seam-reproduction/` (or harp companion repo). Acceptance:
+Pearson r ≥ 0.6 between I_b and per-block ΔR²_b across blocks. Half-day of work once
+inputs are located.
+
+### Phase-4 — adversarial reviews (DONE)
+
+| File | Topic | Generator |
+|---|---|---|
+| `Phase-4/4a_adversarial_review_B1.md` | Strongest a priori objection to Branch B1 (the σ²_C ↔ Gaussian-QI bridge) | GPT-5.5 |
+| `Phase-4/4b_adversarial_review_B5.md` | Strongest a priori objection to Branch B5 (TTN forecaster matches harp R²) | Gemini 3 Pro |
+| `Phase-4/4c_adversarial_review_phase0_diagnostic.md` | Strongest a priori objection to the Phase-0 diagnostic | GPT-5.5 |
+
+**Note for synthesizers:** `4a` (the B1 review) raised the specific objection that the
+seed's V_cov definition has changed `AΣ_fA^⊤` to `Σ_f` in the lower-right block — the
+Phase-2 Path β analysis directly addresses this objection (it's not a bug; the change
+*is* what makes V_cov stationary, and ΔVar_REM = Cov(C|B) − (Σ_ε)_REM reintroduces the
+innovation noise term explicitly).
+
+### Phase-5 — calibration (TODO)
+
+| File | Status |
+|---|---|
+| `Phase-5/README.md` | Specifies the calibration step. Owner: Oleg + Claude. |
+
+### Phase-6 — synthesis (TODO, Oleg-only)
+
+| File | Status |
+|---|---|
+| `Phase-6/README.md` | Specifies the synthesis deliverable. **Non-delegable** to AIs. |
+
+---
+
+## Cross-references
+
+- `Phase-2/` directly addresses the brainstorm seed §9 "Q1" question (and the protocol's
+  Prompt 2). Headline finding upgrades B1 from "literal equality" to "structural
+  functional duality" — see TL;DR above.
+- `Phase-3/` directly addresses brainstorm seed §9 "Q0" and protocol Prompt 3.
+- `Phase-4/4a_adversarial_review_B1.md` objections need to be answered before B1 goes to
+  a paper draft — addressed partially in Phase-2 Path β; remainder is for Phase-6
+  synthesis.
+- `Phase-6/` consumes all of Phase-1..5 plus the foundation docs.
+
+---
+
+## How to "warm up" a new session
+
+Recommended cold-start reading order, 30-60 minutes:
+
+1. **This file** (`INDEX.md`) — 5 min. Tells you what's where.
+2. **Brainstorm seed §1, §2, §3, §9** (`seam_harp_quantum_brainstorm_seed_v2.md`) — 15
+   min. The research framing.
+3. **Protocol §0–§2 and the prompt that maps to your current task**
+   (`seam_harp_quantum_executable_protocol.md`) — 5 min. The workflow.
+4. **Phase-2 §0 (TL;DR), §10 (Path β), §14 (verdict)**
+   (`Phase-2/2_B1_symbolic_verification_seed1001.md`) — 10 min. Where we are on B1.
+5. **The Phase-N/README.md for your current step** — 5 min.
+6. **Skim the adversarial review for your current branch** (`Phase-4/4*.md`) — 5 min.
+
+After this you have enough context to do useful work on any sub-branch.
+
+---
+
+## Recurring patterns / conventions in our work
+
+- **Seed 1001 = canonical K=4 instance.** Every symbolic computation on the smallest
+  non-trivial case uses this seed (matches `verify/thm1.py` in `seam-reproduction`).
+- **Path α vs Path β** (Phase-2 vocabulary): Path α = the brainstorm-prescribed
+  (REM-past, REM-present) bipartition of V_cov. Path β = the structurally-natural
+  joint-vs-restricted conditional MI `I_2(past_LOC : present_REM | past_REM)` on the
+  full V_cov. Phase-2 found Path β to be the right object.
+- **ΔVar_REM = Cov(present_REM | past_REM) − (Σ_ε)_REM.** The "seam Schur complement
+  matrix." σ²_C is its trace; I_2(A:C|B) is the log-det of (I + M) where
+  M = ΔVar_REM · (Σ_ε)_REM⁻¹.
+- **The two repos.** `seamQ` (this one) = quantum extension research. `seam-reproduction`
+  (one level up) = the original seam paper code (`verify/thm1.py` etc.) and harp
+  artefacts. Phase-3 will need files from `seam-reproduction/sim/results/` or similar.
+
+---
+
+## Reach-out / external
+
+- **harp data** for Phase-3 may live in a separate (not-yet-located) harp companion repo.
+- **`ultrareview`** for paper drafts is available as `/ultrareview` (multi-agent cloud
+  review). Don't ask Claude to launch it — user-triggered only.
+
+---
+
+*End of index. Update this file when you finish a phase, change the folder layout, or
+change the headline finding.*
