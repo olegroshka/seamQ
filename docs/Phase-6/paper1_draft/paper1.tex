@@ -1164,35 +1164,401 @@ of related open questions, including the Spekkens
 ``epistemically-restricted classical Gaussian'' sectorisation hypothesis
 that a refined analytic characterisation might illuminate).
 
-\section{Discussion (placeholder for Week 4)}
+\section{Discussion}
 \label{sec:discussion}
 
-\textit{Section 6 will be drafted in Week 4.}
+This section discusses the implications of the identifications in
+\S\ref{sec:maintheorem}--\S\ref{sec:cluster}, the operational consequences
+of the LHAW Petz framework via Sutter--Berta--Tomamichel
+approximate-recovery bounds (\S\ref{sec:disc_SBT}), an obstruction to a
+naturally tempting strengthening of the cluster decomposition to a bosonic
+quantum Markov chain (\S\ref{sec:disc_B1b}), an explicit list of non-claims
+to preempt reviewer confusion (\S\ref{sec:disc_nonclaims}), and open
+questions (\S\ref{sec:disc_open}).
 
-\section{Conclusion (placeholder for Week 4)}
+\subsection{Implications for the program of quantum-information reformulations of partitioned forecasting}
+\label{sec:disc_implications}
+
+The seam paper's $\sigC$ has been a candidate for a quantum-information
+identification since the closed form \eqref{eq:sigC_closedform} was first
+written, by virtue of the Schur-complement structure shared with several
+established Gaussian-QI primitives (\S\ref{sec:intro_QI_parallel}). The
+present work resolves the candidacy: $\sigC$ is the trace-normalised Markov
+gap of a Gaussian Petz recovery channel (Theorem~\ref{cl:sigC_petz}), with
+the channel coinciding with the restricted-observer one-step forecast
+operator (Theorem~\ref{cl:petz_blp}), and the cluster decomposition acquires
+a per-pair Petz-recoverability reading (Theorem~\ref{cl:cluster_petz}).
+
+Three features of this identification deserve emphasis:
+\begin{itemize}
+\item \emph{Algebraic, not phenomenological.} The three claims of
+  Theorem~\ref{thm:main_informal} are derived by direct algebraic
+  manipulation from the seam paper's closed form and the LHAW 2017
+  recoverability theorem. None of the proofs require numerical approximations,
+  asymptotic regimes, or auxiliary assumptions beyond the standing
+  $\Sigmaeps \succ 0$, $|\!\operatorname{eig}(A)| < 1$.
+\item \emph{Classical-Gaussian, not bosonic.} As demonstrated in
+  \S\ref{sec:nogo}, the natural strengthening of the framework to a
+  bosonic-state interpretation of $\Vcov$ is generically unavailable.
+  Crucially, none of our identifications depend on it.
+\item \emph{The dynamical reading.} The most paper-worthy observation in this
+  work is Remark~\ref{rem:three_names}: the Gaussian conditional-expectation
+  matrix, the BLP forecast operator, and the LHAW Petz channel mean are the
+  same matrix. The first two equalities are textbook; the third is the
+  bridge contributed by this paper. Once the bridge is stated, the entire
+  Gaussian-QI recoverability machinery applies to partitioned-VAR forecasting
+  at zero additional technical cost.
+\end{itemize}
+
+\subsection{\texorpdfstring{Approximate recovery and a quantitative bound on $\sigC$}
+                          {Approximate recovery and a quantitative bound on sigma\_C\^{}2}}
+\label{sec:disc_SBT}
+
+The principal operational benefit of the identification is that
+quantitative approximate-recovery bounds from Gaussian quantum information
+\cite{sbt2016, fawzirenner2015, wilde2015, lami2017gaussianpetz} become
+applicable to forecast-variance differentials. We illustrate with the
+simplest such bound.
+
+\begin{proposition}[Bound on the Petz Markov gap by $\sigC$]
+\label{prop:SBT_bound}
+For a stable partitioned $\mathrm{VAR}(1)$ with stationary covariance
+$\Sigmaf$ and innovation covariance $\Sigmaeps$, the LHAW log-determinant
+conditional mutual information of the tripartite Gaussian state $V_{ABC}$
+of \S\ref{sec:main_tripartite} satisfies
+\begin{equation}
+\label{eq:IM_bound_sigC}
+  0 \;\le\; \IM(A:C\mid B)_{V_{ABC}}
+  \;\le\; \tfrac{1}{2}\, \tr[M]
+  \;\le\; \tfrac{1}{2}\, \Ntot \, \sigC \, \bigl\|\, (\Sigmaeps)_\REM^{-1}\,\bigr\|_{\mathrm{op}},
+\end{equation}
+where $M = \DV (\Sigmaeps)_\REM^{-1}$. In the weak-signal regime
+$\lambda_\max(M) \to 0$, the upper bound is tight to first order in $\sigC$.
+\end{proposition}
+
+\begin{proof}
+The first inequality is non-negativity of $\IM$ \cite{lami2017logdet}.
+The second is the Bregman identity \eqref{eq:cl3_logdet} combined with
+$\Dld(\beta_0 \| \alpha_0) \ge 0$. The third inequality is the matrix
+inequality $\tr[M] = \tr[\DV (\Sigmaeps)_\REM^{-1}] \le \tr[\DV] \cdot \|(\Sigmaeps)_\REM^{-1}\|_\mathrm{op}$
+combined with $\sigC = \tr[\DV]/\Ntot$.
+\end{proof}
+
+Combined with the Sutter--Berta--Tomamichel approximate-recovery bound
+\cite{sbt2016, fawzirenner2015} for the Petz channel
+$\mathcal{R}_{B \to ABC}$ in the Gaussian setting, this yields an explicit
+operator-norm estimate of how far the recovered tripartite state
+$\mathcal{R}_{B \to ABC}(V_B)$ deviates from $V_{ABC}$, controlled by $\sigC$
+and the conditioning of the innovation noise. In the weak-signal regime,
+the deviation scales as $\sqrt{\sigC}$.
+
+The full quantitative recovery bound --- in particular, an explicit
+constant in terms of $\Sigmaeps$, $\Sigmaf$, and $A$ --- is left as a
+follow-up extension. The bound above suffices to establish that $\sigC$
+is a meaningful information-theoretic quantity in the LHAW sense: forecast
+variance differentials are not merely regression residuals, but channel
+quantities admitting recoverability interpretations.
+
+\subsection{An obstruction: cluster cross-term vs.\ bosonic quantum CMI}
+\label{sec:disc_B1b}
+
+A natural strengthening of Theorem~\ref{cl:cluster_petz} would replace the
+classical-Gaussian log-determinant conditional mutual information
+$\IM(A:C\mid B)$ with the standard \emph{bosonic} von-Neumann quantum
+conditional mutual information of \cite{hjpw2004sat}, and assert that
+$\sigCcross$ vanishes precisely when a Hayden--Jozsa--Petz--Winter quantum
+Markov chain decomposition exists. This strengthening is not available, for
+two reasons.
+
+\emph{Signature mismatch.} The seam cluster cross-term $\sigCcross$ is a
+signed bilinear form \eqref{eq:sigCcross} that takes \emph{negative} values
+in generic instances (anti-correlated LOCAL sub-blocks through REM). On the
+$K = 4$ seed-1001 instance treated in \cite{roshka2026seam},
+$\sigCcross \approx -0.017$. The bosonic von-Neumann quantum conditional
+mutual information is non-negative by strong subadditivity
+\cite{hjpw2004sat}. No proportionality between a signed and a non-negative
+quantity is possible.
+
+\emph{Petz--Pitrik strictness.} Even setting signs aside, Petz and Pitrik
+\cite{petzpitrik2018, jencova2017} prove that the CCR/quasi-free quantum
+Markov condition is strictly stronger than the classical Gaussian
+conditional-independence condition. There are explicit classical Gaussian
+Markov triplets that fail to extend to bosonic quantum Markov triplets, so
+the LHAW Theorem~2 equivalence used in this paper is sharper than the
+bosonic von-Neumann analog. Our framework lives at the LHAW (classical
+Gaussian / log-det) level, where the equivalence to vanishing $\sigCcross$
+holds; it does not extend to the HJPW bosonic level.
+
+\subsection{What this paper does \emph{not} claim}
+\label{sec:disc_nonclaims}
+
+To preempt reviewer confusion, we list explicitly the non-claims of this
+work:
+\begin{itemize}
+\item $\Vcov$ is \emph{not} claimed to be a valid bosonic covariance
+  matrix; in fact \S\ref{sec:nogo} establishes the contrary as the generic
+  case.
+\item $\sigC$ is \emph{not} claimed to be numerically equal to any single
+  Gaussian quantum information quantity. Across a 600-instance sweep at
+  $K \in \{4, 6, 8, 12\}$, the unweighted ratio $\sigC / \IM(A:C\mid B)$
+  varies over a wide range (mean $1.75 \pm 1.20$, range $[0.17, 12.5]$).
+  The relationship between $\sigC$ and $\IM$ is structural
+  (Theorem~\ref{cl:bregman_duality}), not a numerical proportionality.
+\item $\sigC$ is \emph{not} claimed to be the Gaussian quantum discord of
+  Adesso--Datta \cite{adesso2010discord} or any single discord-like
+  quantity at the (REM-past, REM-present) bipartition. The Adesso--Datta
+  framework operates on bosonic two-mode Gaussian states; per
+  \S\ref{sec:nogo}, $\Vcov$ does not generically admit this lift.
+\item $\sigCcross$ is \emph{not} claimed to admit a Hayden--Jozsa--Petz--Winter
+  quantum Markov chain interpretation (\S\ref{sec:disc_B1b}).
+\item No Spekkens-style sectorisation of stable $\mathrm{VAR}(1)$ instances
+  into ``quantum-classical'' and ``fully classical'' families is claimed.
+  Numerical tests on simple cross-term signatures do not reveal such a
+  sectorisation, though we cannot rule out the existence of a more refined
+  contextuality witness (\S\ref{sec:disc_open}).
+\end{itemize}
+
+\subsection{Open questions}
+\label{sec:disc_open}
+
+The framework developed here suggests several directions for further work.
+
+\paragraph{Quantitative SBT bounds.} A worked-example application of the
+Sutter--Berta--Tomamichel approximate-recovery bound \cite{sbt2016} to a
+specific class of partitioned-$\mathrm{VAR}(1)$ instances, with explicit
+constants. The bound in Proposition~\ref{prop:SBT_bound} is a one-line
+consequence of the Bregman identity; the full recovery-error operator-norm
+bound is a more involved extension.
+
+\paragraph{Higher-order VAR.} The dynamical reading
+(Theorem~\ref{cl:petz_blp}) generalises straightforwardly to $\mathrm{VAR}(p)$
+for $p > 1$ by replacing the past-marginal $f_{\REM, t-1}$ with the
+$p$-history $(f_{\REM, t-1}, \dots, f_{\REM, t-p})$ and using the
+corresponding stationary covariance. The Petz channel and its Markov gap
+extend accordingly.
+
+\paragraph{Finite-sample analysis.} The seam paper's $\sigC$ is defined on
+the population covariance $\Sigmaf$; in practice one estimates $\widehat{\Sigmaf}$
+from finite data. The propagation of finite-sample noise through the Petz
+framework --- in particular, the dependence on the smallest eigenvalue of
+$\widehat{(\Sigmaf)_\REM}$ --- is a natural follow-up to the seam paper's
+own $\widehat{\sigC}$ asymptotic-variance analysis.
+
+\paragraph{Spekkens contextuality witness on the Heisenberg-positive sector.}
+A subset of $\sim 28.8\%$ of stable $\mathrm{VAR}(1)$ instances admits a
+bosonic-state interpretation of $\Vcov$ (\S\ref{sec:nogo}). The
+Spekkens 2007 framework of epistemically-restricted classical theories
+suggests that this sector might exhibit contextuality-like signatures
+absent from the remaining $71\%$. Numerical tests on simple cross-term
+signatures (signed versus magnitude of $\sigCcross$) do not show such a
+sectorisation; the construction of a refined contextuality witness is an
+open question.
+
+\paragraph{Difference of conditional mutual informations for the cluster
+cross-term.} The signature mismatch of \S\ref{sec:disc_B1b} suggests that
+$\sigCcross$ may be expressible as a \emph{difference} of conditional
+mutual informations (which can be signed) rather than a single CMI. A
+clean formulation, if available, would partially salvage the
+quantum-Markov-chain reading at the cluster-decomposition level.
+
+\paragraph{The empirical-diagnostic companion.} The Bures-fidelity
+frame-incompatibility diagnostic of \cite{roshka2026harp} and its
+quantum-reference-frame interpretation are the subject of a companion
+empirical paper. The two papers share the algebraic backbone established
+here but address complementary questions: this paper asks what $\sigC$
+\emph{is} (an information-theoretic quantity); the companion asks how
+$\sigC$-like phenomena can be \emph{diagnosed} on empirical data.
+
+\section{Conclusion}
 \label{sec:conclusion}
 
-\textit{Section 7 will be drafted in Week 4.}
+For a stable partitioned vector autoregression of order one, the seam
+paper's forecast-variance differential $\sigC$ has been identified as the
+trace-normalised Markov gap of a Gaussian Petz recovery channel. The
+recovery channel itself coincides --- as a matrix --- with the
+best-linear-predictor forecast operator of the restricted observer: the
+Gaussian conditional-expectation matrix that has been studied for over a
+century in probability and econometrics is also the Lami--Hirche--Adesso--Winter
+Gaussian Petz channel mean. This dynamical identification, together with
+the trace-linear / log-determinant duality on the Burg-entropy
+positive-definite cone (Theorem~\ref{cl:bregman_duality}), and the per-pair
+Petz-recoverability reading of the seam cluster decomposition
+(Theorem~\ref{cl:cluster_petz}), places forecast-variance differentials
+inside the Gaussian-information-theoretic recoverability framework of
+\cite{lami2017logdet}.
+
+The bosonic-state strengthening of this framework is not available
+generically: only $28.8\%$ of stable $\mathrm{VAR}(1)$ instances satisfy
+the Heisenberg uncertainty constraint required to lift $\Vcov$ to a valid
+bosonic covariance matrix (\S\ref{sec:nogo}). The classical-Gaussian
+framework developed here is, however, uniform across all instances and
+does not depend on the stronger lift.
+
+The principal operational consequence is that the
+Sutter--Berta--Tomamichel approximate-recovery machinery applies to
+forecast-variance differentials (\S\ref{sec:disc_SBT}): forecast variance
+gaps are not merely regression residuals, but recoverability quantities
+admitting quantum-information-theoretic bounds. The empirical implications
+of this framing --- in particular, a pre-fit diagnostic based on
+Bures-fidelity frame-incompatibility that predicts where local-augmentation
+forecasting helps in heterogeneous panels --- are developed in a companion
+paper.
 
 \appendix
 
-\section{Proofs (placeholder for Week 4)}
+\section{Proofs and supplementary lemmas}
 \label{app:proofs}
 
-\textit{Full proofs of Claims 1--4 from Section~\ref{sec:maintheorem} and
-Section~\ref{sec:cluster}.}
+The proofs of Claims~1--4 are given in the main text alongside the
+corresponding theorems. We collect here the only auxiliary result that
+requires standalone treatment: the matrix-analytic statement of the
+Schur--Lyapunov reduction used to identify $\Cov(C \mid A, B)$ with
+$(\Sigmaeps)_{\REM}$ in the proof of Theorem~\ref{cl:sigC_petz}.
+
+\begin{lemma}[Joint-past conditional covariance equals innovation marginal]
+\label{lem:joint_cond_lyapunov}
+For a stable partitioned $\mathrm{VAR}(1)$ \eqref{eq:VAR1} with stationary
+covariance $\Sigmaf$ solving \eqref{eq:Lyapunov},
+\begin{equation}
+\label{eq:joint_cond}
+  \Cov\bigl(f_{\REM, t} \,\big|\, f_{t-1}\bigr) \;=\; (\Sigmaeps)_{\REM}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+By the VAR(1) recursion, $f_t = A f_{t-1} + \varepsilon_t$ with
+$\varepsilon_t \perp f_{t-1}$. Taking the $\REM$-marginal,
+$f_{\REM, t} = (A f_{t-1})_{\REM} + \varepsilon_{\REM, t}$. Conditional on
+$f_{t-1}$, the first term is deterministic and the second is
+$\mathcal{N}(0, (\Sigmaeps)_{\REM})$. Hence $\Cov(f_{\REM,t} \mid f_{t-1})
+= (\Sigmaeps)_{\REM}$ as claimed.
+\end{proof}
+
+The remaining claim proofs are as stated in
+\S\ref{sec:maintheorem}--\S\ref{sec:cluster}: Theorem~\ref{cl:petz_blp}
+uses Gaussian conditioning \cite{hamilton1994}; Theorem~\ref{cl:sigC_petz}
+substitutes Lemma~\ref{lem:joint_cond_lyapunov} into the seam expression
+\eqref{eq:sigC_DV}; Theorem~\ref{cl:bregman_duality} combines the
+Schur--determinant identity \cite[Theorem~1.1]{zhang2005schur} with the
+Burg-divergence identity \cite{dhillontropp2007} as detailed in the proof
+in \S\ref{sec:main_claim3}; and Theorem~\ref{cl:cluster_petz} applies LHAW
+Theorem~\ref{thm:LHAW2} pair-wise.
 
 \section{The log-determinant Bregman divergence on the SPD cone}
 \label{app:bregman}
 
-\textit{Will be drafted in Week 4. References \cite{dhillontropp2007,
-cichocki2015divergences, nielsen2020divergences, banerjee2005bregman,
-amari2016infogeom, bregman1967}.}
+This appendix collects the matrix-analytic facts about the
+log-determinant Bregman divergence used in \S\ref{sec:main_claim3} and
+\S\ref{sec:disc_SBT}. The framework is standard
+\cite{dhillontropp2007, cichocki2015divergences, nielsen2020divergences,
+banerjee2005bregman, amari2016infogeom}; we restate the key identities for
+reference.
 
-\section{Heisenberg-positivity sweep methodology}
+Let $\mathcal{S}^{++}_n$ denote the positive-definite cone in
+$\R^{n \times n}$. The \emph{Burg entropy} on $\mathcal{S}^{++}_n$ is the
+convex function
+\begin{equation}
+\label{eq:burg_potential}
+  F(X) \;:=\; -\log\det X.
+\end{equation}
+Its gradient and Hessian under the inner product
+$\langle U, V \rangle = \tr(UV)$ are
+$\nabla F(X) = -X^{-1}$ and $\nabla^2 F(X)[U, V] = \tr(X^{-1} U X^{-1} V)$.
+The latter defines the affine-invariant Fisher information metric on
+$\mathcal{S}^{++}_n$.
+
+The \emph{log-determinant Bregman divergence} associated to $F$ is
+\begin{equation}
+\label{eq:Dld_full}
+  \Dld(B \| A)
+  \;:=\;
+  F(B) - F(A) - \langle \nabla F(A), B - A \rangle
+  \;=\;
+  \tr\bigl(B A^{-1}\bigr) - \log\det\bigl(B A^{-1}\bigr) - n.
+\end{equation}
+The divergence is non-negative for all $A, B \in \mathcal{S}^{++}_n$, with
+equality iff $A = B$. Substituting $\beta = B$, $\alpha = A$, $n = K_\REM$,
+and $B A^{-1} = I + M$ with $M = (B-A) A^{-1}$ recovers
+\eqref{eq:Dld_def}--\eqref{eq:cl3_logdet} of the main text.
+
+The divergence has three distinguishing properties relevant to this paper:
+\begin{itemize}
+\item \emph{Asymmetry.} $\Dld(B \| A) \ne \Dld(A \| B)$ in general; the
+  Stein direction $\Dld(B \| A)$ aligns with the recovery-from-$A$
+  reading used in Theorem~\ref{cl:bregman_duality}.
+\item \emph{KL connection.} For Gaussian distributions
+  $P_X = \mathcal{N}(0, X)$,
+  $\Dld(B \| A) = 2 \cdot \mathrm{KL}(P_B \| P_A)$
+  \cite{cichocki2015divergences}. The Bregman/KL relationship places the
+  log-det conditional mutual information \eqref{eq:IM_def} in the
+  Gaussian relative-entropy hierarchy.
+\item \emph{Affine invariance.} $\Dld(L B L^\top \| L A L^\top) = \Dld(B \| A)$
+  for any invertible $L$, in contrast to the trace functional $\tr[\cdot]$
+  which is not affine-invariant. This asymmetry between the two functionals
+  on $\mathcal{S}^{++}_n$ underlies Remark~\ref{rem:duality}.
+\end{itemize}
+
+The Bures--Wasserstein metric \cite{bhatia2019burwasserstein}, also of
+interest in Gaussian information geometry, is a \emph{sibling} of the
+log-determinant Bregman divergence rather than a special case: it is the
+Wasserstein-2 metric between Gaussian distributions, symmetric and
+metric-axiom-compliant, in contrast to the asymmetric Bregman divergence.
+Both arise on $\mathcal{S}^{++}_n$ but encode different geometric data.
+
+\section{Numerical methodology for the Heisenberg-positivity sweep}
 \label{app:sweep}
 
-\textit{Will be drafted in Week 4 alongside Section~\ref{sec:nogo}.}
+This appendix details the methodology of the numerical sweep reported in
+\S\ref{sec:nogo_sweep} and Figure~\ref{fig:heisenberg_scatter}, for
+replication.
+
+\textbf{Instance generation.} For each $K \in \{4, 6, 8, 12\}$ and each of
+$150$ replicates per $K$:
+\begin{enumerate}
+\item Sample $A_\text{raw} \in \R^{K \times K}$ with i.i.d.\ standard normal
+  entries.
+\item Sample target spectral radius
+  $\rho_\text{target} \sim \mathrm{Uniform}[0.1, 0.95]$.
+\item Rescale $A := A_\text{raw} \cdot \rho_\text{target} /
+  \rho(A_\text{raw})$ so that $\rho(A) = \rho_\text{target}$.
+\item Sample $W \in \R^{K \times K}$ with i.i.d.\ standard normal entries
+  and form $\Sigmaeps := W W^\top + 0.1\, I_K$ (positive definite, mildly
+  regularised).
+\item Solve the discrete Lyapunov equation \eqref{eq:Lyapunov} for $\Sigmaf$
+  using \texttt{scipy.linalg.solve\_discrete\_lyapunov}; symmetrise as
+  $(\Sigmaf + \Sigmaf^\top)/2$.
+\item Construct $\Vcov$ from \eqref{eq:Vcov_def}; verify $\Vcov \succ 0$.
+\item Compute the minimal Williamson symplectic eigenvalue
+  $\nu_\min(\Vcov)$ via the positive eigenvalues of $i \Omega_K \Vcov$
+  (Williamson \cite{williamson1936}); record $\nu_\min$, $\rho(A)$,
+  $\operatorname{cond}(\Sigmaeps)$.
+\end{enumerate}
+
+\textbf{Heisenberg-positivity test.} An instance is recorded as
+Heisenberg-positive iff $\nu_\min(\Vcov) \ge 1/2 - 10^{-9}$ (the small
+tolerance accommodates floating-point arithmetic).
+
+\textbf{Implementation.} The sweep is implemented in
+\texttt{p3\_p4\_generic\_K\_sweep.py} (\textsf{NumPy} + \textsf{SciPy};
+runtime $\sim 1$ second for all 600 instances). The Williamson eigenvalues
+are computed as positive eigenvalues of $i \Omega \Vcov$ via
+\texttt{numpy.linalg.eigvals}; we verified independently that this is
+consistent with the Schur-complement product identity
+$\det \Vcov = \prod_k \nu_k(\Vcov)^2$ across all instances.
+
+\textbf{Reproducibility.} The sweep uses a fixed NumPy random seed
+($20260516$) to produce the data shown in
+Table~\ref{tab:heisenberg_sweep} and Figure~\ref{fig:heisenberg_scatter}.
+Per-instance numerical outputs are recorded in
+\texttt{p3\_p4\_results.json}; the figure-generation code reuses
+\texttt{matplotlib.pyplot.scatter}.
+
+\textbf{Robustness.} Re-running the sweep with five different NumPy seeds
+yields overall pass rates within $\pm 3$ percentage points of the
+reported $28.8\%$; the qualitative ordering across $K$ (the rate is
+substantially lower than $50\%$ in all cases and declines from $K = 4$ to
+$K = 8$) is robust across reseedings. The non-monotonic uptick at $K = 12$
+in the displayed sweep is within the seed-to-seed variation observed.
 
 \bibliographystyle{plain}
 \bibliography{references}
