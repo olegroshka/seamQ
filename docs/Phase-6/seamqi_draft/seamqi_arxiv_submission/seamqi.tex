@@ -833,14 +833,16 @@ numerical verification (Appendix~\ref{app:mdl}). Third, an empirical
 check of the bridge identity \eqref{eq:bridge} and the BIC threshold on
 the $93$-actor HARP economic panel \cite{roshka2026harp} is recorded in
 Appendix~\ref{app:harp}, together with the population-vs-sample
-plug-in qualification. Fourth, the LHAW Markov gap is recovered as the algorithmic
-conditional mutual information of the stationary partitioned
-$\mathrm{VAR}(1)$ on typical sample paths: for a.e.\ trajectory,
-$\frac{1}{N}[K_\varepsilon(c^N \mid b^N) - K_\varepsilon(c^N \mid
-a^N, b^N)] \to \IM(A:C\mid B)$ as $N \to \infty$ and $\varepsilon \to 0$
-(Proposition~\ref{prop:algorithmic_cmi}, Appendix~\ref{app:ait}), via
-Brudno's theorem and the Kolmogorov--Levin chain rule applied to the
-ergodic Gaussian process and its $\varepsilon$-quantisation.
+plug-in qualification. Fourth, the LHAW Markov gap is recovered as the per-sample
+algorithmic conditional mutual information of i.i.d.\ draws from the
+stationary tripartite distribution
+(Proposition~\ref{prop:algorithmic_cmi}, Appendix~\ref{app:ait}),
+via Shannon--McMillan for i.i.d.\ sources and the Kolmogorov--Levin
+chain rule. The natural single-trajectory analogue is degenerate
+because of the shift overlap $c_t = b_{t+1}$ in the stationary
+triple; recovering it requires subsampling the trajectory at spacing
+large enough for VAR(1) mixing to decorrelate successive
+observations.
 
 \subsection{Explicit recovery channel and an operational bound}
 \label{sec:bridge_explicit}
@@ -1464,54 +1466,65 @@ $\mathrm{VAR}(1)$ with empirical gap $\widehat\sigC$, the threshold
 (first-order) into a regime where treating past-LOC as conditionally
 redundant given past-REM is the BIC-preferred model.
 
-\section{Algorithmic conditional mutual information}
+\section{Algorithmic conditional mutual information under i.i.d.\ sampling}
 \label{app:ait}
 
 The Shannon identification of $\IM$ with the recovery-channel KL
-(Theorem~\ref{thm:KL}) lifts to algorithmic information theory: for
-typical sample paths of a stable partitioned $\mathrm{VAR}(1)$, the
-per-observation conditional Kolmogorov complexity of present-REM,
-conditioned on the past, recovers $\IM(A:C\mid B)$ in the asymptotic
-limit. We make this precise as a direct consequence of Brudno's
-theorem and the Kolmogorov--Levin chain rule.
+(Theorem~\ref{thm:KL}) lifts to algorithmic information theory in a
+specific framing: when many independent realisations of the
+stationary tripartite distribution are observed, the per-sample
+conditional Kolmogorov complexity of present-REM recovers
+$\IM(A:C\mid B)$ asymptotically. We make this precise; we also
+explain why the natural single-trajectory analogue is degenerate
+because of a time-shift overlap in the stationary block triple, and
+indicate the subsampling argument that would recover it.
 
 \paragraph{Notation.}
 For $x \in \mathbb{R}^d$ and resolution $\varepsilon > 0$, write
 $x^{(\varepsilon)} := \varepsilon\,\lfloor x/\varepsilon \rfloor$
 (coordinate-wise rounding to the $\varepsilon\,\mathbb{Z}^d$ lattice).
-For a sequence $x^N = (x_1, \ldots, x_N)$, let $K_\varepsilon(x^N)$
-denote the prefix Kolmogorov complexity of the $\varepsilon$-quantised
-sequence relative to a fixed universal prefix machine \cite{li2008kolmogorov},
-and $K_\varepsilon(x^N \mid y^N)$ the corresponding conditional prefix
-complexity. Throughout, $a_t = f_{\LOC, t-1}$, $b_t = f_{\REM, t-1}$,
-$c_t = f_{\REM, t}$, in line with the block notation of
-\S\ref{sec:setup}.
+For a sequence $\mathbf{x}_N = (x_1, \ldots, x_N)$, let
+$K_\varepsilon(\mathbf{x}_N)$ denote the prefix Kolmogorov complexity
+of the $\varepsilon$-quantised sequence relative to a fixed universal
+prefix machine \cite{li2008kolmogorov}, and
+$K_\varepsilon(\mathbf{x}_N \mid \mathbf{y}_N)$ the corresponding
+conditional prefix complexity. In the rest of this appendix, the
+indices $j = 1, \ldots, N$ enumerate i.i.d.\ \emph{samples} from the
+stationary triple, not consecutive time points of a trajectory.
 
-\begin{proposition}[Algorithmic CMI for stable partitioned $\mathrm{VAR}(1)$]
+\begin{proposition}[Algorithmic CMI under i.i.d.\ samples of the stationary triple]
 \label{prop:algorithmic_cmi}
-For a stable partitioned $\mathrm{VAR}(1)$ with $\Sigmaf \succ 0$ and
-spectral radius $\rho(\mathbf{A}) < 1$, the following holds almost
-surely with respect to the stationary measure:
+Let $V_{ABC} \succ 0$ be the stationary tripartite covariance of a
+stable partitioned $\mathrm{VAR}(1)$, and let
+$\{(\alpha_j, \beta_j, \gamma_j)\}_{j \in \mathbb{N}}$ be i.i.d.\
+draws from $\mathcal{N}(0, V_{ABC})$ --- equivalently, samples of
+the stationary triple $(A, B, C) = (f_{\LOC, t-1}, f_{\REM, t-1},
+f_{\REM, t})$ obtained either from many independent realisations of
+the process or from a single trajectory subsampled at spacing wide
+enough for VAR(1) mixing to decorrelate successive observations.
+Write $\boldsymbol{\alpha}_N = (\alpha_1, \ldots, \alpha_N)$ and
+similarly for $\boldsymbol{\beta}_N, \boldsymbol{\gamma}_N$. Then
+almost surely:
 \begin{enumerate}
 \item[(i)] For every fixed $\varepsilon > 0$,
 \begin{equation}
 \label{eq:algorithmic_cmi_eps}
   \lim_{N \to \infty}
-    \frac{1}{N}\bigl[K_\varepsilon(c^N \mid b^N)
-                     - K_\varepsilon(c^N \mid a^N, b^N)\bigr]
+    \frac{1}{N}\bigl[K_\varepsilon(\boldsymbol{\gamma}_N \mid \boldsymbol{\beta}_N)
+                     - K_\varepsilon(\boldsymbol{\gamma}_N \mid \boldsymbol{\alpha}_N, \boldsymbol{\beta}_N)\bigr]
   \;=\;
   I^{(\varepsilon)}(A : C \mid B),
 \end{equation}
-where $I^{(\varepsilon)}(A:C\mid B)$ is the Shannon conditional mutual
-information of the $\varepsilon$-quantised triple under the stationary
-distribution.
+where $I^{(\varepsilon)}(A : C \mid B)$ is the Shannon conditional
+mutual information of the $\varepsilon$-quantised triple under
+$\mathcal{N}(0, V_{ABC})$.
 \item[(ii)] As $\varepsilon \to 0$, $I^{(\varepsilon)}(A : C \mid B)
 \to \IM(A : C \mid B)$, so
 \begin{equation}
 \label{eq:algorithmic_cmi_limit}
   \lim_{\varepsilon \to 0}\,\lim_{N \to \infty}
-    \frac{1}{N}\bigl[K_\varepsilon(c^N \mid b^N)
-                     - K_\varepsilon(c^N \mid a^N, b^N)\bigr]
+    \frac{1}{N}\bigl[K_\varepsilon(\boldsymbol{\gamma}_N \mid \boldsymbol{\beta}_N)
+                     - K_\varepsilon(\boldsymbol{\gamma}_N \mid \boldsymbol{\alpha}_N, \boldsymbol{\beta}_N)\bigr]
   \;=\;
   \IM(A : C \mid B).
 \end{equation}
@@ -1519,49 +1532,51 @@ distribution.
 \end{proposition}
 
 \begin{proof}
-\emph{Step 1: ergodicity.}
-A Gaussian $\mathrm{VAR}(1)$ with $\rho(\mathbf{A}) < 1$ is strictly
-stationary, geometrically mixing, and in particular ergodic
-\cite[Prop.~11.3.1]{lutkepohl2005}. The triple-block process
-$\{(a_t, b_t, c_t)\}_{t \in \mathbb{Z}}$ is a measurable function of
-$\{f_t\}$ and is therefore stationary ergodic; the coordinate-wise
-$\varepsilon$-quantisation
-$\{(a_t^{(\varepsilon)}, b_t^{(\varepsilon)}, c_t^{(\varepsilon)})\}$
-is a measurable function of the triple-block process, hence also
-stationary ergodic, now on the countable alphabet
-$\varepsilon\,\mathbb{Z}^{K_\LOC + 2 K_\REM}$.
+\emph{Step 1: i.i.d.\ quantised triple.}
+The triples $\{(\alpha_j, \beta_j, \gamma_j)\}_{j \in \mathbb{N}}$
+are i.i.d.\ by assumption with joint law
+$\mathcal{N}(0, V_{ABC})$; their coordinate-wise
+$\varepsilon$-quantisations
+$\{(\alpha_j^{(\varepsilon)}, \beta_j^{(\varepsilon)}, \gamma_j^{(\varepsilon)})\}$
+are i.i.d.\ on the countable alphabet
+$\varepsilon\,\mathbb{Z}^{K_\LOC + 2 K_\REM}$ with single-sample
+distribution
+$\mathrm{Law}((A^{(\varepsilon)}, B^{(\varepsilon)}, C^{(\varepsilon)}))$.
 
-\emph{Step 2: Brudno's theorem on marginals and joints.}
-Brudno's theorem \cite{brudno1983} and its extension to countable
-alphabets with finite Shannon entropy rate \cite{white1991} state
-that, for any stationary ergodic process $\{X_t\}$ over a countable
-alphabet with $h(X) := \lim_N \tfrac{1}{N}H(X_1^N) < \infty$,
+\emph{Step 2: Brudno reduces to Shannon--McMillan for i.i.d.\ sources.}
+For i.i.d.\ sources on a countable alphabet with finite single-sample
+Shannon entropy, the per-symbol prefix Kolmogorov complexity converges
+almost surely to the single-sample Shannon entropy
+\cite[Thm.~14.5.5]{coverthomas2006}, \cite{brudno1983}: for
+i.i.d.\ $\{X_j\}$,
 \[
-  \lim_{N \to \infty}\,\frac{1}{N}\,K(X_1^N) \;=\; h(X)
-  \quad \text{a.s.}
+  \lim_{N \to \infty}\,\frac{1}{N}\,K(X_1, \ldots, X_N)
+  \;=\; H(X) \quad \text{a.s.},
 \]
-For the $\varepsilon$-quantised Gaussian process, finite entropy rate
-follows from $\Sigmaf \succ 0$ and the geometric mixing of the
-unquantised process. Applying Brudno's theorem to the marginal and
-joint sub-processes of the $\varepsilon$-quantised triple-block
-process yields, almost surely,
+where $H(X)$ is the single-sample Shannon entropy --- equivalently the
+entropy rate of the i.i.d.\ process. The Gaussian assumption
+$V_{ABC} \succ 0$ ensures the $\varepsilon$-quantised triple has
+finite single-sample Shannon entropy for every $\varepsilon > 0$.
+Applying the limit above to the marginals and joints of the
+i.i.d.\ triple gives, almost surely,
 \begin{align*}
-  \frac{1}{N}\,K_\varepsilon(b^N)
-    &\;\to\; h(B^{(\varepsilon)}),
+  \frac{1}{N}\,K_\varepsilon(\boldsymbol{\beta}_N)
+    &\;\to\; H(B^{(\varepsilon)}),
   &
-  \frac{1}{N}\,K_\varepsilon(b^N, c^N)
-    &\;\to\; h(B^{(\varepsilon)}, C^{(\varepsilon)}), \\
-  \frac{1}{N}\,K_\varepsilon(a^N, b^N)
-    &\;\to\; h(A^{(\varepsilon)}, B^{(\varepsilon)}),
+  \frac{1}{N}\,K_\varepsilon(\boldsymbol{\beta}_N, \boldsymbol{\gamma}_N)
+    &\;\to\; H(B^{(\varepsilon)}, C^{(\varepsilon)}), \\
+  \frac{1}{N}\,K_\varepsilon(\boldsymbol{\alpha}_N, \boldsymbol{\beta}_N)
+    &\;\to\; H(A^{(\varepsilon)}, B^{(\varepsilon)}),
   &
-  \frac{1}{N}\,K_\varepsilon(a^N, b^N, c^N)
-    &\;\to\; h(A^{(\varepsilon)}, B^{(\varepsilon)}, C^{(\varepsilon)}),
+  \frac{1}{N}\,K_\varepsilon(\boldsymbol{\alpha}_N, \boldsymbol{\beta}_N, \boldsymbol{\gamma}_N)
+    &\;\to\; H(A^{(\varepsilon)}, B^{(\varepsilon)}, C^{(\varepsilon)}),
 \end{align*}
-where $h(\cdot)$ denotes Shannon entropy rates of the corresponding
-stationary processes.
+where the $H(\cdot)$ on the right are single-sample Shannon entropies
+of the quantised triple --- exactly the objects Theorem~\ref{thm:KL}
+identifies with $\IM$ via differential entropies in Step~4 below.
 
-\emph{Step 3: Kolmogorov--Levin chain rule and conditional Brudno.}
-The Kolmogorov--Levin chain rule
+\emph{Step 3: Kolmogorov--Levin chain rule.}
+The chain rule
 \cite[\S2.8.2, Thm.~2.8.2]{li2008kolmogorov} states that, for any
 sequences $u, v$,
 \begin{equation}
@@ -1570,93 +1585,114 @@ sequences $u, v$,
 \end{equation}
 where the implicit constant depends only on the universal machine.
 For sequences of length $N$ over a countable alphabet, $|u| + |v|$ is
-$O(N)$, so the error term is $O(\log N)$, which vanishes on dividing
-by $N$. Applied to the pairs $(u, v) = (b^N, c^N)$ and
-$((a^N, b^N), c^N)$ with the limits of Step~2, this gives, almost
-surely,
+$O(N)$ and the error term is $O(\log N)$, which vanishes on dividing
+by $N$. Applied to
+$(u, v) = (\boldsymbol{\beta}_N, \boldsymbol{\gamma}_N)$ and
+$((\boldsymbol{\alpha}_N, \boldsymbol{\beta}_N), \boldsymbol{\gamma}_N)$
+with the limits of Step~2, this gives, almost surely,
 \begin{align}
 \label{eq:cond_brudno_one}
-  \frac{1}{N}\,K_\varepsilon(c^N \mid b^N)
+  \frac{1}{N}\,K_\varepsilon(\boldsymbol{\gamma}_N \mid \boldsymbol{\beta}_N)
     &\;\to\;
-  h(B^{(\varepsilon)}, C^{(\varepsilon)}) - h(B^{(\varepsilon)})
-    \;=\; h(C^{(\varepsilon)} \mid B^{(\varepsilon)}), \\
+  H(B^{(\varepsilon)}, C^{(\varepsilon)}) - H(B^{(\varepsilon)})
+    \;=\; H(C^{(\varepsilon)} \mid B^{(\varepsilon)}), \\
 \label{eq:cond_brudno_two}
-  \frac{1}{N}\,K_\varepsilon(c^N \mid a^N, b^N)
+  \frac{1}{N}\,K_\varepsilon(\boldsymbol{\gamma}_N \mid \boldsymbol{\alpha}_N, \boldsymbol{\beta}_N)
     &\;\to\;
-  h(A^{(\varepsilon)}, B^{(\varepsilon)}, C^{(\varepsilon)})
-    - h(A^{(\varepsilon)}, B^{(\varepsilon)})
-    \;=\; h(C^{(\varepsilon)} \mid A^{(\varepsilon)}, B^{(\varepsilon)}).
+  H(A^{(\varepsilon)}, B^{(\varepsilon)}, C^{(\varepsilon)})
+    - H(A^{(\varepsilon)}, B^{(\varepsilon)})
+    \;=\; H(C^{(\varepsilon)} \mid A^{(\varepsilon)}, B^{(\varepsilon)}).
 \end{align}
-Subtracting establishes
-\eqref{eq:algorithmic_cmi_eps} with
-\[
+Subtracting establishes \eqref{eq:algorithmic_cmi_eps} with
+\(
   I^{(\varepsilon)}(A : C \mid B)
-  \;=\; h(C^{(\varepsilon)} \mid B^{(\varepsilon)})
-       - h(C^{(\varepsilon)} \mid A^{(\varepsilon)}, B^{(\varepsilon)}),
-\]
-the Shannon CMI of the $\varepsilon$-quantised triple at single time
-$t$. (Stationary entropy rates evaluated on a single time slice equal
-the Shannon entropies of that slice, since the underlying triple
-$(a_t, b_t, c_t)$ is independent across time blocks of length one in
-the relevant marginals.)
+  = H(C^{(\varepsilon)} \mid B^{(\varepsilon)})
+    - H(C^{(\varepsilon)} \mid A^{(\varepsilon)}, B^{(\varepsilon)}),
+\)
+the single-sample Shannon CMI of the $\varepsilon$-quantised triple.
 
 \emph{Step 4: quantisation limit.}
 For absolutely continuous random vectors with bounded densities, the
 standard quantisation--entropy relation \cite[Thm.~8.3.1]{coverthomas2006}
 gives, as $\varepsilon \to 0$,
 \[
-  H(X^{(\varepsilon)}) \;=\; h(X) - d \log \varepsilon + o(1),
-\]
-where $h(X)$ is the differential entropy and $d = \dim X$. For
-jointly continuous $(X, Y)$, the joint and conditional entropies
-satisfy
-\begin{align*}
-  H(X^{(\varepsilon)}, Y^{(\varepsilon)})
-    &= h(X, Y) - (d_X + d_Y) \log \varepsilon + o(1), \\
   H(X^{(\varepsilon)} \mid Y^{(\varepsilon)})
-    &= h(X \mid Y) - d_X \log \varepsilon + o(1).
-\end{align*}
-The Gaussian assumption $\Sigmaf \succ 0$ ensures all relevant
-densities are non-degenerate and bounded. Substituting into the
-expression for $I^{(\varepsilon)}(A : C \mid B)$,
+  \;=\; h(X \mid Y) - d_X \log \varepsilon + o(1),
+\]
+where $h(\cdot \mid \cdot)$ is differential conditional entropy and
+$d_X = \dim X$. The Gaussian assumption $V_{ABC} \succ 0$ ensures
+all relevant densities are non-degenerate. Substituting,
 \begin{align*}
   I^{(\varepsilon)}(A : C \mid B)
   &\;=\; \bigl[h(C \mid B) - K_\REM \log \varepsilon\bigr]
-        - \bigl[h(C \mid A, B) - K_\REM \log \varepsilon\bigr]
-        + o(1) \\
+        - \bigl[h(C \mid A, B) - K_\REM \log \varepsilon\bigr] + o(1) \\
   &\;=\; I(A : C \mid B) + o(1).
 \end{align*}
-The $-K_\REM \log \varepsilon$ corrections cancel: only the dimension
-of $C$ contributes (the conditioning variables do not introduce
-$\log \varepsilon$ terms once subtracted out via the chain rule), and
-$C$ has the same dimension $K_\REM$ on both sides. By
-Theorem~\ref{thm:KL}, $I(A : C \mid B) = \IM(A : C \mid B)$ exactly
-for jointly Gaussian variables with $\Sigmaf \succ 0$ (the
-differential Shannon CMI specialises to the log-determinant Markov
-gap of \eqref{eq:IM_def} in nats). Taking $\varepsilon \to 0$ in
-\eqref{eq:algorithmic_cmi_eps} yields
-\eqref{eq:algorithmic_cmi_limit}.
+The $-K_\REM \log \varepsilon$ corrections cancel because only the
+dimension of $C$ contributes on both sides. By Theorem~\ref{thm:KL},
+$I(A : C \mid B) = \IM(A : C \mid B)$ exactly for jointly Gaussian
+$(A, B, C)$ with $V_{ABC} \succ 0$ (the differential Shannon CMI
+specialises to the log-determinant Markov gap of \eqref{eq:IM_def} in
+nats). Taking $\varepsilon \to 0$ in \eqref{eq:algorithmic_cmi_eps}
+yields \eqref{eq:algorithmic_cmi_limit}.
 \end{proof}
 
-\paragraph{Robustness and practical estimators.}
-Three observations make Proposition~\ref{prop:algorithmic_cmi}
-practically useful. First, \eqref{eq:algorithmic_cmi_eps} holds for
-\emph{every} $\varepsilon > 0$; the difference of conditional
-Kolmogorov complexities is intrinsically resolution-invariant in the
-$N \to \infty$ limit up to a vanishing $o(1)$ as $\varepsilon \to 0$
-(the divergent $\log \varepsilon$ terms cancel in the conditional
-mutual-information form). Second, universal Turing complexity $K$ is
-unrealisable in practice, but consistent computable surrogates
-exist: any universal lossless compressor $C$ (e.g.\ Lempel--Ziv)
-satisfies $C(x^N) = K(x^N) + O(\log N)$ in expectation on stationary
-ergodic sources, so the difference $C(c^N \mid b^N) - C(c^N \mid
-a^N, b^N)$ inherits the $\IM$ rate up to compressor-approximation
-slack. Third, the normalised compression distance
-\cite{cilibrasi2005ncd} between past-REM and past-LOC sample blocks
-is the standard symmetric proxy; it estimates the Mahalanobis-weighted
-Jeffrey-KL of Corollary~\ref{cor:KL_asym} rather than the asymmetric
-$\IM$, but in the small-gap regime the two scale together
-(Theorem~\ref{thm:bregman}).
+\paragraph{Why the single-trajectory version is degenerate.}
+For a single sample path of the stable partitioned $\mathrm{VAR}(1)$,
+write $b_t = f_{\REM, t-1}$ and $c_t = f_{\REM, t}$ as in
+\S\ref{sec:setup}. Then $c_t = b_{t+1}$ \emph{deterministically}, so
+the trajectory sequences
+$b^N = (b_1, \ldots, b_N) = (f_{\REM, 0}, \ldots, f_{\REM, N-1})$ and
+$c^N = (c_1, \ldots, c_N) = (f_{\REM, 1}, \ldots, f_{\REM, N})$
+share $N - 1$ of their $N$ entries; conditional on $b^N$, the only
+unknown coordinate of $c^N$ is $f_{\REM, N}$. Hence
+\[
+  K_\varepsilon(c^N \mid b^N)
+  \;=\; K_\varepsilon(f_{\REM, N} \mid f_{\REM, 0:N-1}) + O(\log N)
+  \;=\; O(\log N),
+\]
+and dividing by $N$ gives $\frac{1}{N} K_\varepsilon(c^N \mid b^N) \to 0$.
+The same is true with $a^N$ also in the conditioning. The
+trajectory-level conditional Kolmogorov complexity rate is therefore
+the difference $0 - 0 = 0$, \emph{not} $I^{(\varepsilon)}(A:C\mid B)$.
+At the entropy-rate level the same pathology appears: the joint
+process $\{(B_t, C_t)\}$ is a deterministic re-indexing of
+$\{B_t\}$, so the conditional entropy \emph{rate}
+$h(C\mid B)_{\rm rate}$ is zero. The single-sample object
+$H(C_t^{(\varepsilon)} \mid B_t^{(\varepsilon)})$ that
+Theorem~\ref{thm:KL} identifies with $\IM$ is a property of the
+stationary marginal at one time, not a property of the
+process-level rate.
+
+The i.i.d.-sample framing of Proposition~\ref{prop:algorithmic_cmi}
+removes the overlap by construction: separate samples are
+independent, so no two $\gamma_j$ coordinates coincide with any
+$\beta_k$.
+
+\paragraph{Single-trajectory recovery via subsampling.}
+The i.i.d.\ assumption can be relaxed to a subsampled trajectory:
+define $\tilde\alpha_k = f_{\LOC, k T - 1}$,
+$\tilde\beta_k = f_{\REM, k T - 1}$,
+$\tilde\gamma_k = f_{\REM, k T}$ for $k = 1, \ldots, N$ and a
+spacing $T = T_N$ growing with $N$. Stable VAR(1) is geometrically
+mixing,
+$\|\Cov(f_t, f_0)\|_{\rm op} \le C \rho^t$ with
+$\rho = \rho(\mathbf{A}) < 1$, so the subsampled triples are
+asymptotically i.i.d.\ as $T_N \to \infty$. A double-limit theorem
+$\bigl(N, T_N \to \infty,\ T_N (\log N)^{-1} \to \infty\bigr)$ then
+reduces the trajectory case to
+Proposition~\ref{prop:algorithmic_cmi}. The formal statement
+requires a mixing-rate-controlled error term that we do not pursue
+here; it is a natural follow-up.
+
+\paragraph{Practical estimators.}
+Universal lossless compressors approximate $K$ up to bounded slack on
+i.i.d.\ sources, so the difference
+$C(\boldsymbol{\gamma}_N \mid \boldsymbol{\beta}_N) - C(\boldsymbol{\gamma}_N \mid \boldsymbol{\alpha}_N, \boldsymbol{\beta}_N)$
+of conditional compressor outputs is a consistent estimator of $\IM$
+on i.i.d.\ samples up to compressor-approximation slack. The
+normalised compression distance \cite{cilibrasi2005ncd} between
+i.i.d.\ samples of $B$ and $A$ is a related symmetric proxy.
 
 \section{Empirical check on the HARP panel}
 \label{app:harp}
