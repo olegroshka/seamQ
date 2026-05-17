@@ -4,27 +4,37 @@
 % References compiled 2026-05-16 (Week 1 of execution plan).
 % ============================================================================
 
-% ─── Authors' prior work (the seam / harp papers) ─────────────────────────────
+% ─── Author's prior work (the seam / harp papers) ─────────────────────────────
 
-@article{roshka2026seam,
-  author  = {Roshka, Oleg},
-  title   = {Forecast-Variance Differentials in Partitioned Vector Autoregressions:
-             Closed Form and Cluster Decomposition},
-  journal = {Working paper},
-  year    = {2026},
-  note    = {Theorem T1 (closed form for $\sigma^2_C$) and Theorem T2
-             (cluster decomposition). Verification code at
-             \texttt{seam-reproduction/verify/thm1.py}, \texttt{thm2.py}}
+@misc{roshka2026seam,
+  author       = {Roshka, Oleg},
+  title        = {Asymptotic variance reduction at remainder blocks under joint
+                  {VAR(1)} over per-block {AR(1)}},
+  year         = {2026},
+  month        = may,
+  howpublished = {SSRN preprint, abstract id 6721240},
+  note         = {Theorem~T1 (closed form for $\sigma^2_C$); Theorem~T2
+                  (cluster decomposition).
+                  \url{https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6721240}},
+  url          = {https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6721240}
 }
 
-@article{roshka2026harp,
-  author  = {Roshka, Oleg and others},
-  title   = {Heterogeneity-Aware Local Decomposition (HARP) for Multi-Actor Panels:
-             A Mixture Architecture with Pooled and Block-Specific Components},
-  journal = {Working paper},
-  year    = {2026},
-  note    = {Empirical anchor: $\Delta R^2 \approx +0.047$ on 10/10 windows;
-             placebo $z = 7.82$; UK/EU and combined-region replication.}
+@misc{roshka2026harp,
+  author        = {Roshka, Oleg},
+  title         = {Global Persistence, Local Residual Structure: Forecasting
+                   Heterogeneous Investment Panels},
+  year          = {2026},
+  month         = apr,
+  eprint        = {2604.09821},
+  archivePrefix = {arXiv},
+  primaryClass  = {econ.EM},
+  doi           = {10.48550/arXiv.2604.09821},
+  howpublished  = {arXiv preprint arXiv:2604.09821 [econ.EM]},
+  note          = {Empirical anchor: $\Delta R^2 = +0.047$ on 10/10 windows,
+                   placebo $z = 7.82$; UK/EU and US+UK/EU combined-panel
+                   replication. v1 10 Apr 2026; v2 4 May 2026.
+                   \url{https://arxiv.org/abs/2604.09821}},
+  url           = {https://arxiv.org/abs/2604.09821}
 }
 
 % ─── The structural backbone (Gaussian-QI prior art) ──────────────────────────

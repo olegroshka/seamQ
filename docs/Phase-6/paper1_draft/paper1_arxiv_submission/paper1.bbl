@@ -110,20 +110,21 @@ D\'enes Petz and J\'ozsef Pitrik.
 
 \bibitem{roshka2026seam}
 Oleg Roshka.
-\newblock Forecast-variance differentials in partitioned vector
-  autoregressions: Closed form and cluster decomposition.
-\newblock {\em Working paper}, 2026.
-\newblock Theorem T1 (closed form for $\sigma^2_C$) and Theorem T2 (cluster
-  decomposition). Verification code at
-  \texttt{seam-reproduction/verify/thm1.py}, \texttt{thm2.py}.
+\newblock Asymptotic variance reduction at remainder blocks under joint
+  {VAR(1)} over per-block {AR(1)}.
+\newblock SSRN preprint, abstract id 6721240, May 2026.
+\newblock Theorem~T1 (closed form for $\sigma^2_C$); Theorem~T2 (cluster
+  decomposition).
+  \url{https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6721240}.
 
 \bibitem{roshka2026harp}
-Oleg Roshka et~al.
-\newblock Heterogeneity-aware local decomposition (harp) for multi-actor
-  panels: A mixture architecture with pooled and block-specific components.
-\newblock {\em Working paper}, 2026.
-\newblock Empirical anchor: $\Delta R^2 \approx +0.047$ on 10/10 windows;
-  placebo $z = 7.82$; UK/EU and combined-region replication.
+Oleg Roshka.
+\newblock Global persistence, local residual structure: Forecasting
+  heterogeneous investment panels.
+\newblock arXiv preprint arXiv:2604.09821 [econ.EM], April 2026.
+\newblock Empirical anchor: $\Delta R^2 = +0.047$ on 10/10 windows, placebo $z
+  = 7.82$; UK/EU and US+UK/EU combined-panel replication. v1 10 Apr 2026; v2 4
+  May 2026. \url{https://arxiv.org/abs/2604.09821}.
 
 \bibitem{sbt2016}
 David Sutter, Mario Berta, and Marco Tomamichel.
