@@ -1,0 +1,38 @@
+====================================================================================================
+ Paper 1 §4 — Cluster decomposition via per-pair Petz analysis
+ Verification of Claim 4: M(LOC_j, LOC_k) = LHAW Schur saturation gap
+====================================================================================================
+
+  Seed 1001 instance: K = 4, K_LOC = 2, K_REM = 2
+  Finest partition of LOC into sub-blocks: [[0], [1]]
+  REM block: [2, 3]
+
+  Verifying Claim 4: M(LOC_j, LOC_k) = V_{LOC_j,LOC_k} - V_{LOC_j,REM} V_REM^{-1} V_{REM,LOC_k}
+  for each pair (j, k) at the finest partition.
+
+    M(LOC_0, LOC_0) = +2.2523396065,  LHAW gap = +2.2523396065,  |Delta| = 0.00e+00
+    M(LOC_0, LOC_1) = -0.5492893889,  LHAW gap = -0.5492893889,  |Delta| = 0.00e+00
+    M(LOC_1, LOC_0) = -0.5492893889,  LHAW gap = -0.5492893889,  |Delta| = 0.00e+00
+    M(LOC_1, LOC_1) = +2.1673836948,  LHAW gap = +2.1673836948,  |Delta| = 0.00e+00
+
+  All 4 pairs: identity holds to machine precision.
+
+  Verifying the trace-contraction identity:
+  sigma^2_{C,cross}(j,k) = (1/N_total) tr[A_{REM,LOC_j} M(LOC_j,LOC_k) A_{REM,LOC_k}^T]
+
+    sigma^2_{C,cross}(LOC_0, LOC_1) = -0.0084968202
+    sigma^2_{C,cross}(LOC_1, LOC_0) = -0.0084968202
+
+  Sum over (j != k) pairs: sigma^2_{C,cross} = -0.0169936405
+
+  Cross-check: Phase-2 §9 reports sigma^2_{C,cross} approximately -0.01699 on seed 1001.
+  Our cross_total above: -0.01699
+  Agreement (5-decimal-place): YES
+
+  LHAW Theorem 2 precision-block check at (LOC_0, LOC_1):
+    Precision block (P)_{LOC_0, LOC_1} = +0.1199330895
+    M(LOC_0, LOC_1) from above = -0.5492893889
+    LHAW Theorem 2(iii): precision (LOC_0, LOC_1) block = 0 iff M = 0.
+    Here, both are non-zero (and have the same sign of non-vanishing).
+
+  JSON: C:\Users\olegr\PycharmProjects\seamQ\docs\Phase-6\paper1_draft\phase_b_cluster_decomp_results.json

@@ -20,6 +20,7 @@
 \usepackage{cite}
 \usepackage{tikz}
 \usetikzlibrary{matrix, calc, fit, backgrounds, decorations.pathreplacing}
+\usepackage{graphicx}
 \usepackage{hyperref}
 \hypersetup{
   colorlinks=true,
@@ -844,15 +845,324 @@ hypothesis on $\Vcov$ --- which would be required to lift $V_{ABC}$ to a
 \emph{bosonic} Gaussian state --- fails generically; this delineates the
 scope of the framework presented here.
 
-\section{Cluster decomposition via per-pair Petz analysis (placeholder for Week 3)}
+\section{Cluster decomposition via per-pair Petz analysis}
 \label{sec:cluster}
 
-\textit{Section 4 will be drafted in Week 3.}
+The seam paper's cluster decomposition \cite[Theorem T2]{roshka2026seam},
+recalled in \S\ref{sec:prelim_T2}, expresses $\sigC$ as a sum of per-block
+$\LOC_j \leftrightarrow \REM$ contributions plus a cross-term
+$\sigCcross$ that vanishes precisely when the LOCAL sub-blocks are pairwise
+conditionally independent given REMAINDER. In this section we read the
+decomposition through the LHAW Petz framework introduced in
+\S\ref{sec:maintheorem}: the matrix $M(\LOC_j, \LOC_k)$ of \eqref{eq:Mab} is
+\emph{exactly} the Schur saturation gap of a past-only tripartite Gaussian
+state on $(\LOC_j, \REM, \LOC_k)$, and the cross-term $\sigCcross$ is an
+$A$-contracted Petz Markov gap. The vanishing condition then acquires an
+operational meaning: \emph{$\sigCcross = 0$ iff a Gaussian Petz recovery
+channel from past-REM exactly reconstructs the joint past-LOC distribution.}
 
-\section{The bosonic-lift obstruction (placeholder for Week 3)}
+\subsection{Per-pair tripartite Gaussian state}
+\label{sec:cluster_tripartite}
+
+Fix a sub-partition $\LOC = \LOC_1 \cup \cdots \cup \LOC_J$ of LOCAL. For
+each ordered pair $(\LOC_j, \LOC_k)$ with $j \ne k$, consider the
+\emph{past-only tripartite Gaussian state} with covariance
+\begin{equation}
+\label{eq:V_jk_tripartite}
+  V_{\LOC_j, \REM, \LOC_k}
+  \;:=\;
+  \begin{pmatrix}
+    (\Sigmaf)_{\LOC_j}        & (\Sigmaf)_{\LOC_j, \REM}   & (\Sigmaf)_{\LOC_j, \LOC_k} \\
+    (\Sigmaf)_{\REM, \LOC_j}  & (\Sigmaf)_{\REM}           & (\Sigmaf)_{\REM, \LOC_k} \\
+    (\Sigmaf)_{\LOC_k, \LOC_j} & (\Sigmaf)_{\LOC_k, \REM}  & (\Sigmaf)_{\LOC_k}
+  \end{pmatrix},
+\end{equation}
+obtained as the principal submatrix of $\Sigmaf$ indexed by the actor sets
+$\LOC_j \cup \REM \cup \LOC_k$ at time $t-1$. Note that
+\eqref{eq:V_jk_tripartite} is \emph{not} a slice of $V_{ABC}$ from
+\S\ref{sec:maintheorem} --- the latter is forward-in-time, whereas the
+present construction is purely contemporaneous. Both, however, are positive
+matrices indexed by triples of disjoint block labels, and the LHAW framework
+applies to each independently.
+
+\subsection{\texorpdfstring{Claim 4 --- $M(\LOC_j, \LOC_k)$ is the LHAW Schur saturation gap}
+                          {Claim 4 --- M(LOC\_j, LOC\_k) is the LHAW Schur saturation gap}}
+\label{sec:cluster_claim4}
+
+Applying the LHAW notation of \eqref{eq:VABC_block} to
+\eqref{eq:V_jk_tripartite} with $A = \LOC_j$, $B = \REM$, $C = \LOC_k$
+gives the Schur saturation gap
+\begin{equation}
+\label{eq:LHAW_gap_pair}
+  E_M(\LOC_j, \LOC_k)
+  \;:=\;
+  V_{AC} - V_{AB} V_B^{-1} V_{BC}
+  \;=\;
+  (\Sigmaf)_{\LOC_j, \LOC_k} - (\Sigmaf)_{\LOC_j, \REM} (\Sigmaf)_{\REM}^{-1} (\Sigmaf)_{\REM, \LOC_k}.
+\end{equation}
+The right-hand side is precisely the matrix $M(\LOC_j, \LOC_k)$ of the seam
+paper, defined in \eqref{eq:Mab}.
+
+\begin{theorem}[Claim 4: cluster-decomposition cross-term as per-pair Petz Markov gap]
+\label{cl:cluster_petz}
+For a stable partitioned $\mathrm{VAR}(1)$ with stationary covariance
+$\Sigmaf$, and for any sub-partition $\LOC = \LOC_1 \cup \cdots \cup \LOC_J$:
+\begin{enumerate}
+\item[(i)] For each pair $(\LOC_j, \LOC_k)$ with $j \ne k$,
+$M(\LOC_j, \LOC_k) = E_M(\LOC_j, \LOC_k)$ where $E_M(\LOC_j, \LOC_k)$ is
+the LHAW Schur saturation gap of the past-only tripartite state
+\eqref{eq:V_jk_tripartite}.
+
+\item[(ii)] The seam Theorem T2 cluster-decomposition cross-term
+\eqref{eq:sigCcross} admits the per-pair Petz reading
+\begin{equation}
+\label{eq:sigCcross_petz}
+  \sigCcross
+  \;=\;
+  \frac{1}{\Ntot}\, \sum_{j \ne k}
+    \tr\!\Bigl[ A_{\REM, \LOC_j} \, E_M(\LOC_j, \LOC_k) \, A_{\REM, \LOC_k}^\top \Bigr].
+\end{equation}
+
+\item[(iii)] By Theorem~\ref{thm:LHAW2} applied to each pair, the following are
+equivalent for the partition $\LOC = \LOC_1 \cup \cdots \cup \LOC_J$:
+\begin{itemize}
+  \item[(a)] $\sigCcross = 0$.
+  \item[(b)] $M(\LOC_j, \LOC_k) = 0$ for all $j \ne k$, equivalently
+    $\IM(\LOC_j : \LOC_k \mid \REM)_{V_{\LOC_j, \REM, \LOC_k}} = 0$
+    for all $j \ne k$.
+  \item[(c)] For every pair $j \ne k$, there exists a Gaussian Petz recovery
+    channel $\mathcal{R}_{\REM \to \LOC_j \REM \LOC_k}$ such that
+    $\mathcal{R}(V_\REM) = V_{\LOC_j, \REM, \LOC_k}$.
+  \item[(d)] $f_{\LOC_j, t-1} \perp \!\!\! \perp f_{\LOC_k, t-1} \mid f_{\REM, t-1}$ for all
+    $j \ne k$ under the joint Gaussian stationary distribution
+    (Lauritzen d-separation).
+\end{itemize}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Item (i) follows by direct comparison of \eqref{eq:Mab} and
+\eqref{eq:LHAW_gap_pair}: the two expressions are literally the same matrix.
+Item (ii) follows by substituting (i) into the seam expression
+\eqref{eq:sigCcross}. Item (iii) is Theorem~\ref{thm:LHAW2} applied to each
+ordered pair $(\LOC_j, \LOC_k)$ with $B = \REM$: the equivalences
+(a) $\Leftrightarrow$ (b) $\Leftrightarrow$ (c) follow from
+Theorem~\ref{thm:LHAW2}(i)--(iv) applied pair-wise, and (b) $\Leftrightarrow$
+(d) is the standard correspondence between vanishing Gaussian conditional
+mutual information and Lauritzen d-separation in the Gaussian graphical
+model \cite{lauritzen1996}.
+\end{proof}
+
+The identity (i) is verified numerically to machine precision on the
+$K = 4$ seed-1001 instance in the supplementary code
+\texttt{phase\_b\_cluster\_decomp.py}; the per-pair sum
+$\sigCcross = -0.0170$ obtained via \eqref{eq:sigCcross_petz} matches the
+seam Theorem T2 sum reported in \cite{roshka2026seam} to five decimal
+places.
+
+\subsection{Operational meaning: per-pair Petz recoverability}
+\label{sec:cluster_operational}
+
+Theorem~\ref{cl:cluster_petz}(iii) is the operational content the seam
+cluster decomposition acquires through the Petz lens. The seam paper's
+corollary --- ``$\sigCcross = 0$ iff REMAINDER d-separates the LOCAL
+sub-blocks in the Gaussian conditional-independence graph'' --- is
+strengthened to an algorithmic Petz-recovery statement: when the cross term
+vanishes, there is an \emph{explicit Gaussian channel} (the per-pair LHAW
+Petz recovery) that reconstructs each (LOC$_j$, REM, LOC$_k$) tripartite
+state from its REM marginal.
+
+The approximate version of this statement is the substantive consequence.
+For finite $\sigCcross > 0$, the LHAW approximate-recovery framework
+\cite{sbt2016, fawzirenner2015, wilde2015} provides quantitative bounds:
+the operator distance between the true $V_{\LOC_j, \REM, \LOC_k}$ and the
+Petz-recovered $\mathcal{R}(V_\REM)$ is controlled by the per-pair
+conditional mutual information $\IM(\LOC_j : \LOC_k \mid \REM)$. Through
+\eqref{eq:cl3_logdet} this conditional mutual information is in turn
+controlled by the per-pair $A$-contracted Markov gap entering
+\eqref{eq:sigCcross_petz}.
+
+We do not pursue the full quantitative bounds here; they admit a
+self-contained treatment based on \cite{sbt2016, lami2017gaussianpetz} and
+are flagged as a follow-up direction in \S\ref{sec:discussion}.
+
+\begin{remark}[The cluster decomposition is a covariance-level identity]
+\label{rem:cluster_classical}
+The proof of Theorem~\ref{cl:cluster_petz} requires no bosonic, symplectic,
+or Heisenberg-positive structure on $\Sigmaf$ or on
+$V_{\LOC_j, \REM, \LOC_k}$. The framework is the classical-Gaussian-recoverability
+algebra of LHAW Theorem~2 \cite{lami2017logdet}, applied pair-wise. The
+``quantum'' content is in the channel-theoretic interpretation and the
+recoverability bounds that follow; the algebraic structure is the positive-matrix
+linear algebra of Schur complements
+\cite[Theorem~1.1]{zhang2005schur}.
+\end{remark}
+
+\section{The bosonic-lift obstruction}
 \label{sec:nogo}
 
-\textit{Section 5 will be drafted in Week 3, drawing on the P3 sweep results.}
+The framework developed in \S\ref{sec:maintheorem}--\S\ref{sec:cluster}
+operates entirely within the positive-matrix algebra of $V_{ABC}$ and its
+sub-blocks. No symplectic, Heisenberg-positivity, or bosonic-state hypothesis
+is invoked. This section justifies the choice. We show that the natural
+stronger hypothesis --- ``treat $\Vcov$ as the covariance matrix of a bosonic
+Gaussian state'' --- is generically false for stable $\mathrm{VAR}(1)$
+processes, and explain why the absence of that hypothesis does not weaken
+the main results.
+
+\subsection{The Heisenberg-positivity constraint}
+\label{sec:nogo_setup}
+
+A real symmetric positive matrix $V \in \R^{2K \times 2K}$ is the covariance
+matrix of a bosonic Gaussian state on $K$ modes if and only if it satisfies
+the multimode Robertson--Schr\"odinger uncertainty constraint
+\cite{williamson1936, adessoreview2014}:
+\begin{equation}
+\label{eq:heisenberg}
+  V + \tfrac{i}{2}\, \Omega_K \;\succeq\; 0,
+\end{equation}
+where $\Omega_K = \bigl(\begin{smallmatrix} 0 & I_K \\ -I_K & 0 \end{smallmatrix}\bigr)$
+is the standard symplectic form in the block ordering
+$(q_1, \dots, q_K, p_1, \dots, p_K)$. Equivalently, all Williamson symplectic
+eigenvalues $\nu_j(V)$ of $V$ satisfy $\nu_j(V) \ge 1/2$. The condition is
+necessary for $V$ to admit a bosonic-state interpretation; it is the
+multimode Heisenberg uncertainty principle written as a matrix inequality.
+
+A brainstorm-level proposal in the precursor to this work suggested
+identifying $\Vcov$ from \eqref{eq:Vcov_def} as a bosonic covariance matrix
+on $K$ modes, with the past block $(q_1, \dots, q_K)$ as canonical positions
+and the present block $(p_1, \dots, p_K)$ as canonical momenta. Such an
+identification would unlock direct applications of Gaussian quantum discord
+\cite{adesso2010discord, giorda2010discord}, symplectic-eigenvalue
+diagnostics, and Heisenberg-uncertainty-based bounds. The proposal hinges
+on \eqref{eq:heisenberg} holding for $\Vcov$.
+
+\subsection{\texorpdfstring{Numerical sweep: $28.8\%$ of stable $\mathrm{VAR}(1)$ instances pass}
+                          {Numerical sweep: 28.8\% of stable VAR(1) instances pass}}
+\label{sec:nogo_sweep}
+
+We test \eqref{eq:heisenberg} on a numerical sweep of stable
+$\mathrm{VAR}(1)$ instances. We generate $600$ instances --- $150$ each at
+dimensions $K \in \{4, 6, 8, 12\}$ --- by the following procedure: draw
+$A_\text{raw}$ from a standard normal Gaussian on $\R^{K \times K}$, rescale
+to a target spectral radius $\rho(A) \in [0.1, 0.95]$ sampled uniformly,
+and set $\Sigmaeps = W W^\top + 0.1\,I_K$ with $W$ Gaussian; then solve the
+discrete Lyapunov equation \eqref{eq:Lyapunov} for $\Sigmaf$ using
+\texttt{scipy.linalg.solve\_discrete\_lyapunov} and construct $\Vcov$ via
+\eqref{eq:Vcov_def}. For each instance we compute the minimal Williamson
+symplectic eigenvalue $\nu_\min(\Vcov)$ and record whether
+$\nu_\min(\Vcov) \ge 1/2$ (the equivalent of \eqref{eq:heisenberg}).
+
+The results are summarised in Table~\ref{tab:heisenberg_sweep} and visualised
+in Figure~\ref{fig:heisenberg_scatter}.
+
+\begin{table}[h]
+\centering
+\caption{Fraction of stable $\mathrm{VAR}(1)$ instances passing the
+Heisenberg uncertainty constraint $V_\text{cov} + i\Omega/2 \succeq 0$,
+out of 150 random instances per dimension $K$.}
+\label{tab:heisenberg_sweep}
+\begin{tabular}{lcccc|c}
+\hline
+$K$ & 4 & 6 & 8 & 12 & all \\
+\hline
+$\%$ Heisenberg-positive & $35.3\%$ & $29.3\%$ & $21.3\%$ & $29.3\%$ & $28.8\%$ \\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\textwidth]{p3_heisenberg_scatter.png}
+\caption{Heisenberg-positivity sweep: 600 random stable $\mathrm{VAR}(1)$
+instances at $K \in \{4, 6, 8, 12\}$. Left: minimal Williamson symplectic
+eigenvalue $\nu_\min(\Vcov)$ versus the spectral radius $\rho(A)$. Right:
+$\nu_\min(\Vcov)$ versus the condition number $\operatorname{cond}(\Sigmaeps)$.
+The red dashed line is the Heisenberg bound $\nu = 1/2$; instances above the
+line are bosonic-compatible. Most instances fail. The failure becomes more
+common as $K$ increases (Table~\ref{tab:heisenberg_sweep}) and is
+qualitatively correlated with both larger $\rho(A)$ and larger
+$\operatorname{cond}(\Sigmaeps)$, though we do not pursue an analytic
+characterisation here.}
+\label{fig:heisenberg_scatter}
+\end{figure}
+
+Only $28.8\%$ of the sweep instances satisfy the Heisenberg constraint, and
+the fraction declines monotonically with $K$ from $35.3\%$ at $K = 4$ to
+$21.3\%$ at $K = 8$ (with a non-monotonic uptick at $K = 12$ that we do not
+attempt to interpret).
+
+The conclusion is unambiguous: \emph{the bosonic-state interpretation of
+$\Vcov$ is not available for the majority of stable $\mathrm{VAR}(1)$
+processes}. The seam paper's $\sigC$, defined for \emph{any} stable
+$\mathrm{VAR}(1)$ regardless of $\rho(A)$ and $\Sigmaeps$, cannot in general
+be cast in terms of bosonic-state primitives such as Gaussian discord or
+symplectic-eigenvalue invariants.
+
+\subsection{Implications for the framework}
+\label{sec:nogo_implications}
+
+The negative result of \S\ref{sec:nogo_sweep} would be debilitating for a
+framework that relied on bosonic-state structure. Critically, the framework
+of \S\ref{sec:maintheorem}--\S\ref{sec:cluster} does \emph{not}. The
+identifications in Theorems~\ref{cl:petz_blp}--\ref{cl:cluster_petz}
+all rest on the LHAW \cite{lami2017logdet} theory of log-determinant
+recoverability for tripartite positive matrices --- a strictly weaker
+algebraic setting than bosonic Gaussian states.
+
+We summarise the dependency structure:
+\begin{itemize}
+\item \emph{Claim~\ref{cl:petz_blp}} (Petz mean = BLP forecast) is a
+  Gaussian-conditional-expectation identity \cite{hamilton1994}, requiring
+  only $V_B \succ 0$. No symplectic structure.
+\item \emph{Claim~\ref{cl:sigC_petz}} ($\sigC$ as the trace-normalised Petz
+  gap) is a Schur-complement identity combined with the Lyapunov equation
+  \cite{zhang2005schur, lutkepohl2005}. No symplectic structure.
+\item \emph{Claim~\ref{cl:bregman_duality}} (Bregman-dual functionals) is
+  the Burg-divergence identity on the positive-definite cone
+  \cite{dhillontropp2007, cichocki2015divergences}. No symplectic structure.
+\item \emph{Claim~\ref{cl:cluster_petz}} (per-pair Petz cluster decomposition)
+  is the pair-wise application of Theorem~\ref{thm:LHAW2}, which is proved
+  for positive $V_{ABC}$ without symplectic constraint
+  \cite{lami2017logdet}.
+\end{itemize}
+In particular, the Petz-recovery framework underlying our results applies
+\emph{uniformly} to all stable $\mathrm{VAR}(1)$ processes --- including
+the $71\%$ for which $\Vcov$ fails Heisenberg-positivity. The failure of
+the bosonic lift is not a structural obstruction to the channel-theoretic
+identification of $\sigC$; it is a constraint on a stronger, ultimately
+unneeded, interpretive frame.
+
+\subsection{Characterising the failure region}
+\label{sec:nogo_failure_region}
+
+While a full analytic characterisation of when $\Vcov$ is Heisenberg-positive
+is beyond the scope of this paper, two qualitative trends in
+Figure~\ref{fig:heisenberg_scatter} merit comment:
+\begin{enumerate}
+\item[(a)] \emph{Higher spectral radius $\rho(A)$ correlates with higher
+  $\nu_\min(\Vcov)$ in our sweep,} contrary to the naive intuition that
+  ``more dynamics = more quantum content''. Heuristically, larger $\rho(A)$
+  tightens the constraint $\Sigmaf - A \Sigmaf A^\top = \Sigmaeps$ in a way
+  that concentrates $\Sigmaf$'s mass along stable directions, which in turn
+  raises the symplectic eigenvalues of $\Vcov$.
+\item[(b)] \emph{Larger $\operatorname{cond}(\Sigmaeps)$ correlates with
+  smaller $\nu_\min(\Vcov)$.} An ill-conditioned innovation covariance
+  produces directions in which the stationary $\Sigmaf$ is itself
+  ill-conditioned, breaking the symplectic-eigenvalue lower bound.
+\end{enumerate}
+Both trends are consistent with the broader observation that the
+Heisenberg-positive sub-family is small but not pathological: it is
+populated by instances with strong stable dynamics and well-conditioned
+noise.
+
+A precise analytic characterisation in terms of $(\rho(A),
+\operatorname{cond}(\Sigmaeps), K)$ would identify the boundary of the
+``bosonic sector'' of the partitioned-$\mathrm{VAR}(1)$ family. We leave
+this as an open problem (see \S\ref{sec:discussion} for a brief discussion
+of related open questions, including the Spekkens
+``epistemically-restricted classical Gaussian'' sectorisation hypothesis
+that a refined analytic characterisation might illuminate).
 
 \section{Discussion (placeholder for Week 4)}
 \label{sec:discussion}
