@@ -1,5 +1,13 @@
 \begin{thebibliography}{10}
 
+\bibitem{lami2017logdet}
+Ludovico Lami, Christoph Hirche, Gerardo Adesso, and Andreas Winter.
+\newblock ``From log-determinant inequalities to {G}aussian entanglement via
+  recoverability theory''.
+\newblock \href{https://dx.doi.org/10.1109/TIT.2017.2737546}{IEEE Transactions
+  on Information Theory {\bf 63}, 7553--7568}~(2017).
+\newblock  \href{http://arxiv.org/abs/1703.06149}{arXiv:1703.06149}.
+
 \bibitem{roshka2026seam}
 Oleg Roshka.
 \newblock ``Asymptotic variance reduction at remainder blocks under joint
@@ -9,112 +17,11 @@ Oleg Roshka.
   decomposition).
   \url{https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6721240}.
 
-\bibitem{lami2017logdet}
-Ludovico Lami, Christoph Hirche, Gerardo Adesso, and Andreas Winter.
-\newblock ``From log-determinant inequalities to {G}aussian entanglement via
-  recoverability theory''.
-\newblock \href{https://dx.doi.org/10.1109/TIT.2017.2737546}{IEEE Transactions
-  on Information Theory {\bf 63}, 7553--7568}~(2017).
-\newblock  \href{http://arxiv.org/abs/1703.06149}{arXiv:1703.06149}.
-
-\bibitem{roshka2026harp}
-Oleg Roshka.
-\newblock ``Global persistence, local residual structure: Forecasting
-  heterogeneous investment panels''~(2026).
-\newblock  \href{http://arxiv.org/abs/2604.09821}{arXiv:2604.09821}.
-
-\bibitem{adesso2010discord}
-Gerardo Adesso and Animesh Datta.
-\newblock ``Quantum versus classical correlations in {G}aussian states''.
-\newblock \href{https://dx.doi.org/10.1103/PhysRevLett.105.030501}{Physical
-  Review Letters {\bf 105}, 030501}~(2010).
-
-\bibitem{giorda2010discord}
-Paolo Giorda and Matteo G.~A. Paris.
-\newblock ``{G}aussian quantum discord''.
-\newblock \href{https://dx.doi.org/10.1103/PhysRevLett.105.020503}{Physical
-  Review Letters {\bf 105}, 020503}~(2010).
-
-\bibitem{adessoreview2014}
-Gerardo Adesso, Sammy Ragy, and Antony~R. Lee.
-\newblock ``Continuous variable quantum information: {G}aussian states and
-  beyond''.
-\newblock \href{https://dx.doi.org/10.1142/S1230161214400010}{Open Systems \&
-  Information Dynamics {\bf 21}, 1440001}~(2014).
-
-\bibitem{lauritzen1996}
-Steffen~L. Lauritzen.
-\newblock ``Graphical models''.
-\newblock Oxford University Press. ~(1996).
-
-\bibitem{adesso2012renyi2}
-Gerardo Adesso, Davide Girolami, and Alessio Serafini.
-\newblock ``Measuring {G}aussian quantum information and correlations using the
-  {R}\'enyi entropy of order 2''.
-\newblock Physical Review Letters {\bf 109}, 190502~(2012).
-\newblock  \href{http://arxiv.org/abs/1203.5116}{arXiv:1203.5116}.
-
-\bibitem{lami2017gaussianpetz}
-Ludovico Lami, Siddhartha Das, and Mark~M. Wilde.
-\newblock ``Approximate reversal of quantum {G}aussian dynamics''.
-\newblock Journal of Physics A: Mathematical and Theoretical {\bf 51},
-  125301~(2018).
-\newblock  \href{http://arxiv.org/abs/1702.04737}{arXiv:1702.04737}.
-
-\bibitem{williamson1936}
-John Williamson.
-\newblock ``On the algebraic problem concerning the normal forms of linear
-  dynamical systems''.
-\newblock \href{https://dx.doi.org/10.2307/2371062}{American Journal of
-  Mathematics {\bf 58}, 141--163}~(1936).
-
-\bibitem{wilde2015}
-Mark~M. Wilde.
-\newblock ``Recoverability in quantum information theory''.
-\newblock \href{https://dx.doi.org/10.1098/rspa.2015.0338}{Proceedings of the
-  Royal Society A {\bf 471}, 20150338}~(2015).
-
-\bibitem{sbt2016}
-David Sutter, Mario Berta, and Marco Tomamichel.
-\newblock ``Multivariate trace inequalities''.
-\newblock Communications in Mathematical Physics {\bf 352}, 37--58~(2017).
-\newblock  \href{http://arxiv.org/abs/1509.07127}{arXiv:1509.07127}.
-
-\bibitem{hamilton1994}
-James~D. Hamilton.
-\newblock ``Time series analysis''.
-\newblock Princeton University Press. ~(1994).
-
-\bibitem{zhang2005schur}
-Fuzhen Zhang, editor.
-\newblock ``The {S}chur complement and its applications''.
-\newblock \href{https://dx.doi.org/10.1007/b105056}{Springer}. ~(2005).
-
-\bibitem{lutkepohl2005}
-Helmut L\"utkepohl.
-\newblock ``New introduction to multiple time series analysis''.
-\newblock \href{https://dx.doi.org/10.1007/978-3-540-27752-1}{Springer}.
-  ~(2005).
-
 \bibitem{dhillontropp2007}
 Inderjit~S. Dhillon and Joel~A. Tropp.
 \newblock ``Matrix nearness problems with {B}regman divergences''.
 \newblock \href{https://dx.doi.org/10.1137/060649021}{SIAM Journal on Matrix
   Analysis and Applications {\bf 29}, 1120--1146}~(2007).
-
-\bibitem{cichocki2015divergences}
-Andrzej Cichocki, Sergio Cruces, and Shun-ichi Amari.
-\newblock ``Log-determinant divergences revisited: {A}lpha-{B}eta and {G}amma
-  log-det divergences''.
-\newblock \href{https://dx.doi.org/10.3390/e17052988}{Entropy {\bf 17},
-  2988--3034}~(2015).
-
-\bibitem{nielsen2020divergences}
-Frank Nielsen.
-\newblock ``On voronoi diagrams on the information-geometric {C}auchy
-  manifolds''.
-\newblock \href{https://dx.doi.org/10.3390/e22070713}{Entropy {\bf 22},
-  713}~(2020).
 
 \bibitem{fawzirenner2015}
 Omar Fawzi and Renato Renner.
@@ -123,40 +30,171 @@ Omar Fawzi and Renato Renner.
 \newblock \href{https://dx.doi.org/10.1007/s00220-015-2466-x}{Communications in
   Mathematical Physics {\bf 340}, 575--611}~(2015).
 
-\bibitem{hjpw2004sat}
-Patrick Hayden, Richard Jozsa, D\'enes Petz, and Andreas Winter.
-\newblock ``Structure of states which satisfy strong subadditivity of quantum
-  entropy with equality''.
-\newblock \href{https://dx.doi.org/10.1007/s00220-004-1049-z}{Communications in
-  Mathematical Physics {\bf 246}, 359--374}~(2004).
+\bibitem{sbt2016}
+David Sutter, Mario Berta, and Marco Tomamichel.
+\newblock ``Multivariate trace inequalities''.
+\newblock Communications in Mathematical Physics {\bf 352}, 37--58~(2017).
+\newblock  \href{http://arxiv.org/abs/1509.07127}{arXiv:1509.07127}.
 
-\bibitem{petzpitrik2018}
-D\'enes Petz and J\'ozsef Pitrik.
-\newblock ``{M}arkov property of {G}aussian quasi-free states''.
-\newblock Acta Scientiarum Mathematicarum~(2018).
+\bibitem{wilde2015}
+Mark~M. Wilde.
+\newblock ``Recoverability in quantum information theory''.
+\newblock \href{https://dx.doi.org/10.1098/rspa.2015.0338}{Proceedings of the
+  Royal Society A {\bf 471}, 20150338}~(2015).
 
-\bibitem{jencova2017}
-Anna Jen\v{c}ov\'a, D\'enes Petz, and J\'ozsef Pitrik.
-\newblock ``Markov triplets on {CCR}-algebras''.
-\newblock Acta Sci. Math.~(2017).
+\bibitem{junge2018universal}
+Marius Junge, Renato Renner, David Sutter, Mark~M. Wilde, and Andreas Winter.
+\newblock ``Universal recovery maps and approximate sufficiency of quantum
+  relative entropy''.
+\newblock \href{https://dx.doi.org/10.1007/s00023-018-0716-0}{Annales Henri
+  Poincar\'e {\bf 19}, 2955--2978}~(2018).
+\newblock  \href{http://arxiv.org/abs/1509.07127}{arXiv:1509.07127}.
 
-\bibitem{banerjee2005bregman}
-Arindam Banerjee, Srujana Merugu, Inderjit~S. Dhillon, and Joydeep Ghosh.
-\newblock ``Clustering with {B}regman divergences''.
-\newblock Journal of Machine Learning Research {\bf 6}, 1705--1749~(2005).
-\newblock  url:~\url{https://www.jmlr.org/papers/v6/banerjee05b.html}.
+\bibitem{lami2017gaussianpetz}
+Ludovico Lami, Siddhartha Das, and Mark~M. Wilde.
+\newblock ``Approximate reversal of quantum {G}aussian dynamics''.
+\newblock Journal of Physics A: Mathematical and Theoretical {\bf 51},
+  125301~(2018).
+\newblock  \href{http://arxiv.org/abs/1702.04737}{arXiv:1702.04737}.
+
+\bibitem{lami2016logdet}
+Ludovico Lami, Gerardo Adesso, and Tohya Hiroshima.
+\newblock ``On the log-determinant inequality with applications to a sharper
+  version of the {SSA} inequality for {G}aussian states''.
+\newblock Journal of Physics A: Mathematical and Theoretical~(2016).
+\newblock  \href{http://arxiv.org/abs/1607.05285}{arXiv:1607.05285}.
 
 \bibitem{amari2016infogeom}
 Shun-ichi Amari.
 \newblock ``Information geometry and its applications''.
-\newblock \href{https://dx.doi.org/10.1007/978-4-431-55978-8}{Springer}.
-  ~(2016).
+\newblock \href{https://dx.doi.org/10.1007/978-4-431-55978-8}{Volume 194 of
+  Applied Mathematical Sciences}.
+\newblock Springer. ~(2016).
 
-\bibitem{bhatia2019burwasserstein}
-Rajendra Bhatia, Tanvi Jain, and Yongdo Lim.
-\newblock ``On the {B}ures-{W}asserstein distance between positive definite
-  matrices''.
-\newblock \href{https://dx.doi.org/10.1016/j.exmath.2018.01.002}{Expositiones
-  Mathematicae {\bf 37}, 165--191}~(2019).
+\bibitem{carlen2010trace}
+Eric~A. Carlen.
+\newblock ``Trace inequalities and quantum entropy: an introductory course''.
+\newblock In Entropy and the Quantum.
+\newblock \href{https://dx.doi.org/10.1090/conm/529/10428}{Volume 529 of
+  Contemporary Mathematics, pages 73--140}.
+\newblock American Mathematical Society~(2010).
+
+\bibitem{hamilton1994}
+James~D. Hamilton.
+\newblock ``Time series analysis''.
+\newblock Princeton University Press. ~(1994).
+
+\bibitem{lutkepohl2005}
+Helmut L\"utkepohl.
+\newblock ``New introduction to multiple time series analysis''.
+\newblock \href{https://dx.doi.org/10.1007/978-3-540-27752-1}{Springer}.
+  ~(2005).
+
+\bibitem{zhang2005schur}
+Fuzhen Zhang, editor.
+\newblock ``The {S}chur complement and its applications''.
+\newblock \href{https://dx.doi.org/10.1007/b105056}{Springer}. ~(2005).
+
+\bibitem{hornjohnson2012}
+Roger~A. Horn and Charles~R. Johnson.
+\newblock ``Matrix analysis''.
+\newblock \href{https://dx.doi.org/10.1017/CBO9781139020411}{Cambridge
+  University Press}. ~(2012).
+\newblock 2nd edition.
+
+\bibitem{coverthomas2006}
+Thomas~M. Cover and Joy~A. Thomas.
+\newblock ``Elements of information theory''.
+\newblock Wiley-Interscience. ~(2006).
+\newblock 2nd edition.
+
+\bibitem{tishby1999bottleneck}
+Naftali Tishby, Fernando~C. Pereira, and William Bialek.
+\newblock ``The information bottleneck method''.
+\newblock In Proceedings of the 37th Allerton Conference on Communication,
+  Control and Computing.
+\newblock Pages 368--377.
+\newblock ~(1999).
+\newblock  \href{http://arxiv.org/abs/physics/0004057}{arXiv:physics/0004057}.
+
+\bibitem{roshka2026harp}
+Oleg Roshka.
+\newblock ``Global persistence, local residual structure: Forecasting
+  heterogeneous investment panels''~(2026).
+\newblock  \href{http://arxiv.org/abs/2604.09821}{arXiv:2604.09821}.
+
+\bibitem{lauritzen1996}
+Steffen~L. Lauritzen.
+\newblock ``Graphical models''.
+\newblock Oxford University Press. ~(1996).
+
+\bibitem{bhatia1997matrix}
+Rajendra Bhatia.
+\newblock ``Matrix analysis''.
+\newblock \href{https://dx.doi.org/10.1007/978-1-4612-0653-8}{Volume 169 of
+  Graduate Texts in Mathematics}.
+\newblock Springer. ~(1997).
+
+\bibitem{tropp2015concentration}
+Joel~A. Tropp.
+\newblock ``An introduction to matrix concentration inequalities''.
+\newblock \href{https://dx.doi.org/10.1561/2200000048}{Foundations and Trends
+  in Machine Learning 8}. now Publishers. ~(2015).
+
+\bibitem{hyndman2011optimal}
+Rob~J. Hyndman, Roman~A. Ahmed, George Athanasopoulos, and Han~Lin Shang.
+\newblock ``Optimal combination forecasts for hierarchical time series''.
+\newblock \href{https://dx.doi.org/10.1016/j.csda.2011.03.006}{Computational
+  Statistics \& Data Analysis {\bf 55}, 2579--2589}~(2011).
+
+\bibitem{wickramasuriya2019}
+Shanika~L. Wickramasuriya, George Athanasopoulos, and Rob~J. Hyndman.
+\newblock ``Optimal forecast reconciliation for hierarchical and grouped time
+  series through trace minimization''.
+\newblock \href{https://dx.doi.org/10.1080/01621459.2018.1448825}{Journal of
+  the American Statistical Association {\bf 114}, 804--819}~(2019).
+
+\bibitem{grunwald2007mdl}
+Peter~D. Gr\"unwald.
+\newblock ``The minimum description length principle''.
+\newblock MIT Press. ~(2007).
+
+\bibitem{rissanen1978}
+Jorma Rissanen.
+\newblock ``Modeling by shortest data description''.
+\newblock \href{https://dx.doi.org/10.1016/0005-1098(78)90005-5}{Automatica
+  {\bf 14}, 465--471}~(1978).
+
+\bibitem{schwarz1978bic}
+Gideon Schwarz.
+\newblock ``Estimating the dimension of a model''.
+\newblock \href{https://dx.doi.org/10.1214/aos/1176344136}{Annals of Statistics
+  {\bf 6}, 461--464}~(1978).
+
+\bibitem{li2008kolmogorov}
+Ming Li and Paul M.~B. Vit\'anyi.
+\newblock ``An introduction to kolmogorov complexity and its applications''.
+\newblock \href{https://dx.doi.org/10.1007/978-0-387-49820-1}{Springer}.
+  ~(2008).
+\newblock 3rd edition.
+
+\bibitem{brudno1983}
+A.~A. Brudno.
+\newblock ``Entropy and the complexity of the trajectories of a dynamical
+  system''.
+\newblock Transactions of the Moscow Mathematical Society {\bf 44},
+  127--151~(1983).
+
+\bibitem{white1991}
+Hayden White.
+\newblock ``Algorithmic complexity of points in dynamical systems''.
+\newblock \href{https://dx.doi.org/10.1017/S0143385700007653}{Ergodic Theory
+  and Dynamical Systems {\bf 13}, 807--830}~(1993).
+
+\bibitem{cilibrasi2005ncd}
+Rudi Cilibrasi and Paul M.~B. Vit\'anyi.
+\newblock ``Clustering by compression''.
+\newblock \href{https://dx.doi.org/10.1109/TIT.2005.844059}{IEEE Transactions
+  on Information Theory {\bf 51}, 1523--1545}~(2005).
 
 \end{thebibliography}

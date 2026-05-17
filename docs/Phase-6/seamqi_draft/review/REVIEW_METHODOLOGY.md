@@ -108,6 +108,17 @@ The reusable prompts at the `review/` root NEVER change between rounds
 unless the author explicitly revises methodology. Round folders contain
 only round outputs.
 
+*Note on prompt refreshes.* The reviewer identity, anti-patterns,
+output format, and hard-rules sections of each referee prompt are stable
+across rounds and are part of the methodology. The "The paper" and
+version-specific "What to read for" / "Verified identities" subsections
+are paper-orientation; they are refreshed whenever the manuscript
+structure changes substantially between rounds, so that the referee's
+orientation matches the current PDF. A refresh of these subsections is
+treated as keeping the input accurate, not as a methodology revision.
+The decision to refresh is the author's, and is logged at the top of
+each prompt as "Refreshed for current manuscript version".
+
 ---
 
 ## What goes to each referee
