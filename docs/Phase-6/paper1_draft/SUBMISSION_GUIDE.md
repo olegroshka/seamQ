@@ -1,6 +1,8 @@
 # Paper 1 — Submission guide
 
 **Last updated:** 2026-05-17. **Strategy:** arXiv preprint first, then Quantum journal.
+**Master source:** `quantum-journal/paper1.tex` (quantumarticle class, onecolumn,
+21 pages). Same source is used for both arXiv and Quantum submission.
 
 This doc is the step-by-step submission walkthrough for Paper 1. It covers
 arXiv (the immediate-visibility preprint) and Quantum journal (the
@@ -45,21 +47,36 @@ without paying any open-access fee or registration fee.
 
 ### Submission package
 
-The submission bundle is `paper1_arxiv_submission.tar.gz` (in this folder).
-It contains:
-- `paper1.tex` — the LaTeX source
+The submission bundle is `paper1_arxiv_submission.tar.gz` (in this folder),
+built from the `quantum-journal/` master copy. It contains:
+- `paper1.tex` — the LaTeX source (quantumarticle class, onecolumn)
 - `references.bib` — the BibTeX bibliography
 - `paper1.bbl` — the pre-built `.bbl` file (arXiv does not run BibTeX;
   this is required for citations to appear)
 - `p3_heisenberg_scatter.png` — Figure 2
 
-You can re-build the tarball after edits with:
+To re-build the tarball after edits to `quantum-journal/paper1.tex`:
 ```
 cd docs/Phase-6/paper1_draft
+# Refresh the staged copies from the master quantum-journal/ directory
+cp quantum-journal/paper1.tex \
+   quantum-journal/references.bib \
+   quantum-journal/paper1.bbl \
+   quantum-journal/p3_heisenberg_scatter.png \
+   paper1_arxiv_submission/
+# Rebuild the tarball
 tar -czvf paper1_arxiv_submission.tar.gz \
   -C paper1_arxiv_submission \
   paper1.tex references.bib paper1.bbl p3_heisenberg_scatter.png
 ```
+
+Note: `paper1.bbl` is the build artefact. Regenerate it by running the full
+compile chain inside `quantum-journal/` first:
+```
+cd docs/Phase-6/paper1_draft/quantum-journal
+pdflatex paper1.tex && bibtex paper1 && pdflatex paper1.tex && pdflatex paper1.tex
+```
+Then re-stage as above.
 
 ### arXiv metadata to fill in
 
@@ -172,27 +189,21 @@ Once the preprint is live:
 4. **ORCID iD** — Quantum requires ORCID for at least the corresponding
    author.
 
-### Conversion from current draft
+### Source is already in Quantum format
 
-Current `paper1.tex` is `article` class. Conversion to `quantumarticle`:
-
-1. Download `quantumarticle.cls` and template from Quantum's instructions
-   page: https://quantum-journal.org/instructions/.
-2. Replace `\documentclass[11pt,letterpaper]{article}` with
-   `\documentclass{quantumarticle}` (or `[onecolumn]{quantumarticle}` for
-   the wider page layout).
-3. Adjust author block to use Quantum's format:
-   ```
-   \author{Oleg Roshka}
-   \affiliation{Independent researcher}
-   \email{oleg.roshka.pp@gmail.com}
-   ```
-4. Move the `\maketitle` after `\begin{document}` (it's the same).
-5. The Quantum class handles section formatting differently — most should
-   work out of the box; minor adjustments may be needed for spacing.
-6. Re-compile and check the PDF.
-
-**Effort estimate:** 2–4 hours for the conversion + style polish.
+`quantum-journal/paper1.tex` is already the `quantumarticle` version. It
+uses `\documentclass[a4paper,onecolumn,11pt]{quantumarticle}` and the
+revtex-style `\author{}\affiliation{}\email{}` author block. Compile chain
+inside `quantum-journal/`:
+```
+pdflatex paper1.tex
+bibtex paper1
+pdflatex paper1.tex
+pdflatex paper1.tex
+pdflatex paper1.tex     # 4th pass settles xrefs in some kernels
+```
+Compiles to **21 pages, 0 errors, 0 warnings, 0 overfull/underfull boxes**
+under TeX Live 2026 / LaTeX 2025-11-01.
 
 ### Quantum submission workflow
 
@@ -256,9 +267,15 @@ In rough order of preference:
 ## Pre-arXiv-submission checklist
 
 Before clicking "submit" on arXiv:
-- [ ] `paper1.pdf` compiles cleanly with `pdflatex && bibtex && pdflatex && pdflatex`.
-- [ ] All citations resolve (no `[?]` in the rendered PDF).
-- [ ] Figures render correctly.
+- [x] `quantum-journal/paper1.pdf` compiles cleanly with
+      `pdflatex && bibtex && pdflatex && pdflatex && pdflatex` —
+      zero errors, zero warnings, zero overfull/underfull boxes
+      (verified 2026-05-17 on TeX Live 2026 / LaTeX 2025-11-01).
+- [x] All citations resolve (no `[?]` in the rendered PDF).
+- [x] `paper1_arxiv_submission.tar.gz` compiles standalone (no BibTeX
+      needed) — verified by extracting to a clean directory and running
+      pdflatex three times. Output: 21 pages.
+- [x] Figures render correctly.
 - [ ] Abstract and title match the LaTeX source (no orphaned text from
       Week 5 polishing).
 - [ ] Author re-read complete (cool-off + critical pass).

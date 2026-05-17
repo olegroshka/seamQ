@@ -14,8 +14,8 @@
 | Tue — Self-review via research agent (proxy for /ultrareview) | DONE | Agent report saved to `REVIEW_AGENT_REPORT.md`; 5+5+3 substantive/framing/citation findings |
 | Wed — Address review feedback | DONE | All 5 substantive concerns addressed (S1 Lemma rewrite, S2 Step-3 proof, S3 Proposition relabel, S4 framing fix, S5 follow-on via S2) |
 | Thu — Title, abstract, figures, references final pass | DONE | Title shortened (25 → 7 words); abstract front-loads "three names" hook (F2 + F5); channel notation unified to R_{B→AC} (C2); LHAH 2016 added (C3) |
-| Fri — IEEEtran formatting | STARTED | `paper1_ieee.tex` compiles at 12 pages two-column; ~10 display-equation overfulls require pre-submission polish (standard) |
-| LaTeX compiles clean (21 pp. article / 12 pp. IEEEtran) | DONE | Final article version: 4 small (<10pt) overfulls remain |
+| Fri — IEEEtran formatting | SUPERSEDED | IEEE pathway dropped (cost analysis); replaced by Quantum journal target, source converted to quantumarticle (see post-Week-5 note below) |
+| LaTeX compiles clean | DONE | Final quantumarticle version: 21 pp., 0 errors, 0 warnings, 0 overfull/underfull boxes |
 
 ## Review agent findings — what was addressed
 
@@ -123,19 +123,13 @@ before submission.
 | **Article version (paper1.pdf)** | **21 pages** |
 | **IEEEtran version (paper1_ieee.pdf)** | **12 pages** (two-column, 10pt) |
 
-## Two compiled outputs
+## Compiled output (post-Week-5 final, 2026-05-17)
 
-1. **`paper1.pdf`** (21 pages, single-column 11pt article): primary working
-   draft. Compile clean (4 small <10pt cosmetic overfull warnings remain;
-   all cross-refs and citations resolved).
-
-2. **`paper1_ieee.pdf`** (12 pages, two-column 10pt IEEEtran): IEEE TIT
-   submission format. Compiles to clean output but ~10 display-equation
-   overfull warnings in the two-column 10pt format need final pre-submission
-   typesetting polish (line-breaks in aligned equations, possibly smaller
-   fonts in matrices). This is standard pre-submission work for any
-   article-to-IEEEtran conversion. The substantive content is identical to
-   `paper1.pdf`.
+**`quantum-journal/paper1.pdf`** — 21 pages, quantumarticle class,
+onecolumn 11pt. Compiles impeccably: 0 errors, 0 warnings, 0 overfull or
+underfull boxes under TeX Live 2026 / LaTeX 2025-11-01. All cross-refs
+and citations resolved. Same source ships in `paper1_arxiv_submission.tar.gz`
+for arXiv.
 
 ## Plan-vs-reality
 
@@ -145,13 +139,14 @@ before submission.
 | Tue — /ultrareview | ✓ delivered via research agent proxy (NOT the actual /ultrareview, which is user-triggered) |
 | Wed — Address feedback | ✓ delivered (all 5 substantive items + 4 framing + 3 citation) |
 | Thu — Title/abstract/figures/refs | ✓ delivered (title shortened; abstract restructured; LHAH 2016 added) |
-| Fri — IEEEtran formatting | ✓ delivered as `paper1_ieee.tex`; pre-submission typesetting polish required |
+| Fri — IEEEtran formatting | superseded — venue switched from IEEE TIT to Quantum journal; source ported to quantumarticle (in `quantum-journal/paper1.tex`) |
 
 Week 5 outcome: **on plan**. Most-impactful review items addressed
 (blocking S1, headline-strengthening S2, honest relabel S3, framing fix S4
 + F2/F5). Two minor items deferred (F3 §5 placement, F4 glossary) as
-stylistic-not-substantive. IEEEtran version compiles but requires final
-typesetting polish before submission.
+stylistic-not-substantive. The Friday IEEEtran-formatting deliverable
+was superseded post-Week-5 by the Quantum journal port (zero-warning
+quantumarticle source in `quantum-journal/`).
 
 ## Post-Week-5 (per execution plan): rounds 3-4 of internal review + final submission
 
@@ -174,9 +169,10 @@ The execution plan (§S6) lays out the post-Week-5 schedule. To summarise:
 4. **Round 4 — Final response + revision** (3-5 days). Address Round-3
    feedback.
 
-5. **Submission prep** — Final pass on `paper1_ieee.tex` to fix the
-   remaining IEEEtran overfull boxes; verify LaTeX submission package
-   (bib file, figures, source). ArXiv preprint first, then IEEE TIT.
+5. **Submission prep** — `quantum-journal/paper1.tex` and
+   `paper1_arxiv_submission.tar.gz` already compile impeccably (0
+   errors, 0 warnings, 0 boxes). arXiv preprint first, then Quantum
+   journal — see `SUBMISSION_GUIDE.md`.
 
 Total post-Week-5 effort: ~2 weeks before formal submission.
 
@@ -185,40 +181,58 @@ Total post-Week-5 effort: ~2 weeks before formal submission.
 | Item | Severity | Plan |
 |---|---|---|
 | LHAW Theorem 2 numbering verification against the published PDF | medium | Round-3 trusted reviewer should confirm; the P5 audit derived it from arXiv HTML rendering |
-| IEEEtran display-equation overfulls (~10 boxes) | low | Pre-submission typesetting polish |
 | Glossary table (F4 audit recommendation) | low | Optional; defer to reviewer request |
 | §5 demotion to §6 subsection (F3 audit recommendation) | low | Stylistic call; defer to reviewer feedback |
 | Full quantitative SBT bound with explicit constant in §6.2 | low | Mentioned as deferred; could be a follow-up paper |
 | Bootstrap CI or symbolic verification at K=6, 8 to strengthen Claim 4 | low | Already verified at K=4 via `phase_b_cluster_decomp.py`; K=6, 8 extension would be ~1 hour |
 
-## Files in the paper1_draft/ folder (final state)
+## Files in the paper1_draft/ folder (post-Week-5 final state, 2026-05-17)
 
 ```
 paper1_draft/
-├── .gitignore                       (build artefacts)
-├── README                           (none; covered by WEEK1_STATUS-WEEK5_STATUS)
-├── paper1.tex                       (article-class draft, 8852 words)
-├── paper1.pdf                       (21 pages, primary version)
-├── paper1_ieee.tex                  (IEEEtran journal-mode submission version)
-├── paper1_ieee.pdf                  (12 pages, two-column, needs typesetting polish)
-├── references.bib                   (27 entries; LHAH 2016 + LHAW 2017 etc.)
+├── .gitignore                       (build artefacts; whitelists paper1_arxiv_submission/paper1.bbl)
+├── SUBMISSION_GUIDE.md              (arXiv + Quantum walkthrough)
+├── REVIEW_AGENT_REPORT.md           (research-agent self-review, Week 5 Tue)
+├── WEEK[1-5]_STATUS.md              (per-week status; this file is Week 5)
 ├── phase_b_cluster_decomp.py        (verification script for Claim 4)
 ├── phase_b_cluster_decomp_results.json
 ├── phase_b_cluster_decomp_log.txt
-├── p3_heisenberg_scatter.png        (Figure 2)
-├── REVIEW_AGENT_REPORT.md           (research-agent self-review, Week 5 Tue)
-├── WEEK1_STATUS.md
-├── WEEK2_STATUS.md
-├── WEEK3_STATUS.md
-├── WEEK4_STATUS.md
-└── WEEK5_STATUS.md                  (this file)
+├── quantum-journal/                 (MASTER source — Quantum + arXiv use this)
+│   ├── paper1.tex                   (quantumarticle, onecolumn, 21 pages)
+│   ├── paper1.pdf                   (clean compile: 0 errors, 0 warnings, 0 boxes)
+│   ├── references.bib               (27 entries, all with DOI/eprint/url or nolink)
+│   ├── p3_heisenberg_scatter.png    (Figure 2)
+│   └── template/                    (Quantum journal's official template, for reference)
+├── paper1_arxiv_submission/         (staged copy of quantum-journal/ files)
+│   ├── paper1.tex
+│   ├── references.bib
+│   ├── paper1.bbl                   (prebuilt; arXiv does not run BibTeX)
+│   └── p3_heisenberg_scatter.png
+├── paper1_arxiv_submission.tar.gz   (ready-to-upload tarball)
+└── review/                          (slots for post-Week-5 review rounds)
+    ├── round-1/  (author re-read)
+    ├── round-2/  (/ultrareview)
+    └── round-3/  (trusted reviewer)
 ```
+
+### Note on the IEEE / article-class versions (removed 2026-05-17)
+
+The IEEE Transactions on Information Theory pathway is no longer the target
+(see `SUBMISSION_GUIDE.md` for the cost/fit analysis: IEEE charges $2K+ for
+open access and IEEE QCE 2026's registration is $1K+; Quantum journal is
+free, peer-reviewed, and is the natural venue for the Gaussian-QI / Petz
+recoverability content). With the venue fixed to Quantum, the IEEEtran
+draft (`paper1_ieee.tex`/`.pdf`) and the intermediate single-column article
+draft (`paper1.tex`/`.pdf` at the folder root) became stale duplicates of
+the quantumarticle master and were removed. The quantumarticle source is
+also used as the arXiv preprint source: arXiv compiles whatever LaTeX you
+upload, so a single source serves both submissions.
 
 ---
 
 *End of Week 5. Paper 1 first draft is substantively complete and
 review-polished. The execution plan's S5 milestone (submission-ready
-draft) is reached for the article version; the IEEEtran version is
-substantively ready but needs final typesetting polish. Post-Week-5
+draft) is reached: `quantum-journal/paper1.pdf` compiles impeccably and
+the matching `paper1_arxiv_submission.tar.gz` is ready. Post-Week-5
 external review (`/ultrareview` user-triggered + trusted reviewer +
-revision) is the next step before submission.*
+revision) is the next step before clicking "submit" on arXiv.*

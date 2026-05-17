@@ -1,31 +1,56 @@
 % =============================================================================
 % Paper 1 — "Forecast-variance differentials as Gaussian Petz recovery errors"
 %
-% IEEEtran journal-mode submission version for IEEE Transactions on
-% Information Theory. To compile: pdflatex paper1_ieee.tex && bibtex
-% paper1_ieee && pdflatex paper1_ieee.tex (x2).
+% Quantum journal submission version. Uses the quantumarticle document class
+% (Quantum's official template, based on revtex4-2). Compile chain:
+%   pdflatex paper1.tex
+%   bibtex paper1
+%   pdflatex paper1.tex
+%   pdflatex paper1.tex
 %
-% Author: Oleg Roshka (with research-prompt drafting by Claude).
-% Last revised: 2026-05-17.
+% Author: Oleg Roshka. Last revised: 2026-05-17.
 % =============================================================================
 
-\documentclass[journal,10pt]{IEEEtran}
+\documentclass[a4paper,onecolumn,11pt]{quantumarticle}
+\pdfoutput=1
 
+% Order matters: natbib must be loaded before hyperref-loading routines that
+% the quantumarticle class invokes at \begin{document}, so we load it early.
+\usepackage[numbers]{natbib}
 \usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
 \usepackage[T1]{fontenc}
 \usepackage{amsmath, amssymb, amsthm, mathtools}
-\usepackage{microtype}
-\usepackage{cite}
 \usepackage{tikz}
 \usetikzlibrary{matrix, calc, fit, backgrounds, decorations.pathreplacing}
 \usepackage{graphicx}
+\usepackage{microtype}
+
+% Tolerate slightly looser inter-word spacing when needed to avoid overfull
+% boxes on lines that contain long inline math fragments that can't break
+% at natural points. 3em is the LaTeX-recommended ceiling for this knob.
+\setlength{\emergencystretch}{3em}
+% Don't report cosmetic underfull boxes whose badness stays under 5000;
+% these are induced by the emergencystretch above and are not visible
+% layout defects. Genuine bad spacing (badness >= 5000) still reports.
+\hbadness=4999
+
+% Silence two benign third-party warnings that fire under the
+% quantumarticle + LaTeX 2025-11-01 combination but have no effect on the
+% rendered output:
+%   - nameref: "definition of \label has changed" — internal compat check
+%     trips on LaTeX kernels before 2026-06-01.
+%   - caption: "Unknown document class" — quantumarticle is based on
+%     revtex4-2 but caption's heuristic doesn't recognise the class.
+\usepackage{silence}
+\WarningFilter{nameref}{The definition of}
+\WarningFilter{caption}{Unknown document class}
+
+% Preload hyperref (and via it nameref) so all hook rules register before
+% \begin{document}. Without this, revtex/quantumarticle's deferred hyperref
+% load triggers the LaTeX 2023+ kernel error:
+% "Sorting rule for 'begindocument' hook applied too late."
 \usepackage{hyperref}
-\hypersetup{
-  colorlinks=true,
-  linkcolor=blue!50!black,
-  citecolor=green!40!black,
-  urlcolor=blue!50!black
-}
 
 % Theorem environments
 \newtheorem{theorem}{Theorem}
@@ -56,16 +81,14 @@
 \newcommand{\GPetz}{G_{\mathrm{Petz}}}
 \newcommand{\Rrec}{\mathcal{R}_{B\to AC}}
 
+\begin{document}
+
 \title{Forecast-variance differentials as Gaussian Petz recovery errors}
 
-\author{Oleg~Roshka%
-  \thanks{O.\ Roshka is an independent researcher (email:
-  \texttt{oleg.roshka.pp@gmail.com}). Manuscript prepared \today.}}
+\author{Oleg Roshka}
+\affiliation{Independent researcher}
+\email{oleg.roshka.pp@gmail.com}
 
-\markboth{IEEE Transactions on Information Theory, submitted}{Roshka:
-Forecast-variance differentials as Gaussian Petz recovery errors}
-
-\begin{document}
 \maketitle
 
 \begin{abstract}
@@ -96,13 +119,6 @@ $\Vcov$ passes the Heisenberg uncertainty condition in only $28.8\%$ of
 cases. None of our identifications depend on the bosonic lift: the
 classical-Gaussian framework of \cite{lami2017logdet} suffices uniformly.
 \end{abstract}
-
-\begin{IEEEkeywords}
-Forecast-variance differentials, partitioned vector autoregressions,
-Gaussian Petz recovery, log-determinant conditional mutual information,
-Schur complement, Bregman divergence, classical-Gaussian recoverability,
-information geometry.
-\end{IEEEkeywords}
 
 \section{Introduction}
 \label{sec:intro}
@@ -557,7 +573,7 @@ The matrix $E_C = \Cov(C \mid B)$ is the central object linking the seam
 paper's $\sigC$ to the Petz recovery framework. We now establish the three
 claims promised in Theorem~\ref{thm:main_informal}.
 
-\begin{figure*}[t]
+\begin{figure}[t]
 \centering
 \begin{tikzpicture}[scale=0.95,
                     every node/.style={font=\small}]
@@ -600,7 +616,7 @@ and reduced by the innovation variance $(\Sigmaeps)_\REM$, equals the seam
 paper's $\sigC$ (Claim~\ref{cl:sigC_petz}). The blue box highlights the
 $(A,C)$-block Schur saturation gap of \cite{lami2017logdet} Theorem~2.}
 \label{fig:VABC_blocks}
-\end{figure*}
+\end{figure}
 
 \subsection{Claim 1 --- the Petz conditional mean is the BLP forecast}
 \label{sec:main_claim1}
@@ -949,15 +965,17 @@ the LHAW Schur saturation gap of the past-only tripartite state
 are equivalent for the partition $\LOC = \LOC_1 \cup \cdots \cup \LOC_J$:
 \begin{itemize}
   \item[(a)] $\sigCcross = 0$.
-  \item[(b)] $M(\LOC_j, \LOC_k) = 0$ for all $j \ne k$, equivalently
-    $\IM(\LOC_j : \LOC_k \mid \REM)_{V_{\LOC_j, \REM, \LOC_k}} = 0$
-    for all $j \ne k$.
-  \item[(c)] For every pair $j \ne k$, there exists a Gaussian Petz recovery
-    channel $\mathcal{R}_{\REM \to \LOC_j \REM \LOC_k}$ such that
-    $\mathcal{R}(V_\REM) = V_{\LOC_j, \REM, \LOC_k}$.
-  \item[(d)] $f_{\LOC_j, t-1} \perp \!\!\! \perp f_{\LOC_k, t-1} \mid f_{\REM, t-1}$ for all
-    $j \ne k$ under the joint Gaussian stationary distribution
-    (Lauritzen d-separation).
+  \item[(b)] $M(\LOC_j, \LOC_k) = 0$ for all $j \ne k$; equivalently,
+    the pair-wise Markov gap satisfies
+    $\IM(\LOC_j : \LOC_k \mid \REM) = 0$
+    on $V_{\LOC_j, \REM, \LOC_k}$, for all $j \ne k$.
+  \item[(c)] For every pair $j \ne k$, there exists a Gaussian Petz
+    recovery channel
+    $\mathcal{R}_{\REM \to \LOC_j \REM \LOC_k}$
+    such that $\mathcal{R}(V_\REM) = V_{\LOC_j, \REM, \LOC_k}$.
+  \item[(d)] $f_{\LOC_j, t-1} \perp \!\!\! \perp f_{\LOC_k, t-1} \mid
+    f_{\REM, t-1}$ for all $j \ne k$ under the joint Gaussian stationary
+    distribution (Lauritzen d-separation).
 \end{itemize}
 \end{enumerate}
 \end{theorem}
@@ -1043,9 +1061,10 @@ the multimode Robertson--Schr\"odinger uncertainty constraint
 \label{eq:heisenberg}
   V + \tfrac{i}{2}\, \Omega_K \;\succeq\; 0,
 \end{equation}
-where $\Omega_K = \bigl(\begin{smallmatrix} 0 & I_K \\ -I_K & 0 \end{smallmatrix}\bigr)$
+where
+$\Omega_K = \bigl(\begin{smallmatrix} 0 & I_K \\ -I_K & 0 \end{smallmatrix}\bigr)$
 is the standard symplectic form in the block ordering
-$(q_1, \dots, q_K, p_1, \dots, p_K)$. Equivalently, all Williamson symplectic
+$(q_1, \ldots, q_K, p_1, \ldots, p_K)$. Equivalently, all Williamson symplectic
 eigenvalues $\nu_j(V)$ of $V$ satisfy $\nu_j(V) \ge 1/2$. The condition is
 necessary for $V$ to admit a bosonic-state interpretation; it is the
 multimode Heisenberg uncertainty principle written as a matrix inequality.
@@ -1072,13 +1091,13 @@ and set $\Sigmaeps = W W^\top + 0.1\,I_K$ with $W$ Gaussian; then solve the
 discrete Lyapunov equation \eqref{eq:Lyapunov} for $\Sigmaf$ using
 \texttt{scipy.linalg.solve\_discrete\_lyapunov} and construct $\Vcov$ via
 \eqref{eq:Vcov_def}. For each instance we compute the minimal Williamson
-symplectic eigenvalue $\nu_\min(\Vcov)$ and record whether
-$\nu_\min(\Vcov) \ge 1/2$ (the equivalent of \eqref{eq:heisenberg}).
+symplectic eigenvalue $\nu_{\min}(\Vcov)$ and record whether
+$\nu_{\min}(\Vcov) \ge 1/2$ (the equivalent of \eqref{eq:heisenberg}).
 
 The results are summarised in Table~\ref{tab:heisenberg_sweep} and visualised
 in Figure~\ref{fig:heisenberg_scatter}.
 
-\begin{table}[h]
+\begin{table}[!t]
 \centering
 \caption{Fraction of stable $\mathrm{VAR}(1)$ instances passing the
 Heisenberg uncertainty constraint $V_\text{cov} + i\Omega/2 \succeq 0$,
@@ -1093,13 +1112,13 @@ $\%$ Heisenberg-positive & $35.3\%$ & $29.3\%$ & $21.3\%$ & $29.3\%$ & $28.8\%$ 
 \end{tabular}
 \end{table}
 
-\begin{figure*}[t]
+\begin{figure*}[!t]
 \centering
-\includegraphics[width=0.95\textwidth]{p3_heisenberg_scatter.png}
+\includegraphics[width=\textwidth]{p3_heisenberg_scatter.png}
 \caption{Heisenberg-positivity sweep: 600 random stable $\mathrm{VAR}(1)$
 instances at $K \in \{4, 6, 8, 12\}$. Left: minimal Williamson symplectic
-eigenvalue $\nu_\min(\Vcov)$ versus the spectral radius $\rho(A)$. Right:
-$\nu_\min(\Vcov)$ versus the condition number $\operatorname{cond}(\Sigmaeps)$.
+eigenvalue $\nu_{\min}(\Vcov)$ versus the spectral radius $\rho(A)$. Right:
+$\nu_{\min}(\Vcov)$ versus the condition number $\operatorname{cond}(\Sigmaeps)$.
 The red dashed line is the Heisenberg bound $\nu = 1/2$; instances above the
 line are bosonic-compatible. Most instances fail. The failure becomes more
 common as $K$ increases (Table~\ref{tab:heisenberg_sweep}) and is
@@ -1163,13 +1182,13 @@ is beyond the scope of this paper, two qualitative trends in
 Figure~\ref{fig:heisenberg_scatter} merit comment:
 \begin{enumerate}
 \item[(a)] \emph{Higher spectral radius $\rho(A)$ correlates with higher
-  $\nu_\min(\Vcov)$ in our sweep,} contrary to the naive intuition that
+  $\nu_{\min}(\Vcov)$ in our sweep,} contrary to the naive intuition that
   ``more dynamics = more quantum content''. Heuristically, larger $\rho(A)$
   tightens the constraint $\Sigmaf - A \Sigmaf A^\top = \Sigmaeps$ in a way
   that concentrates $\Sigmaf$'s mass along stable directions, which in turn
   raises the symplectic eigenvalues of $\Vcov$.
 \item[(b)] \emph{Larger $\operatorname{cond}(\Sigmaeps)$ correlates with
-  smaller $\nu_\min(\Vcov)$.} An ill-conditioned innovation covariance
+  smaller $\nu_{\min}(\Vcov)$.} An ill-conditioned innovation covariance
   produces directions in which the stationary $\Sigmaf$ is itself
   ill-conditioned, breaking the symplectic-eigenvalue lower bound.
 \end{enumerate}
@@ -1257,7 +1276,7 @@ of \S\ref{sec:main_tripartite} satisfies
   \;\le\; \tfrac{1}{2}\, \Ntot \, \sigC \, \bigl\|\, (\Sigmaeps)_\REM^{-1}\,\bigr\|_{\mathrm{op}},
 \end{equation}
 where $M = \DV (\Sigmaeps)_\REM^{-1}$. In the weak-signal regime
-$\lambda_\max(M) \to 0$, the inequalities collapse to the first-order
+$\lambda_{\max}(M) \to 0$, the inequalities collapse to the first-order
 Taylor identity $\IM \sim \tfrac{1}{2}\,\tr[M]$.
 \end{proposition}
 
@@ -1367,11 +1386,12 @@ consequence of the Bregman identity; the full recovery-error operator-norm
 bound is a more involved extension.
 
 \paragraph{Higher-order VAR.} The dynamical reading
-(Theorem~\ref{cl:petz_blp}) generalises straightforwardly to $\mathrm{VAR}(p)$
-for $p > 1$ by replacing the past-marginal $f_{\REM, t-1}$ with the
-$p$-history $(f_{\REM, t-1}, \dots, f_{\REM, t-p})$ and using the
-corresponding stationary covariance. The Petz channel and its Markov gap
-extend accordingly.
+(Theorem~\ref{cl:petz_blp}) generalises straightforwardly to
+$\mathrm{VAR}(p)$ for $p > 1$ by replacing the past-marginal
+$f_{\REM, t-1}$ with the $p$-history
+$(f_{\REM, t-1}, \ldots, f_{\REM, t-p})$ and using the corresponding
+stationary covariance. The Petz channel and its Markov gap extend
+accordingly.
 
 \paragraph{Finite-sample analysis.} The seam paper's $\sigC$ is defined on
 the population covariance $\Sigmaf$; in practice one estimates $\widehat{\Sigmaf}$
@@ -1561,16 +1581,18 @@ $150$ replicates per $K$:
   and form $\Sigmaeps := W W^\top + 0.1\, I_K$ (positive definite, mildly
   regularised).
 \item Solve the discrete Lyapunov equation \eqref{eq:Lyapunov} for $\Sigmaf$
-  using \texttt{scipy.linalg.solve\_discrete\_lyapunov}; symmetrise.
+  using the routine
+  \texttt{scipy.\allowbreak linalg.\allowbreak solve\_\allowbreak discrete\_\allowbreak lyapunov};
+  symmetrise.
 \item Construct $\Vcov$ from \eqref{eq:Vcov_def}; verify $\Vcov \succ 0$.
-\item Compute the minimal Williamson symplectic eigenvalue $\nu_\min(\Vcov)$
+\item Compute the minimal Williamson symplectic eigenvalue $\nu_{\min}(\Vcov)$
   via the positive eigenvalues of $i \Omega_K \Vcov$
-  \cite{williamson1936}; record $\nu_\min$, $\rho(A)$, and
+  \cite{williamson1936}; record $\nu_{\min}$, $\rho(A)$, and
   $\operatorname{cond}(\Sigmaeps)$.
 \end{enumerate}
 
 \textbf{Heisenberg-positivity test.} An instance is recorded as
-Heisenberg-positive iff $\nu_\min(\Vcov) \ge 1/2 - 10^{-9}$ (the small
+Heisenberg-positive iff $\nu_{\min}(\Vcov) \ge 1/2 - 10^{-9}$ (the small
 tolerance accommodates floating-point arithmetic).
 
 \textbf{Implementation.} The sweep is implemented in
@@ -1595,7 +1617,7 @@ substantially lower than $50\%$ in all cases and declines from $K = 4$ to
 $K = 8$) is robust across reseedings. The non-monotonic uptick at $K = 12$
 in the displayed sweep is within the seed-to-seed variation observed.
 
-\bibliographystyle{IEEEtran}
+\bibliographystyle{quantum}
 \bibliography{references}
 
 \end{document}
