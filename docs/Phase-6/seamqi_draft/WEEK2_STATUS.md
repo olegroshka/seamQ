@@ -1,7 +1,7 @@
-# Paper 1 — Week 2 status
+# seamqi — Week 2 status
 
 **Date:** 2026-05-17.
-**Plan:** `../paper1_execution_plan_S2_S6.md` §S5 Week 2.
+**Plan:** `../seamqi_execution_plan_S2_S6.md` §S5 Week 2.
 **Goal:** Complete §3 (main theorem with three formal Claims + proofs) and
 the Schur-complement figure deferred from Week 1.
 
@@ -94,7 +94,7 @@ matrix. Numerical ratio σ²_C / I_M varies widely across instances
    Theorem 3.2 (Claim 1), Theorem 3.4 (Claim 2), Theorem 3.6 (Claim 3).
 
 4. **Remark 3.3 ("three names for one matrix") is the load-bearing
-   intellectual claim.** This is what makes Paper 1 non-trivial: by stating
+   intellectual claim.** This is what makes seamqi non-trivial: by stating
    the identification explicitly, all theorems from any of the three
    communities apply to the others. Especially Sutter-Berta-Tomamichel
    approximate-recovery bounds (deferred to §6.2 in Week 4).

@@ -10,4 +10,4 @@
 *.fdb_latexmk
 
 # Exception: arXiv submission needs the prebuilt .bbl since arXiv doesn't run BibTeX
-!paper1_arxiv_submission/paper1.bbl
+!seamqi_arxiv_submission/seamqi.bbl

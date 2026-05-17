@@ -1,7 +1,7 @@
-# Paper 1 — Week 5 status
+# seamqi — Week 5 status
 
 **Date:** 2026-05-17.
-**Plan:** `../paper1_execution_plan_S2_S6.md` §S5 Week 5.
+**Plan:** `../seamqi_execution_plan_S2_S6.md` §S5 Week 5.
 **Goal:** Polish + internal review (rounds 1-2) + submission-ready draft.
 
 ---
@@ -101,8 +101,8 @@ before submission.
 - **C3** — Bib had orphans (`dattawilde2015`, `bartlettrudolph2007`,
   `uhlmann1976`) and missed Adesso-Hiroshima-Lami 2016 (arXiv:1607.05285).
   **Partially fixed:** LHAH 2016 added as `lami2016logdet`. Orphans
-  retained (the bib file is shared across Paper 1 and Paper 2; orphans
-  don't render in the Paper 1 PDF when using `\bibliographystyle{plain}`).
+  retained (the bib file is shared across seamqi and Paper 2; orphans
+  don't render in the seamqi PDF when using `\bibliographystyle{plain}`).
 
 ## Word counts (final draft)
 
@@ -120,15 +120,15 @@ before submission.
 | Appendix B Bregman | 345 |
 | Appendix C Sweep methodology | 320 |
 | **Total content** | **~8690** |
-| **Article version (paper1.pdf)** | **21 pages** |
-| **IEEEtran version (paper1_ieee.pdf)** | **12 pages** (two-column, 10pt) |
+| **Article version (seamqi.pdf)** | **21 pages** |
+| **IEEEtran version (seamqi_ieee.pdf)** | **12 pages** (two-column, 10pt) |
 
 ## Compiled output (post-Week-5 final, 2026-05-17)
 
-**`quantum-journal/paper1.pdf`** — 21 pages, quantumarticle class,
+**`quantum-journal/seamqi.pdf`** — 21 pages, quantumarticle class,
 onecolumn 11pt. Compiles impeccably: 0 errors, 0 warnings, 0 overfull or
 underfull boxes under TeX Live 2026 / LaTeX 2025-11-01. All cross-refs
-and citations resolved. Same source ships in `paper1_arxiv_submission.tar.gz`
+and citations resolved. Same source ships in `seamqi_arxiv_submission.tar.gz`
 for arXiv.
 
 ## Plan-vs-reality
@@ -139,7 +139,7 @@ for arXiv.
 | Tue — /ultrareview | ✓ delivered via research agent proxy (NOT the actual /ultrareview, which is user-triggered) |
 | Wed — Address feedback | ✓ delivered (all 5 substantive items + 4 framing + 3 citation) |
 | Thu — Title/abstract/figures/refs | ✓ delivered (title shortened; abstract restructured; LHAH 2016 added) |
-| Fri — IEEEtran formatting | superseded — venue switched from IEEE TIT to Quantum journal; source ported to quantumarticle (in `quantum-journal/paper1.tex`) |
+| Fri — IEEEtran formatting | superseded — venue switched from IEEE TIT to Quantum journal; source ported to quantumarticle (in `quantum-journal/seamqi.tex`) |
 
 Week 5 outcome: **on plan**. Most-impactful review items addressed
 (blocking S1, headline-strengthening S2, honest relabel S3, framing fix S4
@@ -153,7 +153,7 @@ quantumarticle source in `quantum-journal/`).
 The execution plan (§S6) lays out the post-Week-5 schedule. To summarise:
 
 1. **Round 1 — Author re-read** (1 day cool-off + read). *Not yet done.*
-   The author should re-read `paper1.pdf` after at least a day of mental
+   The author should re-read `seamqi.pdf` after at least a day of mental
    distance.
 
 2. **Round 2 — /ultrareview proper** (multi-agent cloud review).
@@ -169,8 +169,8 @@ The execution plan (§S6) lays out the post-Week-5 schedule. To summarise:
 4. **Round 4 — Final response + revision** (3-5 days). Address Round-3
    feedback.
 
-5. **Submission prep** — `quantum-journal/paper1.tex` and
-   `paper1_arxiv_submission.tar.gz` already compile impeccably (0
+5. **Submission prep** — `quantum-journal/seamqi.tex` and
+   `seamqi_arxiv_submission.tar.gz` already compile impeccably (0
    errors, 0 warnings, 0 boxes). arXiv preprint first, then Quantum
    journal — see `SUBMISSION_GUIDE.md`.
 
@@ -186,11 +186,11 @@ Total post-Week-5 effort: ~2 weeks before formal submission.
 | Full quantitative SBT bound with explicit constant in §6.2 | low | Mentioned as deferred; could be a follow-up paper |
 | Bootstrap CI or symbolic verification at K=6, 8 to strengthen Claim 4 | low | Already verified at K=4 via `phase_b_cluster_decomp.py`; K=6, 8 extension would be ~1 hour |
 
-## Files in the paper1_draft/ folder (post-Week-5 final state, 2026-05-17)
+## Files in the seamqi_draft/ folder (post-Week-5 final state, 2026-05-17)
 
 ```
-paper1_draft/
-├── .gitignore                       (build artefacts; whitelists paper1_arxiv_submission/paper1.bbl)
+seamqi_draft/
+├── .gitignore                       (build artefacts; whitelists seamqi_arxiv_submission/seamqi.bbl)
 ├── SUBMISSION_GUIDE.md              (arXiv + Quantum walkthrough)
 ├── REVIEW_AGENT_REPORT.md           (research-agent self-review, Week 5 Tue)
 ├── WEEK[1-5]_STATUS.md              (per-week status; this file is Week 5)
@@ -198,17 +198,17 @@ paper1_draft/
 ├── phase_b_cluster_decomp_results.json
 ├── phase_b_cluster_decomp_log.txt
 ├── quantum-journal/                 (MASTER source — Quantum + arXiv use this)
-│   ├── paper1.tex                   (quantumarticle, onecolumn, 21 pages)
-│   ├── paper1.pdf                   (clean compile: 0 errors, 0 warnings, 0 boxes)
+│   ├── seamqi.tex                   (quantumarticle, onecolumn, 21 pages)
+│   ├── seamqi.pdf                   (clean compile: 0 errors, 0 warnings, 0 boxes)
 │   ├── references.bib               (27 entries, all with DOI/eprint/url or nolink)
 │   ├── p3_heisenberg_scatter.png    (Figure 2)
 │   └── template/                    (Quantum journal's official template, for reference)
-├── paper1_arxiv_submission/         (staged copy of quantum-journal/ files)
-│   ├── paper1.tex
+├── seamqi_arxiv_submission/         (staged copy of quantum-journal/ files)
+│   ├── seamqi.tex
 │   ├── references.bib
-│   ├── paper1.bbl                   (prebuilt; arXiv does not run BibTeX)
+│   ├── seamqi.bbl                   (prebuilt; arXiv does not run BibTeX)
 │   └── p3_heisenberg_scatter.png
-├── paper1_arxiv_submission.tar.gz   (ready-to-upload tarball)
+├── seamqi_arxiv_submission.tar.gz   (ready-to-upload tarball)
 └── review/                          (slots for post-Week-5 review rounds)
     ├── round-1/  (author re-read)
     ├── round-2/  (/ultrareview)
@@ -222,17 +222,17 @@ The IEEE Transactions on Information Theory pathway is no longer the target
 open access and IEEE QCE 2026's registration is $1K+; Quantum journal is
 free, peer-reviewed, and is the natural venue for the Gaussian-QI / Petz
 recoverability content). With the venue fixed to Quantum, the IEEEtran
-draft (`paper1_ieee.tex`/`.pdf`) and the intermediate single-column article
-draft (`paper1.tex`/`.pdf` at the folder root) became stale duplicates of
+draft (`seamqi_ieee.tex`/`.pdf`) and the intermediate single-column article
+draft (`seamqi.tex`/`.pdf` at the folder root) became stale duplicates of
 the quantumarticle master and were removed. The quantumarticle source is
 also used as the arXiv preprint source: arXiv compiles whatever LaTeX you
 upload, so a single source serves both submissions.
 
 ---
 
-*End of Week 5. Paper 1 first draft is substantively complete and
+*End of Week 5. seamqi first draft is substantively complete and
 review-polished. The execution plan's S5 milestone (submission-ready
-draft) is reached: `quantum-journal/paper1.pdf` compiles impeccably and
-the matching `paper1_arxiv_submission.tar.gz` is ready. Post-Week-5
+draft) is reached: `quantum-journal/seamqi.pdf` compiles impeccably and
+the matching `seamqi_arxiv_submission.tar.gz` is ready. Post-Week-5
 external review (`/ultrareview` user-triggered + trusted reviewer +
 revision) is the next step before clicking "submit" on arXiv.*

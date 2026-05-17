@@ -1,22 +1,22 @@
-# Paper 1 — execution plan (S2 through S6)
+# seamqi — execution plan (S2 through S6)
 
 **Subject:** "The Gaussian Petz recovery channel is the partitioned VAR(1) restricted forecast"
-**Companion to:** `paper1_petz_forecasting_outline.md` (the section-by-section outline).
+**Companion to:** `seamqi_outline_outline.md` (the section-by-section outline).
 **Date:** 2026-05-16. **Owner:** Oleg.
 
-This doc walks the synthesis protocol's S2 → S6 specifically for Paper 1. The outline
-(`paper1_petz_forecasting_outline.md`) is the structural blueprint; this doc is the
+This doc walks the synthesis protocol's S2 → S6 specifically for seamqi. The outline
+(`seamqi_outline_outline.md`) is the structural blueprint; this doc is the
 *execution* blueprint — what to do, when, with what kill criteria.
 
 ---
 
-## S2 — Paper 1 single-page synthesis
+## S2 — seamqi single-page synthesis
 
 The protocol's S2 asks for: 3 strongest pieces of evidence the work is worth running, 3
 strongest objections, 1 fact not known before, 1 fact expected but not found. Specialized
-to Paper 1's specific claims.
+to seamqi's specific claims.
 
-### Three strongest pieces of evidence Paper 1 is worth writing
+### Three strongest pieces of evidence seamqi is worth writing
 
 1. **The Petz-channel = restricted-forecast identity is algebraically certain.** P7a
    verified that the LHAW Gaussian Petz conditional-mean matrix `G_Petz = V_CB V_B^{-1} =
@@ -77,7 +77,7 @@ structure needed. The Gaussian Petz map (Lami-Das-Wilde 2017) is similarly class
 when restricted to commuting-quadrature states (which is most of what we care about for
 forecasting). The "quantum information" framework's mathematical content is largely
 classical Gaussian linear algebra; the quantum origin is historical motivation. This is
-*why* Paper 1 survives despite P3 killing the bosonic interpretation — the structural
+*why* seamqi survives despite P3 killing the bosonic interpretation — the structural
 math doesn't depend on bosonic lift.
 
 ### One fact I expected to find but didn't
@@ -88,7 +88,7 @@ derivation.** It doesn't. By construction:
 - BLP regression matrix = `V_CB V_B^{-1}` (econometrics 101)
 - LHAW Gaussian Petz conditional-mean = `V_CB V_B^{-1}` (quantum information 101)
 
-All three are the same matrix. The "novelty" of Paper 1 is the *observation that the
+All three are the same matrix. The "novelty" of seamqi is the *observation that the
 three labels apply to the same object*. This is a Tarski-style "the morning star is the
 evening star" observation: useful, paper-worthy, but in a sense trivial once stated. The
 paper's value is in *applying the framework that flows from the identification*, not in
@@ -96,7 +96,7 @@ the identification itself.
 
 ---
 
-## S3 — Decision tree: what makes it into Paper 1
+## S3 — Decision tree: what makes it into seamqi
 
 Given S2's evidence/objections, which claims commit, which scrub, which get follow-up.
 
@@ -127,7 +127,7 @@ Given S2's evidence/objections, which claims commit, which scrub, which get foll
 |---|---|---|
 | Sutter-Berta-Tomamichel approximate recovery applied to σ²_C | Needs additional derivation; could be a whole follow-up paper | Mentioned in §6.2; might draft a 4-page note as a companion |
 | Spekkens contextuality witness on H+ sector | P7c showed naive witness doesn't work; needs refined witness construction | Open question in §6.5; potential follow-up |
-| VAR(p) extension for p > 1 | Easy in principle; doesn't add to Paper 1's main point | Follow-up paper |
+| VAR(p) extension for p > 1 | Easy in principle; doesn't add to seamqi's main point | Follow-up paper |
 | Approximate Petz recovery error bounds with sample noise | Phase-2 is on exact Σ_f; real-world uses estimated Σ̂_f. Relevant for harp scope. | Follow-up paper (Paper 3?) |
 
 ---
@@ -159,7 +159,7 @@ For each IN claim from S3, the strongest objection a real reviewer might raise +
 
 ### Claim 4 — Cluster decomposition cross-terms = per-pair Petz Schur saturation gaps
 
-**Strongest objection.** "Seam's Theorem T2 already proves this; Paper 1's per-pair Petz analysis is redundant."
+**Strongest objection.** "Seam's Theorem T2 already proves this; seamqi's per-pair Petz analysis is redundant."
 
 **Response.** T2 proves the algebraic decomposition; the Petz framing tells us *what each cross-term is in information-theoretic terms*. Specifically:
 - σ²_{C,cross}(j, k) = 0 iff there exists a Gaussian Petz recovery from REM to (LOC_j, LOC_k) sub-block, by LHAW Theorem 2 applied to the (LOC_j, REM, LOC_k) tripartite Gaussian state.
@@ -170,7 +170,7 @@ For each IN claim from S3, the strongest objection a real reviewer might raise +
 
 **Strongest objection.** "Including a negative result in the same paper is unusual; it should be its own note."
 
-**Response.** Three reasons it belongs in Paper 1:
+**Response.** Three reasons it belongs in seamqi:
 (a) **Scope clarification.** Without §5, a reviewer might think the paper claims to lift V_cov to a bosonic state (because Gaussian QI implies bosonic Gaussian QI to some readers). §5 explicitly forecloses this reading and clarifies what classical-Gaussian framework the paper IS using.
 (b) **Preempting confusion.** Phase-4/4a O1 is a real, raised, public objection to the brainstorm-seed program. By addressing it in §5 with the actual sweep data, we preempt the reviewer who would otherwise frame this as an unanswered concern.
 (c) **The result is short.** 600 lines of sweep data + a paragraph of characterization. It doesn't deserve its own paper; it deserves a section.
@@ -331,11 +331,11 @@ Based on Phase-4/4a (the adversarial pre-review of B1), expect:
 
 4. **"What about VAR(p) for p > 1?"** — natural follow-up question. Briefly addressed in §6.5; full treatment in a companion paper.
 
-5. **"Why no empirical validation?"** — addressed by pointing at Paper 2 as the empirical companion. Paper 1 is the theory anchor; Paper 2 is the empirical contribution. They're complementary.
+5. **"Why no empirical validation?"** — addressed by pointing at Paper 2 as the empirical companion. seamqi is the theory anchor; Paper 2 is the empirical contribution. They're complementary.
 
 6. **"The Spekkens sector / Bregman duality / etc — are these load-bearing or window-dressing?"** — load-bearing in the specific senses spelled out in §3.5 and §5; we are explicit about what's claimed and what's discussion.
 
-### S6.5 Kill criteria for the Paper 1 effort
+### S6.5 Kill criteria for the seamqi effort
 
 Stop and pivot if:
 - **Week 1 kill:** No clean way to write §2.5 LHAW Theorem 2 in 5-6 lines. (Indicates the framework is too dense for this paper. Pivot: simpler informal recap.)
@@ -366,7 +366,7 @@ Claude / AI assistance (drafting boilerplate sections, formatting, references): 
 
 ## Dependencies on Phase-3 / Phase-2 artefacts (sanity check)
 
-Paper 1 depends on existing artefacts as follows:
+seamqi depends on existing artefacts as follows:
 
 | Section | Depends on |
 |---|---|
@@ -382,15 +382,15 @@ Paper 1 depends on existing artefacts as follows:
 
 ---
 
-## What this plan does NOT cover (out of scope for Paper 1)
+## What this plan does NOT cover (out of scope for seamqi)
 
-- Paper 2's writing plan — to be drafted separately after Paper 1's S2-S6 is locked in.
-- Sutter-Berta-Tomamichel approximate-recovery bounds applied to σ²_C — flagged as a follow-up paper or extended discussion. Could be added to Paper 1's §6.2 as a worked example if time permits; if not, defer.
+- Paper 2's writing plan — to be drafted separately after seamqi's S2-S6 is locked in.
+- Sutter-Berta-Tomamichel approximate-recovery bounds applied to σ²_C — flagged as a follow-up paper or extended discussion. Could be added to seamqi's §6.2 as a worked example if time permits; if not, defer.
 - VAR(p) extension for p > 1 — explicitly out of scope.
 - Bootstrap CI / finite-sample analysis of σ²_C estimation — out of scope (relevant for Phase-3 / Paper 2).
 - Comparison with non-Gaussian recovery (where Petz-Pitrik applies more directly) — out of scope.
 
 ---
 
-*End of Paper 1 execution plan (S2-S6). Outline companion: `paper1_petz_forecasting_outline.md`.
-After Paper 1 submission, draft `paper2_execution_plan_S2_S6.md` using this as a template.*
+*End of seamqi execution plan (S2-S6). Outline companion: `seamqi_outline_outline.md`.
+After seamqi submission, draft `paper2_execution_plan_S2_S6.md` using this as a template.*

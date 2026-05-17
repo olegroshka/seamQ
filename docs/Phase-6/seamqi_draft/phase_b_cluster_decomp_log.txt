@@ -1,5 +1,5 @@
 ====================================================================================================
- Paper 1 §4 — Cluster decomposition via per-pair Petz analysis
+ seamqi §4 — Cluster decomposition via per-pair Petz analysis
  Verification of Claim 4: M(LOC_j, LOC_k) = LHAW Schur saturation gap
 ====================================================================================================
 
@@ -35,4 +35,4 @@
     LHAW Theorem 2(iii): precision (LOC_0, LOC_1) block = 0 iff M = 0.
     Here, both are non-zero (and have the same sign of non-vanishing).
 
-  JSON: C:\Users\olegr\PycharmProjects\seamQ\docs\Phase-6\paper1_draft\phase_b_cluster_decomp_results.json
+  JSON: C:\Users\olegr\PycharmProjects\seamQ\docs\Phase-6\seamqi_draft\phase_b_cluster_decomp_results.json

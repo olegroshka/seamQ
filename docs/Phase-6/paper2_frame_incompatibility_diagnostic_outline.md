@@ -315,16 +315,16 @@ the within-panel result. The cross-panel mechanism-invariance, combined with the
 
 ### 7.5 Theoretical companion
 
-Paper 1 (companion) places the diagnostic-relevant Gaussian-information-theoretic
+seamqi (companion) places the diagnostic-relevant Gaussian-information-theoretic
 machinery (Petz recovery, log-det CMI on V_cov) in its full theoretical context. The
-present paper relies on Paper 1 only for the BRS QRF framing in Section 3; the empirical
+present paper relies on seamqi only for the BRS QRF framing in Section 3; the empirical
 results are independent.
 
 ### 7.6 Reframing the harp story
 
 harp's mixture-architecture gain is a *block-heterogeneity phenomenon*: some blocks are
 poorly served by the pooled model and benefit from local refinement. The frame-incompatibility
-diagnostic is a *pre-fit witness* for that heterogeneity. The two papers (Paper 1 + Paper 2)
+diagnostic is a *pre-fit witness* for that heterogeneity. The two papers (seamqi + Paper 2)
 together place harp's empirical finding in a quantum-information-theoretic framework
 without compromising classical Gaussian rigor.
 
@@ -380,8 +380,8 @@ Single paragraph restating the empirical headline.
   THE load-bearing prior art for Section 3.
 - Uhlmann 1976: original Bures fidelity definition.
 - Bhatia, Jain, Lim 2019: Bures-Wasserstein metric on the SPD cone.
-- Paper 1 (companion): the Petz channel and the Gaussian-CMI grounding.
+- seamqi (companion): the Petz channel and the Gaussian-CMI grounding.
 
 ---
 
-*End of Paper 2 outline. Companion: `paper1_petz_forecasting_outline.md`.*
+*End of Paper 2 outline. Companion: `seamqi_outline_outline.md`.*

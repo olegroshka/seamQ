@@ -1,4 +1,4 @@
-# Paper 1 outline — "The Gaussian Petz recovery channel is the partitioned VAR(1) restricted forecast"
+# seamqi outline — "The Gaussian Petz recovery channel is the partitioned VAR(1) restricted forecast"
 
 **Subtitle option:** *A channel-information-theoretic identification of forecast-variance differentials, with a no-go result for bosonic lifts*
 
@@ -298,8 +298,8 @@ Single paragraph restating the central identification.
   condition.
 - Dhillon, Tropp 2007 SIMAX: log-det Bregman divergence on the SPD cone.
 - Bartlett, Rudolph, Spekkens 2007 (Rev. Mod. Phys.): quantum reference frames (cite as
-  background; load-bearing in Paper 2 not Paper 1).
+  background; load-bearing in Paper 2 not seamqi).
 
 ---
 
-*End of Paper 1 outline. Companion: `paper2_frame_incompatibility_diagnostic_outline.md`.*
+*End of seamqi outline. Companion: `paper2_frame_incompatibility_diagnostic_outline.md`.*

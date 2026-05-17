@@ -1,8 +1,8 @@
-# Pre-submission Review — Paper 1 (`paper1.tex`)
+# Pre-submission Review — seamqi (`seamqi.tex`)
 
 **Reviewer:** Claude (agent review)
 **Date:** 2026-05-17
-**Source:** `docs/Phase-6/paper1_draft/paper1.tex` (1566 lines, 8640 words) + `references.bib`
+**Source:** `docs/Phase-6/seamqi_draft/seamqi.tex` (1566 lines, 8640 words) + `references.bib`
 
 ---
 
@@ -166,7 +166,7 @@ The paper compresses (2) and (4) into one item. This is mathematically fine (the
 - **Lami–Das–Wilde 2017 (arXiv:1702.04737)** — cited as `lami2017gaussianpetz`. Good.
 - **Adesso–Hiroshima–Lami 2016 ("Schur-complement inequalities for covariance matrices and monogamy") (arXiv:1607.05285)** — the direct precursor to LHAW for the Schur-complement / log-det monogamy machinery. The audit recommends this. **Missing from bib.** Add it; it's the most natural single complementary citation for §2.5 and §6.1.
 - **Datta–Wilde 2015** is in the bib (`dattawilde2015`) but is *never cited* in the body. Either cite it (§4 or §6.1 are natural homes) or remove.
-- **Bartlett–Rudolph–Spekkens 2007** (`bartlettrudolph2007`) — likewise in bib but never cited in body. The bib comment says "for Paper 2, cited as background in Paper 1", but no `\cite{bartlettrudolph2007}` appears in `paper1.tex`. Either drop or cite (e.g., in §6.4 open questions about Spekkens sectorisation, where it is the natural reference).
+- **Bartlett–Rudolph–Spekkens 2007** (`bartlettrudolph2007`) — likewise in bib but never cited in body. The bib comment says "for Paper 2, cited as background in seamqi", but no `\cite{bartlettrudolph2007}` appears in `seamqi.tex`. Either drop or cite (e.g., in §6.4 open questions about Spekkens sectorisation, where it is the natural reference).
 - **Uhlmann 1976** (`uhlmann1976`) — same, in bib but never cited in body. Remove or wire in.
 
 A passing referee will run `bibcheck` and flag these as orphan entries.

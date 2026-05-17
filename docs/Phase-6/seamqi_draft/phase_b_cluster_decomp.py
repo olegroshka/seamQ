@@ -1,6 +1,6 @@
-"""Paper 1 §4 — Cluster decomposition via per-pair Petz analysis.
+"""seamqi §4 — Cluster decomposition via per-pair Petz analysis.
 
-This script verifies Claim 4 of Paper 1 §4:
+This script verifies Claim 4 of seamqi §4:
 
   Claim 4. For each pair (LOC_j, LOC_k), the conditional-covariance matrix
   M(LOC_j, LOC_k) from seam Theorem T2 is exactly the LHAW Schur saturation
@@ -92,7 +92,7 @@ def main():
         log_lines.append(s)
 
     log('=' * 100)
-    log(' Paper 1 §4 — Cluster decomposition via per-pair Petz analysis')
+    log(' seamqi §4 — Cluster decomposition via per-pair Petz analysis')
     log(' Verification of Claim 4: M(LOC_j, LOC_k) = LHAW Schur saturation gap')
     log('=' * 100)
 

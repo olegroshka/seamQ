@@ -1,7 +1,7 @@
-# Paper 1 — Week 3 status
+# seamqi — Week 3 status
 
 **Date:** 2026-05-17.
-**Plan:** `../paper1_execution_plan_S2_S6.md` §S5 Week 3.
+**Plan:** `../seamqi_execution_plan_S2_S6.md` §S5 Week 3.
 **Goal:** Complete §4 (cluster decomposition via per-pair Petz analysis)
 and §5 (V_cov non-generic Heisenberg-positivity), plus Figure 2.
 

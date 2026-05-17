@@ -1,10 +1,10 @@
-# Paper 1 — Submission guide
+# seamqi — Submission guide
 
 **Last updated:** 2026-05-17. **Strategy:** arXiv preprint first, then Quantum journal.
-**Master source:** `quantum-journal/paper1.tex` (quantumarticle class, onecolumn,
+**Master source:** `quantum-journal/seamqi.tex` (quantumarticle class, onecolumn,
 21 pages). Same source is used for both arXiv and Quantum submission.
 
-This doc is the step-by-step submission walkthrough for Paper 1. It covers
+This doc is the step-by-step submission walkthrough for seamqi. It covers
 arXiv (the immediate-visibility preprint) and Quantum journal (the
 peer-reviewed publication target). Both are free.
 
@@ -47,34 +47,34 @@ without paying any open-access fee or registration fee.
 
 ### Submission package
 
-The submission bundle is `paper1_arxiv_submission.tar.gz` (in this folder),
+The submission bundle is `seamqi_arxiv_submission.tar.gz` (in this folder),
 built from the `quantum-journal/` master copy. It contains:
-- `paper1.tex` — the LaTeX source (quantumarticle class, onecolumn)
+- `seamqi.tex` — the LaTeX source (quantumarticle class, onecolumn)
 - `references.bib` — the BibTeX bibliography
-- `paper1.bbl` — the pre-built `.bbl` file (arXiv does not run BibTeX;
+- `seamqi.bbl` — the pre-built `.bbl` file (arXiv does not run BibTeX;
   this is required for citations to appear)
 - `p3_heisenberg_scatter.png` — Figure 2
 
-To re-build the tarball after edits to `quantum-journal/paper1.tex`:
+To re-build the tarball after edits to `quantum-journal/seamqi.tex`:
 ```
-cd docs/Phase-6/paper1_draft
+cd docs/Phase-6/seamqi_draft
 # Refresh the staged copies from the master quantum-journal/ directory
-cp quantum-journal/paper1.tex \
+cp quantum-journal/seamqi.tex \
    quantum-journal/references.bib \
-   quantum-journal/paper1.bbl \
+   quantum-journal/seamqi.bbl \
    quantum-journal/p3_heisenberg_scatter.png \
-   paper1_arxiv_submission/
+   seamqi_arxiv_submission/
 # Rebuild the tarball
-tar -czvf paper1_arxiv_submission.tar.gz \
-  -C paper1_arxiv_submission \
-  paper1.tex references.bib paper1.bbl p3_heisenberg_scatter.png
+tar -czvf seamqi_arxiv_submission.tar.gz \
+  -C seamqi_arxiv_submission \
+  seamqi.tex references.bib seamqi.bbl p3_heisenberg_scatter.png
 ```
 
-Note: `paper1.bbl` is the build artefact. Regenerate it by running the full
+Note: `seamqi.bbl` is the build artefact. Regenerate it by running the full
 compile chain inside `quantum-journal/` first:
 ```
-cd docs/Phase-6/paper1_draft/quantum-journal
-pdflatex paper1.tex && bibtex paper1 && pdflatex paper1.tex && pdflatex paper1.tex
+cd docs/Phase-6/seamqi_draft/quantum-journal
+pdflatex seamqi.tex && bibtex seamqi && pdflatex seamqi.tex && pdflatex seamqi.tex
 ```
 Then re-stage as above.
 
@@ -84,7 +84,7 @@ Then re-stage as above.
 
 **Authors:** Oleg Roshka (independent researcher)
 
-**Abstract** (paste the abstract from paper1.tex; ~280 words):
+**Abstract** (paste the abstract from seamqi.tex; ~280 words):
 
 > The matrix $V_{CB} V_B^{-1}$ has three names in three disconnected
 > literatures: the Gaussian conditional-expectation matrix (probability),
@@ -149,7 +149,7 @@ open-licensed.
 ### Submission workflow
 
 1. Go to https://arxiv.org/submit and start a new submission.
-2. Upload `paper1_arxiv_submission.tar.gz`.
+2. Upload `seamqi_arxiv_submission.tar.gz`.
 3. Verify the compiled PDF preview looks right.
 4. Fill in metadata (title, authors, abstract, categories per above).
 5. Submit. First submission goes to moderation (1–3 days); subsequent
@@ -191,16 +191,16 @@ Once the preprint is live:
 
 ### Source is already in Quantum format
 
-`quantum-journal/paper1.tex` is already the `quantumarticle` version. It
+`quantum-journal/seamqi.tex` is already the `quantumarticle` version. It
 uses `\documentclass[a4paper,onecolumn,11pt]{quantumarticle}` and the
 revtex-style `\author{}\affiliation{}\email{}` author block. Compile chain
 inside `quantum-journal/`:
 ```
-pdflatex paper1.tex
-bibtex paper1
-pdflatex paper1.tex
-pdflatex paper1.tex
-pdflatex paper1.tex     # 4th pass settles xrefs in some kernels
+pdflatex seamqi.tex
+bibtex seamqi
+pdflatex seamqi.tex
+pdflatex seamqi.tex
+pdflatex seamqi.tex     # 4th pass settles xrefs in some kernels
 ```
 Compiles to **21 pages, 0 errors, 0 warnings, 0 overfull/underfull boxes**
 under TeX Live 2026 / LaTeX 2025-11-01.
@@ -267,12 +267,12 @@ In rough order of preference:
 ## Pre-arXiv-submission checklist
 
 Before clicking "submit" on arXiv:
-- [x] `quantum-journal/paper1.pdf` compiles cleanly with
+- [x] `quantum-journal/seamqi.pdf` compiles cleanly with
       `pdflatex && bibtex && pdflatex && pdflatex && pdflatex` —
       zero errors, zero warnings, zero overfull/underfull boxes
       (verified 2026-05-17 on TeX Live 2026 / LaTeX 2025-11-01).
 - [x] All citations resolve (no `[?]` in the rendered PDF).
-- [x] `paper1_arxiv_submission.tar.gz` compiles standalone (no BibTeX
+- [x] `seamqi_arxiv_submission.tar.gz` compiles standalone (no BibTeX
       needed) — verified by extracting to a clean directory and running
       pdflatex three times. Output: 21 pages.
 - [x] Figures render correctly.
@@ -289,4 +289,4 @@ arXiv post + revise as Quantum review comes in.
 ---
 
 *End of submission guide. Next concrete action: run author re-read + (optional)
-/ultrareview, then submit `paper1_arxiv_submission.tar.gz` to arXiv per Step 1.*
+/ultrareview, then submit `seamqi_arxiv_submission.tar.gz` to arXiv per Step 1.*

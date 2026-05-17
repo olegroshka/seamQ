@@ -1,7 +1,7 @@
-# Paper 1 — Week 4 status
+# seamqi — Week 4 status
 
 **Date:** 2026-05-17.
-**Plan:** `../paper1_execution_plan_S2_S6.md` §S5 Week 4.
+**Plan:** `../seamqi_execution_plan_S2_S6.md` §S5 Week 4.
 **Goal:** Complete §6 (Discussion), §7 (Conclusion), Appendix A (proofs),
 Appendix B (Bregman), Appendix C (sweep methodology) — full first draft.
 

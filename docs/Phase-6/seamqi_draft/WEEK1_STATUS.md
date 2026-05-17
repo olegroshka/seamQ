@@ -1,7 +1,7 @@
-# Paper 1 — Week 1 status
+# seamqi — Week 1 status
 
 **Date:** 2026-05-16.
-**Plan:** `../paper1_execution_plan_S2_S6.md` §S5 Week 1.
+**Plan:** `../seamqi_execution_plan_S2_S6.md` §S5 Week 1.
 **Goal:** Self-contained §1 + §2 + complete `references.bib` + draft figure.
 
 ---
@@ -11,11 +11,11 @@
 | Item | File | Status |
 |---|---|---|
 | `references.bib` (all key citations) | `references.bib` | DONE (1.3K words, 26 entries) |
-| §1 Introduction (1.1–1.4 + notation) | `paper1.tex` | DONE (~1400 words) |
-| §2 Preliminaries (2.1–2.5) | `paper1.tex` | DONE (~1300 words) |
-| Sections 3–7 placeholders | `paper1.tex` | placeholder text |
-| Appendices A–C placeholders | `paper1.tex` | placeholder text |
-| LaTeX builds cleanly | `paper1.pdf` (8 pp.) | DONE — no warnings |
+| §1 Introduction (1.1–1.4 + notation) | `seamqi.tex` | DONE (~1400 words) |
+| §2 Preliminaries (2.1–2.5) | `seamqi.tex` | DONE (~1300 words) |
+| Sections 3–7 placeholders | `seamqi.tex` | placeholder text |
+| Appendices A–C placeholders | `seamqi.tex` | placeholder text |
+| LaTeX builds cleanly | `seamqi.pdf` (8 pp.) | DONE — no warnings |
 | Figure (Schur complement picture) | TBD | **DEFERRED to Week 2-3** |
 
 ## Word counts (verified)
@@ -30,10 +30,10 @@
 
 Single command:
 ```
-cd docs/Phase-6/paper1_draft
-pdflatex paper1.tex && bibtex paper1 && pdflatex paper1.tex && pdflatex paper1.tex
+cd docs/Phase-6/seamqi_draft
+pdflatex seamqi.tex && bibtex seamqi && pdflatex seamqi.tex && pdflatex seamqi.tex
 ```
-Output: `paper1.pdf` (8 pages, 393 KB, clean compile, all citations resolved).
+Output: `seamqi.pdf` (8 pages, 393 KB, clean compile, all citations resolved).
 
 ## What's in §1 (the central setup the rest of the paper needs)
 
@@ -157,5 +157,5 @@ Total Week 2 target: ~2500 words for §3 + figure.
 
 ---
 
-*End of Week 1 status. Compile with `pdflatex paper1.tex && bibtex paper1 && pdflatex
-paper1.tex && pdflatex paper1.tex` from this directory.*
+*End of Week 1 status. Compile with `pdflatex seamqi.tex && bibtex seamqi && pdflatex
+seamqi.tex && pdflatex seamqi.tex` from this directory.*
