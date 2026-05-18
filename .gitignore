@@ -1,2 +1,22 @@
+# Editor / IDE state
 /.claude/
-.idea/workspace.xml
+.idea/
+*.swp
+
+# Python virtual envs
+/.venv*/
+__pycache__/
+*.pyc
+
+# LaTeX build artefacts (only seamqi.pdf is committed)
+*.aux
+*.bbl
+*.blg
+*.log
+*.out
+*.toc
+*.nav
+*.snm
+*.fls
+*.fdb_latexmk
+*.synctex.gz
