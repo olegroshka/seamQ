@@ -80,18 +80,22 @@ $(A, B, C) = (\text{past-LOC}, \text{past-REM}, \text{present-REM})$,
   \qquad \Gamma \;=\; V_{AC} - V_{AB} V_B^{-1} V_{BC},
 \]
 where $\Gamma$ is the LHAW Schur-saturation gap --- the conditional
-$A$-$C$ coupling not explained through $B$. The same residual is
-measured as forecast gain in statistics, Schur-saturation failure in
-Gaussian recoverability, and log-determinant conditional mutual
-information in positive-matrix theory. The LHAW Markov gap equals the
-Kullback--Leibler divergence from the true tripartite covariance to its
-Petz recovery, which preserves the $(A, B)$ and $(B, C)$ marginals
-exactly and concentrates all error in the residual $(A, C)$ seam; the
-KL asymmetry is the Bregman divergence of the same displacement. The
-explicit recovery channel gives an operator-norm error bound controlled
-by $\sigC$, and the construction extends to per-pair LHAW
-recoverability on sub-partitions of the LOCAL block. All identities are
-population-level on the stationary covariance.
+$A$-$C$ coupling not explained through $B$. The same conditional-
+covariance displacement induced by this residual is measured as
+forecast gain in statistics, Schur-saturation failure in Gaussian
+recoverability, and log-determinant conditional mutual information in
+positive-matrix theory. \emph{Scope.} The paper operates at the level
+of classical positive matrices and Gaussian stochastic kernels; no
+physical bosonic Gaussian-state interpretation of the two-time
+covariance is assumed (see \S\ref{sec:scope}). Within that scope, the
+LHAW Markov gap equals the Kullback--Leibler divergence from the true
+tripartite covariance to its Petz recovery, which preserves the
+$(A, B)$ and $(B, C)$ marginals exactly and concentrates all error in
+the residual $(A, C)$ seam; the KL asymmetry is the Bregman divergence
+of the same displacement. The explicit recovery channel gives an
+operator-norm error bound controlled by $\sigC$, and the construction
+extends to per-pair LHAW recoverability on sub-partitions of the LOCAL
+block. All identities are population-level on the stationary covariance.
 \end{abstract}
 
 \section{Introduction}
@@ -146,8 +150,10 @@ partitioned $\mathrm{VAR}(1)$ explicitly in covariance-level form
 its operator-norm recovery error at the reference with an explicit
 constant depending only on the conditioning of $\Cov(A\mid B)$
 (Theorem~\ref{thm:opbound}); the bound is numerically within a small
-constant factor of the true recovery error on a $600$-instance sweep,
-and is substantially tighter than triangle-inequality alternatives.
+constant factor of the true recovery error on a $3000$-instance
+structured sweep ($600$ instances per dimension stratum,
+$K \in \{4, 8, 16, 32, 64\}$), and is substantially tighter than
+triangle-inequality alternatives.
 \emph{Information-theoretically,} the LHAW Markov gap is exactly the
 Kullback--Leibler divergence from $V_{ABC}$ to its block-aware
 Petz-recovery approximation $\mathcal{R}(V_B)$ (Theorem~\ref{thm:KL}).
@@ -184,20 +190,27 @@ is the identification of the unweighted trace $(1/\Ntot)\tr(\beta_0 -
 \alpha_0)$ with the seam paper's $\sigC$, and the recognition that it is
 the trace-functional sibling of the LHAW Markov gap on this displacement.
 The KL identification of the LHAW Markov gap with the recovery-channel
-relative entropy (Theorem~\ref{thm:KL}) is the classical-Gaussian /
-positive-matrix analogue of the quantum approximate-recovery and
-universal-recovery program \cite{fawzirenner2015, sbt2016, wilde2015,
-junge2018universal} specialised to a saturating channel: equality holds
-because the Petz channel of \cite{lami2017gaussianpetz} is the saturating
-channel by construction, so the recovery-error bound becomes an equality
-in the classical-Gaussian case. The asymmetric direction
+relative entropy (Theorem~\ref{thm:KL}) is, in the classical-Gaussian /
+positive-matrix setting and applied to the LHAW / Petz Markov
+completion, an \emph{exact equality} proved by a direct Schur-determinant
+calculation: the relative entropy from $V_{ABC}$ to its Petz-recovery
+$\mathcal{R}(V_B)$ is exactly the log-determinant CMI $\IM(A:C\mid B)$.
+We cite the quantum approximate-recovery and universal-recovery program
+\cite{fawzirenner2015, sbt2016, wilde2015, junge2018universal} as
+conceptual neighbours of this exact identity, not as proof inputs: the
+quantum inequalities control fidelity-type distances by $\sqrt{\IM}$,
+whereas Theorem~\ref{thm:KL} is an exact Gaussian / Schur calculation
+that does not specialise a fidelity bound from those references. The asymmetric direction
 (Corollary~\ref{cor:KL_asym}) appears to be the genuinely new identity
 in this list: to our knowledge no prior statement of
 $\mathrm{KL}(\mathcal{R}(V_B)\,\|\,V_{ABC}) - \mathrm{KL}(V_{ABC}\,\|\,
 \mathcal{R}(V_B)) = \Dld(\beta_0 \,\|\, \alpha_0)$ appears in the LHAW /
 LDW literature \cite{lami2017logdet, lami2017gaussianpetz,
 lami2016logdet} or in the matrix information-geometric tradition
-\cite{amari2016infogeom, carlen2010trace}. What the paper adds beyond
+\cite{amari2016infogeom, carlen2010trace}. Our scan of the
+dual-coordinate / Bregman-asymmetry literature on the positive-matrix
+cone has been deliberate but is not exhaustive, and we acknowledge
+the possibility of an adjacent prior statement. What the paper adds beyond
 these structural identities is (i)~the explicit channel
 \eqref{eq:channel_VAR1} for partitioned $\mathrm{VAR}(1)$, (ii)~the
 operator-norm bound \eqref{eq:opbound} controlled by the scalar $\sigC$
@@ -258,7 +271,7 @@ or row / column index in partitioned matrices and the boldface
 coefficient as a multiplicative factor against $\Sigmaf$ or
 $\varepsilon$. A side-by-side mapping appears in Table~\ref{tab:block_correspondence}.
 
-\begin{table}[h]
+\begin{table}[ht]
 \centering
 \renewcommand{\arraystretch}{1.15}
 \begin{tabular}{lll}
@@ -352,10 +365,27 @@ following are equivalent:
 \item[(iv)] There exists a Gaussian channel $\mathcal{R}_{B\to AC}$,
   parameterised by $V_{AB}$ and $V_{BC}$, that is marginal-preserving at
   the reference $V_B$, with $\mathcal{R}(V_B) = V_{ABC}$ --- explicitly,
-  the Gaussian Petz recovery map of \cite{lami2017gaussianpetz}.
+  the Gaussian Petz recovery map of \cite{lami2017gaussianpetz}
+  (specialising the Petz recovery construction \cite{petz1986} to the
+  Gaussian setting). The subscript ``$B \to AC$'' records the
+  \emph{conditional / completion direction} of the construction
+  ($B$ is the conditioning block, $A$ and $C$ are completed
+  conditionally on $B$); the channel \emph{output} is a covariance on
+  the full tripartite $(A, B, C)$, with the $B$-row and $B$-column of
+  the input copied through as an identity coordinate
+  (Lemma~\ref{lem:explicit_channel} below makes this explicit).
 \end{enumerate}
-The equivalence holds for arbitrary $V_{ABC} \succ 0$; no symplectic or
-bosonic-positivity hypothesis is required.
+The equivalence holds for arbitrary $V_{ABC} \succ 0$. Throughout this
+paper, ``Gaussian channel'' in the sense of (iv) denotes the
+\emph{classical Gaussian stochastic kernel} / covariance-level
+positive-matrix Petz kernel of \cite{lami2017gaussianpetz} --- a
+positive-matrix map acting on Gaussian covariances --- and not
+necessarily a physical bosonic Gaussian channel, which would
+additionally require the multimode Heisenberg-positivity constraint
+$V_{ABC} + (i/2)\Omega \succeq 0$ on the input; the latter is not
+assumed at any point in this paper, and the no-go discussion in
+\S\ref{sec:scope} clarifies the cases in which the bosonic
+strengthening is and is not available.
 \end{theorem}
 
 The \emph{LHAW Schur-saturation gap} is the $(A, C)$-block residual
@@ -387,7 +417,10 @@ of \eqref{eq:VABC_block} are not in general positive matrices.
 \begin{enumerate}
 \item[(a)] (\emph{Schur residual variance.}) The matrix
 $E_C := \gamma - Z^\top V_B^{-1} Z$ is the Schur complement of $V_B$ in
-$V_{BC}$ and equals the Gaussian conditional covariance:
+the principal two-party sub-matrix $V_{B \cup C} :=
+(V_{ABC})_{B \cup C,\, B \cup C}$ (so that $V_{BC}$ here is read as a
+square principal sub-matrix, as flagged in the remark following
+\eqref{eq:IM_def}), and equals the Gaussian conditional covariance:
 $E_C = \Cov(C \mid B)$
 \cite[Thm.~1.1]{zhang2005schur, hamilton1994}. The matrix
 $Z^\top V_B^{-1} Z = V_{CB} V_B^{-1} V_{BC}$ is the covariance of the
@@ -448,18 +481,24 @@ Theorem~\ref{thm:LHAW2}.
 
 \begin{remark}[Three names for one matrix]
 \label{rem:three_names}
-The matrix $V_{CB} V_B^{-1}$ admits three distinct labels in three
-traditions that have been studied in parallel rather than in
-communication on this point: (i) the Gaussian conditional-expectation
-matrix (probability theory; understood as a regression coefficient at
-least since Cram\'er); (ii) the best linear predictor coefficient
+The matrix $V_{CB} V_B^{-1}$ admits three distinct labels across three
+traditions: (i) the Gaussian conditional-expectation matrix
+(probability theory; understood as a regression coefficient at least
+since Cram\'er); (ii) the best linear predictor coefficient
 (econometrics, regression analysis); (iii) the conditional-mean / gain
 operator of the LHAW Gaussian recovery channel of
-Theorem~\ref{thm:LHAW2}(iv) \cite{lami2017gaussianpetz}. The
-information-geometric structure linking (i) and (ii) via Bregman /
-Pythagorean exponential-family projections is itself classical
-\cite{amari2016infogeom}; the identification (ii)$\leftrightarrow$(iii)
-under the LHAW Petz-recovery reading is the new content of the bridge. (iii) refers to the channel's mean / gain
+Theorem~\ref{thm:LHAW2}(iv) \cite{lami2017gaussianpetz}. Traditions
+(i) and (ii) are \emph{fully unified} by classical Gaussian regression
+theory: in standard graduate statistics and econometrics, the
+equivalence of the Gaussian conditional expectation and the best
+linear predictor is taught as foundational material, and the
+information-geometric refinement (Bregman / Pythagorean
+exponential-family projections) is classical \cite{amari2016infogeom}.
+The new content of the bridge is the further identification
+(ii)$\leftrightarrow$(iii) --- bringing tradition (iii), the LHAW Petz
+recovery from positive-matrix quantum information, into the same
+Schur-complement operator that (i) and (ii) have already shared for
+decades. (iii) refers to the channel's mean / gain
 operator, not the full channel: the channel has additional additive noise
 (the Schur residual variance $\Cov(C\mid B)$ of Lemma~\ref{lem:bridge}(a))
 and an $(A, C)$-block recovery error $\Gamma$ at the reference.
@@ -502,8 +541,22 @@ constant.
 
 \begin{proof}
 $\alpha_0 \succ 0$ from $\Sigmaeps \succ 0$ and the Lyapunov identity;
-$\beta_0 \succ 0$ as a Schur complement of $V_B \succ 0$. The similarity
-of $M$ to $\widetilde M$ is by conjugation through $\alpha_0^{1/2}$.
+$\beta_0 \succ 0$ as a Schur complement of $V_B \succ 0$. The
+conjugation by $\alpha_0^{1/2}$ gives
+\[
+  \alpha_0^{-1/2}\,M\,\alpha_0^{1/2}
+   = \alpha_0^{-1/2}\,(\beta_0 - \alpha_0)\,\alpha_0^{-1}\,\alpha_0^{1/2}
+   = \alpha_0^{-1/2}\,(\beta_0 - \alpha_0)\,\alpha_0^{-1/2}
+   \;=\; \widetilde M,
+\]
+using $\alpha_0^{-1}\,\alpha_0^{1/2} = \alpha_0^{-1/2}$, so $M$ is similar
+to the symmetric matrix $\widetilde M$. Non-negativity of the spectrum
+follows because
+$\beta_0 - \alpha_0 = \Gamma^\top \Cov(A\mid B)^{-1} \Gamma \succeq 0$
+(Lemma~\ref{lem:bridge}(b)), and $\widetilde M$ inherits the rank bound
+$\mathrm{rank}\,\widetilde M = \mathrm{rank}\,(\beta_0 - \alpha_0)
+\le \min(K_\LOC, K_\REM)$ from $\Gamma \in \R^{K_\LOC \times K_\REM}$;
+in particular $M$ is rank-deficient whenever $K_\LOC < K_\REM$.
 For $\IM$: by the Schur-determinant chain rule
 $\det V_{ABC} = \det V_B \cdot \det V_{A\mid B} \cdot \det V_{C\mid A, B}$
 \cite[Thm.~1.1]{zhang2005schur}, substitute into \eqref{eq:IM_def} and
@@ -515,7 +568,15 @@ Substituting $\beta_0\alpha_0^{-1} = I + M$ into the definition of $\Dld$
 gives $\Dld(\beta_0\,\|\,\alpha_0) = \tr[M] - \log\det(I + M)$, which
 rearranges to the second equality of \eqref{eq:bregman_logdet}. The
 first-order expansion is the Mercator series
-$\log\det(I + M) = \tr[M] - \tfrac{1}{2}\tr[M^2] + O(\|M\|^3)$.
+$\log\det(I + M) = \tr[M] - \tfrac{1}{2}\tr[M^2] + O(\|M\|^3)$; the
+second-order coefficient
+$-\tfrac{1}{2}\tr[M^2]
+ = -\tfrac{1}{2}\tr\!\bigl[(\beta_0 - \alpha_0)\alpha_0^{-1}
+                            (\beta_0 - \alpha_0)\alpha_0^{-1}\bigr]$
+is (the negative of) the squared Fisher / Mahalanobis displacement of
+$\beta_0$ from the base point $\alpha_0$, recovering the standard
+Fisher-information local linearisation of the Gaussian log-det KL
+\cite{amari2016infogeom}.
 \end{proof}
 
 Theorem~\ref{thm:bregman} is the precise statement behind the informal
@@ -534,7 +595,14 @@ general.
 
 \begin{proposition}[Incremental-forecast decomposition]
 \label{prop:incremental}
-For the partitioned $\mathrm{VAR}(1)$ setting of \S\ref{sec:setup}, let
+At the level of formulas, the identity below is the standard
+block-matrix re-expression of the conditional mean of a partitioned
+multivariate normal \cite{hamilton1994, lutkepohl2005} applied to the
+joint $(A, B)\to C$ regression; we record it explicitly because the
+unconditional covariance of the second summand turns out to be precisely
+the matrix of Theorem~\ref{thm:bridge}, so $\sigC$ acquires the
+operational reading \eqref{eq:sigC_as_var_advantage} below. For the
+partitioned $\mathrm{VAR}(1)$ setting of \S\ref{sec:setup}, let
 lowercase $a, b$ denote realised values of the random vectors at the
 LHAW block labels $A = f_{\LOC, t-1}$ and $B = f_{\REM, t-1}$. The joint
 observer's one-step conditional expectation $\E[C \mid A = a,\ B = b]$
@@ -645,7 +713,12 @@ By the Schur-determinant chain rule applied to both $P$ and $Q$,
 \end{align*}
 where the $Q$ formula uses conditional independence $A \perp C \mid B$
 under $Q$ (so $\Cov_Q(C\mid A, B) = \Cov_Q(C\mid B) = \Cov_P(C\mid B)$).
-Hence $\det Q / \det P = \det\Cov(C\mid B) / \det\Cov(C\mid A, B)$, and
+Equivalently, $\mathcal{N}(0, Q) = \mathcal{N}(0, \mathcal{R}(V_B))$ is
+the covariance-level realisation of the classical Gaussian Markov
+completion $P_{AB}\,P_{BC}\,/\,P_B$ — the unique Gaussian distribution
+on $(A, B, C)$ that preserves the two-party marginals of $P$ and
+satisfies $A \perp C \mid B$. Hence
+$\det Q / \det P = \det\Cov(C\mid B) / \det\Cov(C\mid A, B)$, and
 the right-hand side equals $\IM(A:C\mid B)$ by the
 Schur-determinant computation in the proof of Theorem~\ref{thm:bregman}.
 \end{proof}
@@ -653,7 +726,9 @@ Schur-determinant computation in the proof of Theorem~\ref{thm:bregman}.
 Theorem~\ref{thm:KL} is the classical-Gaussian / positive-matrix analogue
 of the quantum-information identification of the conditional-mutual-
 information Markov gap as relative entropy to a recovery channel
-\cite{sbt2016, fawzirenner2015, wilde2015}. The asymmetric direction
+\cite{sbt2016, fawzirenner2015, wilde2015}; the underlying Markov-chain
+equality condition on the QI side is the structural characterisation of
+\cite{hjpw2004} for strong subadditivity. The asymmetric direction
 admits an equally clean closed form, which we record next.
 
 \begin{corollary}[KL asymmetry equals the Bregman divergence]
@@ -705,7 +780,11 @@ $\tr(P^{-1} \Delta) = 2\tr((P^{-1})_{CA}\,\Gamma)
  = -2\tr(\alpha_0^{-1}\,\Gamma^\top\,\Cov(A\mid B)^{-1}\,\Gamma)
  = -2\tr(M)$,
 using $\Gamma^\top \Cov(A\mid B)^{-1} \Gamma = \DV$ (Theorem~\ref{thm:bridge}).
-The Gaussian-KL formula for $\mathrm{KL}(Q\,\|\,P)$ then evaluates to
+With the convention $\Delta := P - Q$ used throughout this proof and the
+proof of Theorem~\ref{thm:KL}, the standard $\tr$-term in
+$\mathrm{KL}(Q\,\|\,P)$ flips sign:
+$\tr(P^{-1}(Q - P)) = -\tr(P^{-1}\Delta) = 2\tr(M)$. The Gaussian-KL
+formula for $\mathrm{KL}(Q\,\|\,P)$ then evaluates to
 \[
   \mathrm{KL}(Q\,\|\,P)
   \;=\; \tfrac{1}{2}\bigl[\tr(P^{-1}(Q - P)) + \log\det(P\,Q^{-1})\bigr]
@@ -754,7 +833,9 @@ of Lemma~\ref{lem:bridge}(b). Among Gaussian covariances on
 $(A, B, C)$, the matrix $\mathcal{R}(V_B)$ is the \emph{unique}
 covariance with the prescribed two-party marginals $V_{AB}$ and
 $V_{BC}$ that imposes conditional independence $A \perp C \mid B$
-(Lemma~\ref{lem:explicit_channel}), so the KL of
+(Lemma~\ref{lem:explicit_channel}) --- the Dempster covariance-selection
+/ maximum-entropy completion of $V_{AB}$ and $V_{BC}$ along the
+$(A, C)$-zero precision pattern \cite{dempster1972} --- so the KL of
 Theorem~\ref{thm:KL} measures the cost of imposing this single
 structural constraint on $V_{ABC}$ relative to the original $(A, C)$
 coupling.
@@ -792,27 +873,54 @@ at first order. Under invertible block-diagonal congruence
 $\mathrm{diag}(S_A, I, S_C)$ on $V_{ABC}$, $M \to S_C M S_C^{-1}$
 (similarity), so $\mathrm{KL}_{\mathrm{sym}} = \tr M$ and
 $2\IM = \log\det(I + M)$ are both invariant; $\sigC$ is the
-non-invariant member of the three. Jeffrey-KL is then distinguished
-from $\IM$ by being \emph{trace-linear} in the displacement, which
-matters for ML loss design (a trace differentiates against covariance
-blocks more cheaply than $\log\det$). We name \eqref{eq:hierarchy} the
-\emph{LHAW Bregman hierarchy}; Theorem~\ref{thm:cluster_KL} below
-extends it to per-pair sub-partitions of the cluster decomposition.
+non-invariant member of the three. Two distinct invariance groups
+underlie this: the Burg divergence $\Dld$ on the SPD cone is
+\emph{congruence}-invariant under \emph{simultaneous} conjugation
+$\beta \mapsto S\beta S^\top$, $\alpha \mapsto S\alpha S^\top$
+($S$ invertible), while $\log\det(I + M)$ is invariant under
+\emph{similarity} $M \mapsto SMS^{-1}$; the two groups coincide here
+because $\widetilde M = \alpha_0^{-1/2}(\beta_0 - \alpha_0)\alpha_0^{-1/2}$
+is the symmetric-PSD representative of $M$'s similarity orbit.
+Concretely, under $V_{ABC} \mapsto S V_{ABC} S^\top$ with
+$S = \mathrm{diag}(S_A, I, S_C)$:
+$V_B$ is unchanged (its block of $S$ is $I$),
+$\Cov(A \mid B) \mapsto S_A \Cov(A\mid B) S_A^\top$,
+$\Gamma \mapsto S_A \Gamma S_C^\top$,
+$\alpha_0 \mapsto S_C \alpha_0 S_C^\top$,
+and the displacement
+$\beta_0 - \alpha_0 = \Gamma^\top \Cov(A\mid B)^{-1} \Gamma
+ \mapsto S_C\,(\beta_0 - \alpha_0)\,S_C^\top$ (the $S_A$ cancels in the
+Mahalanobis combination). Hence
+$M = (\beta_0 - \alpha_0)\,\alpha_0^{-1}
+ \mapsto S_C\,(\beta_0 - \alpha_0)\,S_C^\top\,S_C^{-\top}\,\alpha_0^{-1}\,S_C^{-1}
+ = S_C M S_C^{-1}$ --- similarity by $S_C$ alone, with the $A$-side
+rescaling absorbed by the Mahalanobis metric. This is what the
+``scale-invariance under $(A, C)$ rescalings'' language of the ML
+reading below means concretely. Within
+the invariant pair, Jeffrey-KL is distinguished from $\IM$ by being
+\emph{trace-linear} in the displacement, which matters for ML loss
+design (a trace differentiates against covariance blocks more cheaply
+than $\log\det$). We refer to \eqref{eq:hierarchy} as the
+\emph{trace / Jeffrey / log-det hierarchy};
+Theorem~\ref{thm:cluster_KL} below extends it to per-pair
+sub-partitions of the cluster decomposition.
 
 \paragraph{Machine-learning reading.}
-The hierarchy \eqref{eq:hierarchy} suggests using the symmetric KL,
-$\tr[\DV\,\alpha_0^{-1}]$, as a differentiable objective for
-block-structure discovery in partitioned $\mathrm{VAR}(1)$: a
+The hierarchy \eqref{eq:hierarchy} suggests, as a \emph{prospective}
+construction, using the symmetric KL $\tr[\DV\,\alpha_0^{-1}]$ as a
+differentiable objective for block-structure discovery in partitioned
+$\mathrm{VAR}(1)$; the optimisation geometry, convergence,
+identifiability, and statistical consistency of any training procedure
+built from this loss are open and outside the scope of this paper. A
 representation factoring through the LHAW channel of
 Lemma~\ref{lem:explicit_channel} incurs the forward KL ($= \IM$) as
 one loss, the reverse KL ($= \IM + \Dld$) as another, and symmetric
-training minimises $\tr[\DV\,\alpha_0^{-1}]$. The loss is
-congruence-invariant under $(A, C)$ rescalings (gradient descent
-cannot reduce it by trivial scaling tricks), well-behaved on the SPD
-cone, and analytically differentiable in the channel parameters $H, K$
-via the chain rule; the optimisation geometry, convergence, and
-statistical consistency are open. The cluster-decomposition extension
-of \S\ref{sec:cluster} below introduces an irreducible bilinear floor
+training minimises $\tr[\DV\,\alpha_0^{-1}]$. The loss is well-defined
+and smooth on the SPD cone, congruence-invariant under $(A, C)$
+rescalings (gradient descent cannot reduce it by trivial scaling
+tricks), and analytically differentiable in the channel parameters
+$H, K$ via the chain rule. The cluster-decomposition extension of
+\S\ref{sec:cluster} below introduces an irreducible bilinear floor
 through $\mathbf{A}_{\REM, \LOC_\cdot}$ (Theorem~\ref{thm:cluster_KL}).
 
 \paragraph{Interpretive consequences and further readings.}
@@ -821,12 +929,16 @@ Corollary~\ref{cor:KL_asym} translate into several concrete
 information-theoretic statements that we collect in appendices to keep
 the main bridge focused. First, the chain rule for mutual information
 \cite[Thm.~2.5.2]{coverthomas2006} gives the information-bottleneck
-reading directly: $\IM(A:C\mid B) = I(A, B\,;\,C) - I(B\,;\,C)$, so the
-Markov gap is exactly the information loss when past-REM replaces
-$(\text{past-LOC}, \text{past-REM})$ as the bottleneck representation
-for forecasting present-REM \cite{tishby1999bottleneck}; equivalently,
-the seam paper's $\sigC$ is the trace-functional partner of this
-bottleneck loss. Second, the same identities give a coding-cost / MDL
+reading directly,
+\begin{equation}
+\label{eq:bottleneck}
+  \IM(A : C \mid B) \;=\; I(A, B\,;\,C) \;-\; I(B\,;\,C),
+\end{equation}
+so the Markov gap is exactly the information loss incurred when
+past-REM alone replaces the pair (past-LOC,\,past-REM) as the
+bottleneck representation for forecasting present-REM
+\cite{tishby1999bottleneck}; equivalently, the seam paper's $\sigC$
+is the trace-functional partner of this bottleneck loss. Second, the same identities give a coding-cost / MDL
 reading and a finite-sample BIC threshold for when the LHAW-saturated
 model is preferred over the unconstrained joint, with an $80$-configuration
 numerical verification (Appendix~\ref{app:mdl}). Third, an empirical
@@ -857,7 +969,10 @@ the reference, with an explicit constant computable from the VAR(1) data.
 \label{lem:explicit_channel}
 For $V_{ABC} \succ 0$ partitioned as in \eqref{eq:VABC_block}, the LHAW
 Gaussian recovery channel $\mathcal{R}_{B\to AC}$ of
-Theorem~\ref{thm:LHAW2}(iv) has the explicit covariance-level action
+Theorem~\ref{thm:LHAW2}(iv) --- read here, as throughout this paper, as
+the covariance-level positive-matrix Petz kernel of
+\cite{lami2017gaussianpetz}, not as a physical bosonic channel ---
+has the explicit covariance-level action
 \begin{align}
 \label{eq:channel_explicit}
   \mathcal{R}(\sigma_B) &\;=\; H\,\sigma_B\,H^\top \;+\; K, \nonumber\\
@@ -955,10 +1070,38 @@ error of the LHAW Gaussian recovery channel at the reference satisfies
   \;=\; \sigma_{\max}(\Gamma)
   \;\le\; \sqrt{\,\lambda_{\max}\!\bigl(\Cov(A\mid B)\bigr)\,\Ntot\,\sigC\,}.
 \end{equation}
-The bound is sharp up to the conditioning of $\Cov(A\mid B)$: it is
-saturated, up to the matrix-norm step $\sigma_{\max} \le \|\cdot\|_F$,
-when the top singular direction of $\Gamma$ aligns with the top
-eigenvector of $\Cov(A\mid B)$.
+The bound \eqref{eq:opbound} is sharp up to two independent slack
+steps in the proof chain
+$\sigma_{\max}(\Gamma)^2
+ \le \|\Gamma\|_F^2
+ \le \lambda_{\max}(\Cov(A\mid B))\,\Ntot\,\sigC$:
+\begin{enumerate}
+\item[(i)] the \emph{Schatten step} $\sigma_{\max}(\Gamma) \le \|\Gamma\|_F$,
+  which is an equality iff $\Gamma$ has rank one;
+\item[(ii)] the \emph{Loewner step}
+  $\Cov(A\mid B)^{-1} \succeq \lambda_{\max}(\Cov(A\mid B))^{-1}\,I$,
+  which becomes an equality in
+  $\tr[\Gamma^\top \Cov(A\mid B)^{-1} \Gamma]
+   \ge \lambda_{\max}(\Cov(A\mid B))^{-1} \|\Gamma\|_F^2$ iff the
+  left singular vectors of $\Gamma$ all lie in the top eigenspace of
+  $\Cov(A\mid B)$.
+\end{enumerate}
+Both steps saturate simultaneously when $\Gamma$ is rank one with
+left singular vector spanning the top eigenspace of $\Cov(A\mid B)$;
+outside that locus the bound has strict slackness, but the
+$\lambda_{\max}(\Cov(A\mid B))$ conditioning dependence is unavoidable
+in worst-case directions of $\Gamma$. Empirically (Appendix~\ref{app:numerical})
+the median Schatten-step slack
+($\|\Gamma\|_F / \sigma_{\max}(\Gamma) \approx 1.27$) accounts for most
+of the residual slack in \eqref{eq:opbound}; the Loewner-step
+contribution is $\approx 1.28$ on the median. This split is a property
+of the specific sweep distribution (random stable VAR(1) with isotropic
+draws of $\mathbf{A}$ and $\Sigmaeps$ as in Appendix~\ref{app:numerical}),
+not a universal claim: for adversarial $\mathbf{A}$ designed to align
+$\Gamma$'s left singular vectors with the top eigenspace of
+$\Cov(A\mid B)$, the Loewner step becomes tight and the residual slack
+is concentrated in the Schatten step; for $\Gamma$ designed close to
+rank-1, the reverse holds.
 \end{theorem}
 
 \begin{proof}
@@ -995,18 +1138,67 @@ spectral quantity $\lambda_{\max}(\Cov(A\mid B))$, in contrast to direct
 operator-norm or Frobenius bounds on $\Gamma$ that require knowledge of
 $\Gamma$ itself.
 
+The same $\sigC$ also controls the log-determinant Markov gap $\IM$
+itself, via an elementary matrix-H\"older argument independent of
+Theorem~\ref{thm:opbound}.
+
+\begin{corollary}[$\sigC$-based upper bound on the LHAW Markov gap]
+\label{cor:IM_holder}
+For a stable partitioned $\mathrm{VAR}(1)$,
+\begin{equation}
+\label{eq:IM_holder}
+  \IM(A : C \mid B)
+   \;\le\;
+   \tfrac{1}{2}\,\Ntot\,\sigC\,\|(\Sigmaeps)_\REM^{-1}\|_\infty.
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+By Theorem~\ref{thm:bregman}, $\IM = \tfrac{1}{2}\log\det(I + \widetilde M)$
+with $\widetilde M = \alpha_0^{-1/2}(\beta_0 - \alpha_0)\,\alpha_0^{-1/2}
+\succeq 0$. The eigenvalue-wise scalar inequality
+$\log(1 + \lambda) \le \lambda$ for $\lambda \ge 0$, applied
+spectrally, gives
+$\IM \le \tfrac{1}{2}\tr(\widetilde M)
+       = \tfrac{1}{2}\tr[(\beta_0 - \alpha_0)\,\alpha_0^{-1}]$.
+The matrix-H\"older inequality at the $(1, \infty)$ trace-norm /
+operator-norm Schatten pair \cite[\S IX.4]{bhatia1997matrix} then
+gives
+$\tr[(\beta_0 - \alpha_0)\,\alpha_0^{-1}]
+ \le \|\beta_0 - \alpha_0\|_1\,\|\alpha_0^{-1}\|_\infty
+ = \Ntot\,\sigC\,\|(\Sigmaeps)_\REM^{-1}\|_\infty$,
+using $\|\beta_0 - \alpha_0\|_1 = \tr(\beta_0 - \alpha_0) = \Ntot\,\sigC$
+($\beta_0 - \alpha_0 \succeq 0$, so the trace-norm equals the trace)
+and $\alpha_0 = (\Sigmaeps)_\REM$ (Theorem~\ref{thm:bregman}).
+\end{proof}
+
+Corollary~\ref{cor:IM_holder} is complementary to
+Theorem~\ref{thm:opbound}: both control LHAW-side quantities
+($\IM$ and the operator-norm recovery error, respectively) by the
+scalar $\sigC$ together with a single conditioning constant of the
+innovation covariance $(\Sigmaeps)_\REM$ or the past-conditional
+covariance $\Cov(A\mid B)$. Numerical comparison on the same sweep
+used in Appendix~\ref{app:numerical} (three seeds) finds median
+empirical slacknesses of $2.3$, $12.6$, and $15.0$ for
+\eqref{eq:IM_holder}, looser than \eqref{eq:opbound} for
+ill-conditioned $\alpha_0$ but still computable from scalar data.
+
 For a statistical reader, the operator-norm reading of \eqref{eq:opbound}
 is a \emph{uniform} control: $\|V_{ABC} - \mathcal{R}(V_B)\|_{\rm op}$
 bounds $|x^\top (V_{ABC} - \mathcal{R}(V_B)) y|$ over all unit
 $(x, y)$ pairs, which in turn bounds the recovery error of any
 linear functional (one-step forecast, hedge ratio, exposure measurement,
 beta) constructed from the recovered tripartite covariance --- not only
-the mean-squared forecast error. The mean-squared forecast error of the
-restricted observer is itself bounded by $\Ntot\,\sigC$, the
-trace-normalised version of the same quantity, by
-Proposition~\ref{prop:incremental}: bounding the operator norm
-in addition controls all linear-functional discrepancies at the same
-order of $\sqrt{\sigC}$ up to the conditioning constant.
+the mean-squared forecast error. The \emph{excess} mean-squared forecast
+error of the restricted observer over the joint observer is exactly
+$\Ntot\,\sigC$ by Proposition~\ref{prop:incremental} (the restricted
+observer's total MSE is
+$\tr\Cov(C\mid B) = \tr(\Sigmaeps)_\REM + \Ntot\,\sigC$, the joint
+observer's is $\tr\Cov(C\mid A, B) = \tr(\Sigmaeps)_\REM$, and the
+difference is precisely $\Ntot\,\sigC$); bounding the operator norm
+\eqref{eq:opbound} in addition controls all linear-functional
+discrepancies at the same order of $\sqrt{\sigC}$ up to the
+conditioning constant.
 
 A structured numerical sweep of $3000$ random stable
 $\mathrm{VAR}(1)$ instances at $K \in \{4, 8, 16, 32, 64\}$ shows the
@@ -1049,9 +1241,16 @@ For each pair $(\LOC_j, \LOC_k)$ with $j\ne k$, the matrix
 $M(\LOC_j, \LOC_k)$ of \eqref{eq:Mab} is the LHAW Schur-saturation gap
 of the past-only tripartite covariance
 $V_{\LOC_j, \REM, \LOC_k} := (\Sigmaf)_{\LOC_j \cup \REM \cup \LOC_k,\,
-\LOC_j \cup \REM \cup \LOC_k}$. The following matrix-level conditions
-are equivalent:
+\LOC_j \cup \REM \cup \LOC_k}$. The labels~(a)--(d) below match
+Theorem~\ref{thm:LHAW2} (LHAW Theorem~2) applied pair-wise to each
+$(\LOC_j, \REM, \LOC_k)$ tripartite; the scalar trace condition
+$\sigCcross = 0$ of \cite[Thm.~T2]{roshka2026seam} is not a matrix-
+level equivalent and is treated separately in
+Remark~\ref{rem:cluster_converse} below. The following matrix-level
+conditions are equivalent:
 \begin{itemize}
+\item[(a)] $\IM^{(j, k)} := \IM(\LOC_j : \LOC_k \mid \REM)_{V_{\LOC_j, \REM, \LOC_k}}
+  = 0$ for all $j \ne k$;
 \item[(b)] $M(\LOC_j, \LOC_k) = 0$ for all $j \ne k$;
 \item[(c)] for every $j \ne k$ there exists a marginal-preserving Gaussian
   channel $\mathcal{R}^{(j, k)}_{\REM \to \LOC_j\LOC_k}$ with
@@ -1060,31 +1259,39 @@ are equivalent:
 \item[(d)] $f_{\LOC_j, t-1}\,\perp\!\!\!\perp\,f_{\LOC_k, t-1}\mid f_{\REM, t-1}$
   for all $j \ne k$ (Lauritzen d-separation \cite{lauritzen1996}).
 \end{itemize}
-Any of (b)--(d) implies $\sigCcross = 0$ by \eqref{eq:sigCcross}. The
-converse direction $\sigCcross = 0 \Rightarrow$ (b) is the content of
-the seam-paper Theorem~T2 corollary under the non-cancellation
-conditions implicit there --- essentially, that the contractions
-$\mathbf{A}_{\REM, \LOC_j}\,M(\LOC_j, \LOC_k)\,\mathbf{A}_{\REM, \LOC_k}^\top$
-of \eqref{eq:sigCcross} are individually non-negative on a basis adapted
-to the cluster sub-partition, so the trace cannot vanish by cancellation
-between distinct $(j, k)$ pairs --- and is adopted by reference; it does
-not follow from \eqref{eq:sigCcross} alone, since the unconstrained
-contracted bilinear form can in principle vanish through cancellation.
-The non-cancellation condition is satisfied whenever the past-LOC
-clusters are pairwise orthogonal under the relevant $\mathbf{A}_{\REM, \cdot}$
-contraction; \cite[Cor.~T2]{roshka2026seam} establishes this generically
-in the seam paper's setting.
+Any of (a)--(d) implies $\sigCcross = 0$ by \eqref{eq:sigCcross}.
 \end{theorem}
+
+\begin{remark}[Scalar converse to Theorem~\ref{thm:cluster}]
+\label{rem:cluster_converse}
+The converse direction $\sigCcross = 0 \Rightarrow$ (b) does \emph{not}
+follow from \eqref{eq:sigCcross} alone: the contracted bilinear form
+on the right-hand side of \eqref{eq:sigCcross} can in principle vanish
+through cancellation between distinct $(j, k)$ pairs even when
+individual $M(\LOC_j, \LOC_k) \ne 0$. The scalar implication is the content of the
+seam-paper Theorem~T2 corollary under that paper's non-cancellation
+hypotheses --- essentially, that the per-pair contractions are
+individually non-negative on a basis adapted to the cluster
+sub-partition, so the trace cannot vanish by inter-pair cancellation;
+\cite[Cor.~T2]{roshka2026seam} establishes this generically in the
+seam paper's setting, and we adopt it by reference for the scalar
+converse direction.
+\end{remark}
 
 \begin{proof}
 The identification of $M(\LOC_j, \LOC_k)$ with the LHAW Schur-saturation
 gap of $V_{\LOC_j, \REM, \LOC_k}$ follows by direct comparison of
-\eqref{eq:Mab} and \eqref{eq:Gamma_def}. The equivalence
-(b)$\Leftrightarrow$(c) is Theorem~\ref{thm:LHAW2} applied pair-wise;
-(b)$\Leftrightarrow$(d) is the standard Gaussian d-separation
-characterisation \cite{lauritzen1996}. The implication direction from
-matrix vanishing to scalar vanishing is immediate from
-\eqref{eq:sigCcross}.
+\eqref{eq:Mab} and \eqref{eq:Gamma_def}. The equivalences
+(a)$\Leftrightarrow$(b)$\Leftrightarrow$(c) all follow from
+Theorem~\ref{thm:LHAW2} (LHAW Theorem~2) applied pair-wise to each
+$(\LOC_j, \REM, \LOC_k)$ tripartite: (a)$\Leftrightarrow$(b) is
+LHAW~(i)$\Leftrightarrow$(ii) ($\IM^{(j,k)} = 0$ iff $\Gamma$-block
+vanishes); (b)$\Leftrightarrow$(c) is LHAW~(ii)$\Leftrightarrow$(iv)
+(saturation iff a marginal-preserving recovery channel exists at the
+reference). (b)$\Leftrightarrow$(d) is the standard Gaussian
+d-separation characterisation \cite{lauritzen1996}. The implication
+direction from any of (a)--(d) to the scalar $\sigCcross = 0$ is
+immediate from \eqref{eq:sigCcross}.
 \end{proof}
 
 The matrix-level cluster identification of Theorem~\ref{thm:cluster}
@@ -1125,7 +1332,7 @@ per-pair Schur gap:
 \end{equation}
 vanishing iff $M(\LOC_j, \LOC_k) = 0$ iff
 $f_{\LOC_j, t-1}\,\perp\!\!\!\perp\,f_{\LOC_k, t-1}\,\bigl|\,f_{\REM, t-1}$
-(Theorem~\ref{thm:cluster}(b)--(d)).
+(Theorem~\ref{thm:cluster}(a)--(d)).
 \item[(b)] \emph{Bilinear cluster coupling.} The cluster cross-term
 \eqref{eq:sigCcross} is a bilinear contraction of the per-pair Schur
 gaps through the autoregressive coupling
@@ -1245,10 +1452,15 @@ otherwise decoupled.
 
 \begin{remark}[Block-aware loss for cluster-structure discovery]
 \label{rem:cluster_loss}
-Theorem~\ref{thm:cluster_KL}(a) gives a scale-invariant, analytically
-differentiable per-pair penalty for cluster discovery. The two natural
-applications are conceptually distinct and need to be flagged
-separately:
+Theorem~\ref{thm:cluster_KL}(a) furnishes, as a \emph{prospective}
+construction parallel to the §\ref{sec:bridge_more} loss reading, a
+scale-invariant, analytically differentiable per-pair penalty for
+cluster discovery; we record the construction and its closed-form
+gradients, but do \emph{not} analyse the resulting optimisation
+geometry, convergence, identifiability, or statistical consistency,
+which are open and outside the scope of this paper. The two natural
+applications of such a penalty are conceptually distinct and need to be
+flagged separately:
 \emph{(i) Structural regularisation (d-separation discovery).}
 A representation trained to minimise the unordered-pair sum
 $\sum_{j < k}\,\mathrm{KL}_{\mathrm{sym}}^{(j, k)}$ ---
@@ -1260,8 +1472,8 @@ Lauritzen d-separation in the sense of Theorem~\ref{thm:cluster}. The
 loss is analytically differentiable in the per-pair recovery-channel
 parameters $H^{(j, k)}, K^{(j, k)}$ of
 Lemma~\ref{lem:explicit_channel} applied to $V^{(j, k)}_\REM$ via the
-chain rule; we do not analyse the optimisation geometry, convergence,
-or statistical consistency, which are open.
+chain rule (the prospective-construction disclaimer of the opening
+sentence applies).
 \emph{(ii) Variance-reduction targeting (global $\sigC$).}
 For variance reduction in the joint observer's forecast, the per-pair
 sum alone is \emph{not} the right target. Theorem~\ref{thm:cluster_KL}(b)
@@ -1295,32 +1507,25 @@ directions deliberately not pursued here.
 \emph{Sharper recovery-error bounds via approximate-recovery theory.}
 Theorem~\ref{thm:opbound} chains operator-norm $\le$ Frobenius
 $\le$ Loewner-weighted Frobenius, and is sharp up to the conditioning of
-$\Cov(A\mid B)$. Sharper bounds via the Sutter--Berta--Tomamichel
-\cite{sbt2016} or Fawzi--Renner \cite{fawzirenner2015} approximate-recovery
-inequalities --- and the universal-recovery framework of
-\cite{junge2018universal} --- control fidelity-type distances by
-$\sqrt{\IM}$ in the quantum case; the classical-Gaussian /
-positive-matrix specialisation, with explicit constants in terms of
-$\Sigmaeps$, $\Sigmaf$, $\mathbf{A}$, exchanges the Loewner step for a
-Pinsker-style inequality. We have not pursued this. Independently,
-Theorem~\ref{thm:bregman} plus the elementary scalar inequality
-$\log(1 + \lambda) \le \lambda$ for $\lambda \ge 0$, applied
-eigenvalue-wise to the symmetric PSD matrix
-$\widetilde M = \alpha_0^{-1/2}(\beta_0 - \alpha_0)\,\alpha_0^{-1/2}$,
-yields
-$\IM = (1/2)\log\det(I + \widetilde M)
-     \le (1/2)\tr(\widetilde M) = (1/2)\tr[(\beta_0 - \alpha_0)\,\alpha_0^{-1}]$.
-The matrix H\"older inequality at the $(1, \infty)$ trace-norm /
-operator-norm pair \cite[\S IX.4]{bhatia1997matrix} then gives
-$\tr[(\beta_0 - \alpha_0)\,\alpha_0^{-1}]
-  \le \|\beta_0 - \alpha_0\|_1\,\|\alpha_0^{-1}\|_\infty
-  = \Ntot\,\sigC\,\|(\Sigmaeps)_\REM^{-1}\|_\infty$,
-using the trace-norm equality
-$\|\beta_0 - \alpha_0\|_1 = \tr(\beta_0 - \alpha_0) = \Ntot\,\sigC$
-($\beta_0 - \alpha_0 \succeq 0$) and $\alpha_0 = (\Sigmaeps)_\REM$. Hence
-$\IM(A:C\mid B)
-  \le (1/2)\,\Ntot\,\sigC\,\|(\Sigmaeps)_\REM^{-1}\|_\infty$,
-a $\sigC$-based upper bound on the log-det Markov gap.
+$\Cov(A\mid B)$. We emphasise that Theorem~\ref{thm:opbound} is an
+\emph{elementary} operator-norm bound proved directly from
+Lemma~\ref{lem:bridge}(b) and Schatten / Loewner inequalities; we do
+\emph{not} specialise any fidelity-type bound from the
+Sutter--Berta--Tomamichel \cite{sbt2016} or Fawzi--Renner
+\cite{fawzirenner2015} approximate-recovery program here, and no
+inequality in this paper requires their machinery to hold. Sharper
+bounds via those approximate-recovery inequalities --- and the
+universal-recovery framework of \cite{junge2018universal} --- control
+fidelity-type distances by $\sqrt{\IM}$ in the quantum case; the
+classical-Gaussian / positive-matrix specialisation, with explicit
+constants in terms of $\Sigmaeps$, $\Sigmaf$, $\mathbf{A}$, would
+exchange the Loewner step of Theorem~\ref{thm:opbound} for a
+Pinsker-style inequality on the recovery channel. We have not pursued
+this specialisation. (Independently of any approximate-recovery
+machinery, an elementary matrix-H\"older argument already gives the
+$\sigC$-based bound $\IM \le \tfrac{1}{2}\Ntot\sigC\,\|(\Sigmaeps)_\REM^{-1}\|_\infty$
+on the log-det Markov gap; see Corollary~\ref{cor:IM_holder} in
+\S\ref{sec:bridge_explicit}.)
 
 \emph{Higher-order VAR.} The bridge identity \eqref{eq:bridge} extends
 to $\mathrm{VAR}(p)$ for $p > 1$ at the population level: the derivation
@@ -1336,8 +1541,20 @@ $(V_A, V_B, V_C, V_{AB}, V_{BC}, V_{AC})$ in terms of
 $(A_1, \ldots, A_p, \Sigmaeps)$: the companion-form stationary covariance
 does not inherit the simple block structure of \eqref{eq:Vcov}, and the
 explicit $\Gamma$ in $\mathrm{VAR}(p)$ involves convolutions of
-$A_1, \ldots, A_p$. Theorem~\ref{thm:opbound} likewise extends with the
-constant $\lambda_{\max}(\Cov(A\mid B))$ computed in the appropriate
+$A_1, \ldots, A_p$. The LHAW blocks $(A, B)$ in this setting expand to
+state-space stacked past vectors
+$A = (f_{\LOC, t-1}, \ldots, f_{\LOC, t-p})$ and
+$B = (f_{\REM, t-1}, \ldots, f_{\REM, t-p})$ on which the Markov
+property holds, while $C = f_{\REM, t}$ remains the present-REM block;
+the relevant past-side ambient dimensions are multiplied by $p$, so
+the MDL / BIC threshold of \eqref{eq:mdl_threshold} inherits the
+scaling through $n_A n_C = (p K_\LOC) K_\REM$ — the count of free
+covariance parameters in the conditional $A$-$C$ block dropped under
+LHAW saturation, with $|A| = p K_\LOC$ from the stacked past-LOC
+window and $|C| = K_\REM$ from present-REM, so the relative cost of
+the LHAW-saturated test grows linearly in $p$.
+Theorem~\ref{thm:opbound} likewise extends with the constant
+$\lambda_{\max}(\Cov(A\mid B))$ computed in the appropriate
 companion-form coordinates.
 
 \emph{Finite-sample propagation.} All identities are population-level
@@ -1379,18 +1596,26 @@ bosonic Gaussian state on $K$ modes is, in general, not available: the
 multimode Heisenberg-positivity constraint $\Vcov + (i/2)\Omega \succeq 0$
 fails for the majority of stable $\mathrm{VAR}(1)$ instances (the pass
 rate is coordinate-scale dependent and, in the natural-units convention,
-on the order of $30\%$ in numerical sweeps). No simple class of
-$(\mathbf{A}, \Sigmaeps)$ guarantees this constraint at the chosen scale:
-low-variance instances (where $\|\Sigmaf\|$ is small relative to the
-symplectic $1/2$ normalisation) and near-degenerate high-$\rho$ instances
-tend to pass; generic stable VAR(1) at moderate variance fails. The
-constraint is not invariant under uniform rescaling
-$\Vcov \to s\,\Vcov$, which trivially achieves positivity for
-$s \gg 1$, so the $\sim 30\%$ pass rate is a property of the chosen
-scale family rather than an intrinsic obstruction. None of the
-identifications above depends on this strengthening; the matrix-analytic
-content lives entirely at the level of positive partitioned matrices,
-where Theorem~\ref{thm:LHAW2} applies without symplectic hypotheses.
+on the order of $30\%$ in numerical sweeps). The constraint is not
+invariant under uniform rescaling $\Vcov \to s\,\Vcov$: because the
+symplectic-form term $(i/2)\Omega$ is fixed in physical units while
+$s\,\Vcov$ scales linearly, large $s$ (\emph{large-variance}
+instances) makes Heisenberg positivity trivially easier, while small
+$s$ (\emph{low-variance} instances) makes it harder. The $\sim 30\%$
+pass rate is therefore a property of the chosen scale family rather
+than an intrinsic obstruction; within that scale family, the
+empirically passing instances are predominantly the larger-variance
+draws together with some near-degenerate high-$\rho$ instances, while
+generic stable VAR(1) at moderate variance fails. Even where
+Heisenberg positivity of $\Vcov$ holds, a \emph{physical bosonic
+Gaussian channel} acting at the recovery step would additionally
+require complete positivity of the channel itself --- a constraint on
+the explicit $(H, K)$ of Lemma~\ref{lem:explicit_channel}, not on the
+covariance --- which we do not impose anywhere in this paper. None of
+the identifications above depends on either strengthening; the
+matrix-analytic content lives entirely at the level of positive
+partitioned matrices and classical Gaussian stochastic kernels, where
+Theorem~\ref{thm:LHAW2} applies without symplectic hypotheses.
 
 \appendix
 
@@ -1472,11 +1697,20 @@ redundant given past-REM is the BIC-preferred model.
 This appendix records a precise i.i.d.-sample identification of
 $\IM$ with an algorithmic conditional mutual information,
 replacing the informal Brudno-analogy remark of earlier versions.
-The result supports the use of compression-based estimators of
-$\IM$ on tabular data drawn i.i.d.\ from the stationary tripartite
-distribution; the corresponding pathwise statement for single VAR
-trajectories is degenerate (paragraph following the proof) and
-requires a subsampling argument (final paragraph) we do not pursue.
+\emph{Audience and scope:} this appendix is a theoretical translation
+of Theorem~\ref{thm:KL} into algorithmic-information / computer-science
+language, addressed to readers familiar with the
+Brudno / Shannon--McMillan and Kolmogorov--Levin theorems. It is
+\emph{not} an econometric finite-sample estimator: the i.i.d.-sampling
+hypothesis breaks the time-series dependence that defines a VAR(1)
+process (the natural single-trajectory analogue is degenerate, as
+shown after the proof), and Proposition~\ref{prop:algorithmic_cmi}
+should not be read as offering an actionable plug-in estimator of
+$\IM$ for finite VAR samples. The result is included here because the
+$\IM$ identification with conditional Kolmogorov complexity is a
+natural theoretical consequence of Theorem~\ref{thm:KL}; readers
+focused on the matrix bridge and the operator-norm bound can skip this
+appendix without loss.
 
 The Shannon identification of $\IM$ with the recovery-channel KL
 (Theorem~\ref{thm:KL}) lifts to algorithmic information theory in
@@ -1494,22 +1728,43 @@ $K_\varepsilon(\mathbf{x}_N)$ denote the prefix Kolmogorov complexity
 of the $\varepsilon$-quantised sequence relative to a fixed universal
 prefix machine \cite{li2008kolmogorov}, and
 $K_\varepsilon(\mathbf{x}_N \mid \mathbf{y}_N)$ the corresponding
-conditional prefix complexity. In the rest of this appendix, the
-indices $j = 1, \ldots, N$ enumerate i.i.d.\ \emph{samples} from the
-stationary triple, not consecutive time points of a trajectory.
+conditional prefix complexity. Lattice points
+$x^{(\varepsilon)} \in \varepsilon\,\mathbb{Z}^d$ are encoded via a
+fixed standard prefix-free integer encoding of the coordinate index
+vector $\lfloor x/\varepsilon \rfloor \in \mathbb{Z}^d$ (e.g.\ the
+Elias gamma / delta encoding of \cite[\S2.1.2]{li2008kolmogorov}); the
+implicit constant in the Kolmogorov--Levin chain-rule
+$O(\log\cdot)$ term of \eqref{eq:KL_chain} below depends on the
+universal machine and on the fixed encoding choice, but not on the
+sample sequences. The limits are taken in the order $N \to \infty$ at
+fixed $\varepsilon > 0$, then $\varepsilon \downarrow 0$, as displayed
+in \eqref{eq:algorithmic_cmi_limit}; this order is essential because
+the dimension-dependent quantisation correction $-d \log \varepsilon$
+diverges as $\varepsilon \downarrow 0$ and would dominate any
+$\varepsilon$-first ordering.
+In the rest of this appendix, the indices $j = 1, \ldots, N$ enumerate
+i.i.d.\ \emph{samples} from the stationary triple, not consecutive time
+points of a trajectory.
 
 \begin{proposition}[Algorithmic CMI under i.i.d.\ samples of the stationary triple]
 \label{prop:algorithmic_cmi}
+Fix a universal prefix machine and the prefix-free integer encoding
+of $\varepsilon\,\mathbb{Z}^d$ specified in the Notation block above.
 Let $V_{ABC} \succ 0$ be the stationary tripartite covariance of a
-stable partitioned $\mathrm{VAR}(1)$, and let
+stable partitioned $\mathrm{VAR}(1)$, viewed as a \emph{computable}
+non-degenerate Gaussian law on $\R^{K_\LOC + 2 K_\REM}$ (i.e.\ each
+entry of $V_{ABC}$ is presented by a computable real number, so that
+the $\varepsilon$-quantised single-sample probabilities are computable
+uniformly in $\varepsilon$). Let
 $\{(\alpha_j, \beta_j, \gamma_j)\}_{j \in \mathbb{N}}$ be i.i.d.\
 draws from $\mathcal{N}(0, V_{ABC})$. This idealisation corresponds
 to many independent realisations of the stationary triple
 $(A, B, C) = (f_{\LOC, t-1}, f_{\REM, t-1}, f_{\REM, t})$; a
 subsampled single-trajectory version is discussed after the proof.
 Write $\boldsymbol{\alpha}_N = (\alpha_1, \ldots, \alpha_N)$ and
-similarly for $\boldsymbol{\beta}_N, \boldsymbol{\gamma}_N$. Then
-almost surely:
+similarly for $\boldsymbol{\beta}_N, \boldsymbol{\gamma}_N$. Then,
+up to the standard $o(N)$ remainder terms of the Brudno /
+Shannon--McMillan and Kolmogorov--Levin theorems, almost surely:
 \begin{enumerate}
 \item[(i)] For every fixed $\varepsilon > 0$,
 \begin{equation}
@@ -1552,7 +1807,10 @@ $\mathrm{Law}((A^{(\varepsilon)}, B^{(\varepsilon)}, C^{(\varepsilon)}))$.
 For i.i.d.\ sources on a countable alphabet with finite single-sample
 Shannon entropy, the per-symbol prefix Kolmogorov complexity converges
 almost surely to the single-sample Shannon entropy
-\cite[Thm.~14.5.5]{coverthomas2006}, \cite{brudno1983}: for
+\cite[Thm.~14.5.5]{coverthomas2006}, \cite{brudno1983}; the
+extension to countable-alphabet ergodic sources with finite Shannon
+entropy rate is due to \cite{white1991}, and covers the
+$\varepsilon$-quantised Gaussian setting here. For
 i.i.d.\ $\{X_j\}$,
 \[
   \lim_{N \to \infty}\,\frac{1}{N}\,K(X_1, \ldots, X_N)
@@ -1695,7 +1953,9 @@ complexity of weakly-dependent sources that we do not pursue here;
 it is a natural follow-up.
 
 \paragraph{Practical estimators.}
-Universal lossless compressors can be used as practical proxies for
+Universal lossless compressors --- whose ideal coding cost is the
+prefix Kolmogorov complexity up to an additive constant
+\cite[\S~13]{coverthomas2006} --- can be used as practical proxies for
 the conditional Kolmogorov complexities of
 Proposition~\ref{prop:algorithmic_cmi} on i.i.d.\ or strongly mixing
 samples, with the difference
@@ -1704,7 +1964,11 @@ of conditional compressor outputs serving as a proxy estimator of
 $\IM$; the compressor-dependent approximation error is outside the
 scope of this appendix. The normalised compression distance
 \cite{cilibrasi2005ncd} between i.i.d.\ samples of $B$ and $A$ is a
-related symmetric proxy.
+related symmetric proxy and is \emph{not} a direct estimator of the
+asymmetric conditional Kolmogorov complexity of
+Proposition~\ref{prop:algorithmic_cmi}; using NCD as a stand-in for
+$\IM$ requires interpreting it as a similarity score rather than a
+conditional-coding cost.
 
 \section{Empirical check on the HARP panel}
 \label{app:harp}
@@ -1736,14 +2000,37 @@ $3\times$ and BIC favours the free joint model. Reproduction at
 This empirical evaluation is a direct plug-in heuristic: the bridge
 identity \eqref{eq:bridge} and the threshold \eqref{eq:mdl_threshold}
 are population statements on the stationary covariance, while the HARP
-application substitutes the sample covariance $\widehat\Sigmaf$ in their
-place. The BIC threshold is asymptotic in $N$; the agreement at
-$N = 61$ paired observations is heuristic rather than guaranteed by an
-asymptotic argument at this sample size, and finite-sample bias
-corrections for the trace functional $\sigC$ and for the
-$\chi^2_{n_A n_C}$ deviance under \eqref{eq:mdl_threshold} are not
-pursued here. We log this limitation under
-``Finite-sample propagation'' in \S\ref{sec:scope}.
+application substitutes the sample covariance $\widehat\Sigmaf$ in
+their place. The substitution introduces finite-sample bias: the
+trace of a Schur complement of sample covariances is a biased
+estimator of the corresponding population trace, and the bias for
+$\widehat\sigC = (1/\Ntot)\,
+\tr\bigl[\widehat\Gamma^\top \widehat\Cov(A\mid B)^{-1} \widehat\Gamma\bigr]$
+depends on $\lambda_{\min}\bigl(\widehat\Cov(A\mid B)\bigr)$ and on the
+number of dropped covariance parameters $n_A n_C$ relative to the
+paired sample size $N$.
+
+The BIC threshold \eqref{eq:mdl_threshold} is asymptotic in $N$ at
+fixed $(n_A, n_C)$. At the present scaling ---
+$n_A n_C = 10 \times 20 = 200$ dropped covariance parameters against
+$N = 61$ paired observations, on a $30$-dimensional sub-system whose
+sample covariance is squarely in the Marchenko--Pastur regime ---
+the configuration sits in a \emph{high-dimensional regime}
+($n_A n_C > N$) in which the classical Wilks-style $\chi^2_{n_A n_C}$
+asymptotics underlying \eqref{eq:mdl_threshold} are
+\emph{fundamentally invalid}: the test statistic's sampling
+distribution is governed by high-dimensional random-matrix theory
+rather than the fixed-dimension $\chi^2$ limit. The reported
+``BIC-preferred in $28/30$ partitions'' should therefore be read as
+a \emph{purely descriptive algebraic artifact} of the plug-in
+estimator on the HARP panel --- evidence that the population identity
+$\widehat\sigC \approx \Delta R^2$ continues to hold on the empirical
+covariance --- and \emph{not} as a valid model-selection inference.
+Finite-sample bias corrections for $\widehat\sigC$ and high-dimensional
+limit theorems for the deviance statistic at this $(n_A n_C, N)$
+scaling are both required for an inferential reading; neither is
+pursued here. We log this limitation under ``Finite-sample
+propagation'' in \S\ref{sec:scope}.
 
 \section{Numerical assessment of the operator-norm bound}
 \label{app:numerical}
@@ -1760,12 +2047,18 @@ $\mathrm{bound} / \sigma_{\max}(\Gamma) = 1.63$ (mean $1.78$, 95th
 percentile $2.97$, maximum $3.43$); it is tighter than the
 triangle-inequality bound
 $\|V_{AC}\|_{\rm op} + \|V_{AB}\|_{\rm op}\,\|V_B^{-1}\|_{\rm op}\,\|V_{BC}\|_{\rm op}$
-in $97.1\%$ of instances. The theoretical lower bound on slackness ---
-the Frobenius bound $\|\Gamma\|_F$, which provably satisfies
+in $97.1\%$ of instances. The Frobenius-norm intermediate bound $\|\Gamma\|_F$ --- the tightest
+bound along the proof chain
+$\sigma_{\max}(\Gamma) \le \|\Gamma\|_F \le$ \eqref{eq:opbound}, with
 $\|\Gamma\|_F^2 \le \lambda_{\max}(\Cov(A\mid B)) \cdot \Ntot\,\sigC$
-and is therefore always $\le$ \eqref{eq:opbound} --- has median
-slackness $1.27$. No instance violates the theoretical chain
-$\sigma_{\max}(\Gamma) \le \|\Gamma\|_F \le$ \eqref{eq:opbound}.
+following directly from Lemma~\ref{lem:bridge}(b) and the Loewner step
+of the proof of Theorem~\ref{thm:opbound} --- has median empirical
+slackness $1.27$ relative to $\sigma_{\max}(\Gamma)$; in other words,
+the additional Loewner step from $\|\Gamma\|_F$ up to \eqref{eq:opbound}
+introduces only a further factor of $\approx 1.28$ on the median
+slackness, so most of the residual slackness sits in the
+$\sigma_{\max} \le \|\cdot\|_F$ step rather than the Loewner step. No
+instance violates the chain.
 
 The slackness scales sub-linearly in $K$: per-stratum medians at
 $K = 4, 8, 16, 32, 64$ are $1.05, 1.26, 1.57, 2.04, 2.76$, consistent
@@ -1827,9 +2120,14 @@ box-plot, showing sub-linear $K$ scaling and bounded worst-case
 ($< 3.5$ at $K = 64$). Middle and right: scatter against $\sigC$ and
 against $\mathrm{cond}(\Cov(A\mid B))$, with the triangle-inequality
 bound for reference. The bound of Theorem~\ref{thm:opbound} (blue)
-is tighter than triangle (red) in $97.1\%$ of instances; the elementary
-Frobenius bound $\|\Gamma\|_F$ (not plotted) is a theoretical lower
-bound on slackness and is itself tightly tracked by \eqref{eq:opbound}.}
+is tighter than triangle (red) in $97.1\%$ of instances; the
+Frobenius / op-norm ratio $\|\Gamma\|_F / \sigma_{\max}(\Gamma)$ (not
+plotted) is a theoretical lower bound on the slackness of
+\eqref{eq:opbound} (since
+$\sigma_{\max}(\Gamma) \le \|\Gamma\|_F \le \eqref{eq:opbound}$),
+with median value $1.27$ against the median \eqref{eq:opbound}-slackness
+of $1.63$, so the Loewner step contributes $\sim 28\%$ residual slack
+on top of the rank-1 Schatten step.}
 \label{fig:bound_scout}
 \end{figure}
 
